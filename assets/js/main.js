@@ -27,42 +27,36 @@
   }
 
   /* ---- mobile drawer --------------------------------------------------- */
-  var navToggle = document.querySelector("[data-nav-toggle]");
-  var navClose = document.querySelector("[data-nav-close]");
-  var nav = document.getElementById("site-nav");
-  var scrim = document.createElement("div");
-  scrim.className = "nav-scrim";
-  scrim.hidden = true;
-  document.body.appendChild(scrim);
+  var drawer = document.getElementById("drawer");
+  var scrim = document.getElementById("drawer-scrim");
+  var drawerOpenBtn = document.querySelector("[data-drawer-open]");
+  var drawerCloseBtn = document.querySelector("[data-drawer-close]");
 
-  function openNav() {
-    document.body.classList.add("nav-open");
-    scrim.hidden = false;
-    if (navToggle) navToggle.setAttribute("aria-expanded", "true");
-    var first = nav && nav.querySelector("a");
-    if (first) first.focus({ preventScroll: true });
-  }
-
-  function closeNav() {
-    document.body.classList.remove("nav-open");
-    scrim.hidden = true;
-    if (navToggle) {
-      navToggle.setAttribute("aria-expanded", "false");
-      navToggle.focus({ preventScroll: true });
+  function setDrawer(open) {
+    if (!drawer) return;
+    drawer.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    document.body.classList.toggle("drawer-open", open);
+    if (scrim) scrim.hidden = !open;
+    if (drawerOpenBtn) drawerOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      var first = drawer.querySelector(".drawer-nav a") || drawer;
+      if (first) first.focus({ preventScroll: true });
+    } else if (drawerOpenBtn) {
+      drawerOpenBtn.focus({ preventScroll: true });
     }
   }
 
-  if (navToggle && nav) {
-    navToggle.addEventListener("click", function () {
-      if (document.body.classList.contains("nav-open")) closeNav();
-      else openNav();
+  if (drawerOpenBtn && drawer) {
+    drawerOpenBtn.addEventListener("click", function () {
+      setDrawer(!drawer.classList.contains("is-open"));
     });
   }
-  if (navClose) navClose.addEventListener("click", closeNav);
-  scrim.addEventListener("click", closeNav);
-  if (nav) {
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) closeNav();
+  if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", function () { setDrawer(false); });
+  if (scrim) scrim.addEventListener("click", function () { setDrawer(false); });
+  if (drawer) {
+    drawer.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setDrawer(false);
     });
   }
 
@@ -86,7 +80,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (document.body.classList.contains("nav-open")) closeNav();
+    if (drawer && drawer.classList.contains("is-open")) setDrawer(false);
     else if (searchPanel && !searchPanel.hidden) {
       setSearch(false);
       if (searchToggle) searchToggle.focus();

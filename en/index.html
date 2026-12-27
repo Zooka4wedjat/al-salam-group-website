@@ -40,11 +40,7 @@
       </span>
     </a>
 
-    <nav class="main-nav" id="site-nav" aria-label="Menu">
-      <div class="nav-head">
-        <span class="nav-title">El Salam Group</span>
-        <button class="icon-btn nav-close" type="button" data-nav-close aria-label="Menu"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg></button>
-      </div>
+    <nav class="main-nav" aria-label="Menu">
       <ul>
         <li><a href="index.html" aria-current="page" class="is-active">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -53,17 +49,13 @@
         <li><a href="branches.html">Branches</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <div class="nav-foot">
-        <a class="btn btn-gold btn-sm" href="https://wa.me/201000815026" target="_blank" rel="noopener"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M8.9 8.3c.4-.9 1-.9 1.3-.2l.6 1.2c.2.4 0 .7-.3 1l-.4.4a6.3 6.3 0 0 0 2.9 2.8l.4-.4c.3-.3.6-.4 1-.2l1.2.6c.7.3.7.9-.1 1.3-1.6.8-3.4 0-4.9-1.4s-2.3-3.4-1.7-5.1Z"/></svg> WhatsApp</a>
-        <a class="btn btn-ghost btn-sm" href="../index.html">AR</a>
-      </div>
     </nav>
 
     <div class="header-actions">
       <button class="icon-btn" type="button" data-search-toggle aria-label="Search" aria-expanded="false"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg></button>
       <a class="lang-switch" href="../index.html" title="النسخة العربية" hreflang="ar">AR</a>
       <a class="btn btn-gold btn-sm header-wa" href="https://wa.me/201000815026" target="_blank" rel="noopener"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M8.9 8.3c.4-.9 1-.9 1.3-.2l.6 1.2c.2.4 0 .7-.3 1l-.4.4a6.3 6.3 0 0 0 2.9 2.8l.4-.4c.3-.3.6-.4 1-.2l1.2.6c.7.3.7.9-.1 1.3-1.6.8-3.4 0-4.9-1.4s-2.3-3.4-1.7-5.1Z"/></svg><span>WhatsApp</span></a>
-      <button class="icon-btn menu-btn" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-drawer-open aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
     </div>
   </div>
 
@@ -77,6 +69,28 @@
     </div>
   </div>
 </header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">El Salam Group</span>
+    <button class="icon-btn drawer-close" type="button" data-drawer-close aria-label="Menu"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg></button>
+  </div>
+  <nav class="drawer-nav" aria-label="Menu">
+    <ul>
+        <li><a href="index.html" aria-current="page" class="is-active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-gold btn-sm" href="https://wa.me/201000815026" target="_blank" rel="noopener"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M8.9 8.3c.4-.9 1-.9 1.3-.2l.6 1.2c.2.4 0 .7-.3 1l-.4.4a6.3 6.3 0 0 0 2.9 2.8l.4-.4c.3-.3.6-.4 1-.2l1.2.6c.7.3.7.9-.1 1.3-1.6.8-3.4 0-4.9-1.4s-2.3-3.4-1.7-5.1Z"/></svg> WhatsApp</a>
+    <a class="btn btn-ghost btn-sm" href="../index.html">AR</a>
+  </div>
+</div>
+<div class="drawer-scrim" id="drawer-scrim" hidden></div>
 <main id="main">
 
 <section class="hero">

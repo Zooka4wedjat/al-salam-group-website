@@ -118,13 +118,17 @@ def header(lang, page):
     c = C.CONTENT[lang]
     h = c["header"]
     a = assets(lang)
-    items = []
-    for key, ar_label, en_label, file in C.NAV:
-        label = ar_label if lang == "ar" else en_label
-        active = ' aria-current="page" class="is-active"' if key == page else ""
-        items.append('<li><a href="%s"%s>%s</a></li>' % (file, active, esc(label)))
-    nav = "\n        ".join(items)
+
+    def links(cls=""):
+        out = []
+        for key, ar_label, en_label, file in C.NAV:
+            label = ar_label if lang == "ar" else en_label
+            active = ' aria-current="page" class="is-active"' if key == page else ""
+            out.append('<li><a href="%s"%s>%s</a></li>' % (file, active, esc(label)))
+        return "\n        ".join(out)
+
     page_file = dict((k, f) for k, _a, _e, f in C.NAV).get(page, "index.html")
+    lang_link = other_lang(lang, page_file)
     return """
 <header class="site-header" id="site-header">
   <div class="container header-in">
@@ -136,25 +140,17 @@ def header(lang, page):
       </span>
     </a>
 
-    <nav class="main-nav" id="site-nav" aria-label="{navlabel}">
-      <div class="nav-head">
-        <span class="nav-title">{brand}</span>
-        <button class="icon-btn nav-close" type="button" data-nav-close aria-label="{close}">{x}</button>
-      </div>
+    <nav class="main-nav" aria-label="{navlabel}">
       <ul>
         {nav}
       </ul>
-      <div class="nav-foot">
-        <a class="btn btn-gold btn-sm" href="{wa}" target="_blank" rel="noopener">{waico} {walabel}</a>
-        <a class="btn btn-ghost btn-sm" href="{langlink}">{langlabel}</a>
-      </div>
     </nav>
 
     <div class="header-actions">
       <button class="icon-btn" type="button" data-search-toggle aria-label="{search}" aria-expanded="false">{sico}</button>
       <a class="lang-switch" href="{langlink}" title="{langtitle}" hreflang="{otherlang}">{langlabel}</a>
       <a class="btn btn-gold btn-sm header-wa" href="{wa}" target="_blank" rel="noopener">{waico}<span>{walabel}</span></a>
-      <button class="icon-btn menu-btn" type="button" data-nav-toggle aria-label="{menu}" aria-expanded="false" aria-controls="site-nav">{mico}</button>
+      <button class="icon-btn menu-btn" type="button" data-drawer-open aria-label="{menu}" aria-expanded="false" aria-controls="drawer">{mico}</button>
     </div>
   </div>
 
@@ -167,19 +163,36 @@ def header(lang, page):
       </form>
     </div>
   </div>
-</header>""".format(
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">{brand}</span>
+    <button class="icon-btn drawer-close" type="button" data-drawer-close aria-label="{close}">{x}</button>
+  </div>
+  <nav class="drawer-nav" aria-label="{navlabel}">
+    <ul>
+        {nav}
+    </ul>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-gold btn-sm" href="{wa}" target="_blank" rel="noopener">{waico} {walabel}</a>
+    <a class="btn btn-ghost btn-sm" href="{langlink}">{langlabel}</a>
+  </div>
+</div>
+<div class="drawer-scrim" id="drawer-scrim" hidden></div>""".format(
         home=brand_href(lang),
         a=a,
         brand=esc(c["brand"]),
         sub=esc(c["brand_sub"]),
-        navlabel=esc(c["header"]["menu"]),
-        nav=nav,
+        navlabel=esc(h["menu"]),
+        nav=links(),
         close=esc(h["menu"]),
         x=icon("close", 20),
         wa=C.WHATSAPP_HREF,
         waico=icon("whatsapp", 18),
         walabel=esc(h["whatsapp"]),
-        langlink=other_lang(lang, page_file),
+        langlink=lang_link,
         langlabel=esc(h["lang"]),
         langtitle=esc(h["lang_title"]),
         otherlang="en" if lang == "ar" else "ar",
@@ -721,7 +734,7 @@ def build_careers(lang):
 </section>
 
 %s""" % (
-        page_head(c, p["title"], p["lead"], p["note"]),
+        page_head(c, p["title"], p["lead"], c["ph_note"]),
         esc(p["perks_title"]), perks,
         esc(p["jobs_title"]), jobs, esc(p["note"]),
         esc(p["cta_title"]), esc(p["cta_body"]),
@@ -781,7 +794,7 @@ def build_branches(lang):
   </div>
 </section>
 %s""" % (
-        page_head(c, p["title"], p["lead"], p["note"]),
+        page_head(c, p["title"], p["lead"], c["ph_note"]),
         assets(lang), esc(p["real_name"]),
         esc(p["real_label"]), esc(p["real_name"]),
         icon("pin", 17), esc(addr),
@@ -840,7 +853,6 @@ def build_contact(lang):
     <div class="contact-social">
       <h2>%s</h2>
       <div class="socials">%s</div>
-      <p class="note">%s</p>
     </div>
   </div>
 </section>
@@ -851,7 +863,7 @@ def build_contact(lang):
         icon("pin", 22), esc(p["addr_t"]), esc(addr),
         C.MAP_HREF, esc(p["map"]), icon("arrow", 16, "ico-arrow"),
         icon("clock", 22), esc(p["hours_t"]), esc(hours),
-        esc(p["social_t"]), socials, esc(p["note"]),
+        esc(p["social_t"]), socials,
         cta_strip(lang),
     )
     return shell(lang, "contact", p["title"], p["lead"], body)
