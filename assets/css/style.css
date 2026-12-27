@@ -407,7 +407,8 @@ html[lang="en"] .card-body strong { font-family: var(--latin); }
 .card-sub { color: var(--ink-2); font-size: .88rem; }
 .card-more { display: inline-flex; align-items: center; gap: .35rem; margin-block-start: .5rem; color: var(--gold-ink); font-weight: 700; font-size: .86rem; }
 
-@media (min-width: 820px) { .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 1.3rem; } }
+@media (min-width: 600px) { .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; } }
+@media (min-width: 900px) { .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 1.3rem; } }
 
 /* About block ------------------------------------------------------------ */
 .about-block { padding-block: 1rem 3.4rem; }
