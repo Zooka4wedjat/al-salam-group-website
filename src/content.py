@@ -106,6 +106,26 @@ AR = {
         ],
         "cta": "صفحة الوظائف",
     },
+    "home_branches": {
+        "eyebrow": "الفروع",
+        "title": "الفروع حسب المحافظة",
+        "body": "الفروع بتتعرض حسب المحافظة، والقايمة الرسمية بتتضاف بعد المراجعة.",
+        "govs": [
+            ("الإسكندرية", False),
+            ("اسم المحافظة", True),
+            ("اسم المحافظة", True),
+            ("اسم المحافظة", True),
+        ],
+        "cta": "صفحة الفروع",
+    },
+    "home_products": {
+        "eyebrow": "المنتجات",
+        "title": "تشكيلات الملابس الجاهزة",
+        "body": "المتجر جوه موقع السلام جروب نفسه، والتشكيلات والأسعار بتتضاف من كتالوج "
+                "الشركة بعد المراجعة.",
+        "cats": ["رجالي", "حريمي", "أطفال"],
+        "cta": "صفحة المنتجات",
+    },
     "cta_strip": {
         "title": "عايز تعرف أكتر عن السلام جروب؟",
         "body": "ابدأ من حكاية الشركة، أو شوف الفروع حسب المحافظة.",
@@ -137,7 +157,7 @@ AR = {
     "ph_note": "الحقول المعلَّمة بالخط المتقطع بيانات مبدئية، بانتظار المحتوى الرسمي من الشركة.",
     "pages": {
         "about": {
-            "title": "عن الشركة",
+            "title": "عن السلام جروب",
             "lead": "السلام جروب مجموعة مصرية في تصنيع وتجارة الملابس الجاهزة، من سنة 2001.",
             "sections": [
                 {
@@ -168,16 +188,16 @@ AR = {
             ],
             "anniversary_title": "تركيب صور الذكرى",
             "anniversary_range": "2001 — 2026",
-            "anniversary_ph": "مساحة محجوزة لتركيب صور الذكرى",
+            "anniversary_ph": "مساحة الصور التاريخية من 2001 لـ 2026",
             "values_title": "بنشتغل على إيه",
             "values": [
                 ("shield", "الجودة", "معيار واحد بنشتغل بيه."),
                 ("users", "الناس", "فريق بيكبر مع الشركة."),
                 ("pin", "الانتشار", "فروع في المحافظات."),
             ],
-            "presence_title": "الانتشار في المحافظات",
-            "presence_body": "الفروع بتتعرض حسب المحافظة، والقايمة الرسمية بتتضاف بعد "
-                             "المراجعة.",
+            "presence_title": "التطور والانتشار",
+            "presence_body": "الشركة بتكبر سنة عن سنة، والفروع بتوصل لمحافظات أكتر. الفروع "
+                             "بتتعرض حسب المحافظة، والقايمة الرسمية بتتضاف بعد المراجعة.",
             "presence_cta": "صفحة الفروع",
             "stats_title": "الشركة في أرقام",
         },
@@ -335,6 +355,26 @@ EN = {
         ],
         "cta": "Careers page",
     },
+    "home_branches": {
+        "eyebrow": "Branches",
+        "title": "Branches by governorate",
+        "body": "Branches are shown by governorate, and the official list is added after review.",
+        "govs": [
+            ("Alexandria", False),
+            ("Governorate name", True),
+            ("Governorate name", True),
+            ("Governorate name", True),
+        ],
+        "cta": "Branches page",
+    },
+    "home_products": {
+        "eyebrow": "Products",
+        "title": "Ready-made garment collections",
+        "body": "The store lives inside the El Salam Group website, and the collections and "
+                "prices are added from the company catalogue after review.",
+        "cats": ["Men", "Women", "Kids"],
+        "cta": "Products page",
+    },
     "cta_strip": {
         "title": "Want to know more about El Salam Group?",
         "body": "Start with the company story, or look at the branches by governorate.",
@@ -367,7 +407,7 @@ EN = {
                "from the company.",
     "pages": {
         "about": {
-            "title": "About",
+            "title": "About El Salam Group",
             "lead": "El Salam Group is an Egyptian group in garment manufacturing and trade, "
                     "since 2001.",
             "sections": [
@@ -402,16 +442,17 @@ EN = {
             ],
             "anniversary_title": "Anniversary composition",
             "anniversary_range": "2001 — 2026",
-            "anniversary_ph": "Reserved space for the anniversary composition",
+            "anniversary_ph": "Historical photo area, 2001 to 2026",
             "values_title": "What we work on",
             "values": [
                 ("shield", "Quality", "One standard to work by."),
                 ("users", "People", "A team that grows with the company."),
                 ("pin", "Reach", "Branches across the governorates."),
             ],
-            "presence_title": "Presence across the governorates",
-            "presence_body": "Branches are shown by governorate, and the official list is added "
-                             "after review.",
+            "presence_title": "Growth and reach",
+            "presence_body": "The company grows year on year and the branches reach more "
+                             "governorates. Branches are shown by governorate, and the official "
+                             "list is added after review.",
             "presence_cta": "Branches page",
             "stats_title": "The company in numbers",
         },

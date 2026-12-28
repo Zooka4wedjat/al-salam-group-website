@@ -646,7 +646,7 @@ def careers_teaser(lang):
         % (icon(ic, 20), esc(t), esc(d)) for ic, t, d in c["items"]
     )
     return """
-<section class="section section-ivory">
+<section class="section">
   <div class="container careers-teaser">
     <div class="careers-teaser-copy">
       <p class="section-eyebrow">%s</p>
@@ -682,10 +682,53 @@ def cta_strip(lang):
                  icon("arrow", 17, "ico-arrow"), esc(c["btn2"]))
 
 
+def home_branches(lang):
+    c = C.CONTENT[lang]["home_branches"]
+    tags = "\n      ".join(
+        '<li class="tag-pill%s">%s</li>' % (" is-ph" if ph else "", esc(name))
+        for name, ph in c["govs"]
+    )
+    return """
+<section class="section section-ivory">
+  <div class="container home-strip">
+    <p class="section-eyebrow">%s</p>
+    <h2>%s</h2>
+    <p class="home-strip-lead">%s</p>
+    <ul class="tag-row" aria-label="%s">
+      %s
+    </ul>
+    <a class="btn btn-primary" href="branches.html">%s %s</a>
+  </div>
+</section>""" % (
+        esc(c["eyebrow"]), esc(c["title"]), esc(c["body"]), esc(c["title"]), tags,
+        esc(c["cta"]), icon("arrow", 17, "ico-arrow"),
+    )
+
+
+def home_products(lang):
+    c = C.CONTENT[lang]["home_products"]
+    tags = "\n      ".join('<li class="tag-pill">%s</li>' % esc(t) for t in c["cats"])
+    return """
+<section class="section section-ivory">
+  <div class="container home-strip">
+    <p class="section-eyebrow">%s</p>
+    <h2>%s</h2>
+    <p class="home-strip-lead">%s</p>
+    <ul class="tag-row" aria-label="%s">
+      %s
+    </ul>
+    <a class="btn btn-primary" href="products.html">%s %s</a>
+  </div>
+</section>""" % (
+        esc(c["eyebrow"]), esc(c["title"]), esc(c["body"]), esc(c["title"]), tags,
+        esc(c["cta"]), icon("arrow", 17, "ico-arrow"),
+    )
+
+
 def build_home(lang):
     c = C.CONTENT[lang]
-    body = "\n".join([hero(lang), features(lang), cards(lang), about_block(lang),
-                      careers_teaser(lang), cta_strip(lang)])
+    body = "\n".join([hero(lang), features(lang), home_branches(lang),
+                      careers_teaser(lang), home_products(lang), cards(lang)])
     return shell(lang, "home", c["nav_home"], c["hero"]["lead"], body, "page-home")
 
 
@@ -841,12 +884,11 @@ def career_panel(panel, anchor):
       <h2>%s</h2>
       <p>%s</p>
       <div class="poster ph-frame"><span>%s</span></div>
-      <a class="btn btn-primary" href="#apply-%s">%s %s</a>
+      <p class="career-path">%s</p>
       <p class="career-soon">%s</p>
     </article>""" % (
         anchor, esc(panel["tag"]), esc(panel["title"]), esc(panel["body"]),
-        esc(panel["poster_ph"]), anchor, esc(panel["path"]),
-        icon("arrow", 17, "ico-arrow"), esc(panel["soon"]),
+        esc(panel["poster_ph"]), esc(panel["path"]), esc(panel["soon"]),
     )
 
 
@@ -872,13 +914,8 @@ def build_careers(lang):
   </div>
 </section>
 
-<section class="section section-ivory" id="apply">
+<section class="section section-ivory">
   <div class="container">
-    <h2 class="section-title">%s</h2>
-    <div class="apply-grid">
-    %s
-    %s
-    </div>
     <p class="note">%s</p>
   </div>
 </section>
@@ -886,9 +923,6 @@ def build_careers(lang):
         page_head(c, p["title"], p["lead"], c["ph_note"]),
         career_panel(p["online"], "online"),
         career_panel(p["offline"], "offline"),
-        esc(p["fields_title"]),
-        apply_block(p, "online", p["online"]["path"], p["online"]["soon"]),
-        apply_block(p, "offline", p["offline"]["path"], p["offline"]["soon"]),
         esc(p["note"]),
         cta_strip(lang),
     )
