@@ -12,8 +12,8 @@
   var lang = html.getAttribute("lang") || "ar";
 
   var TEXT = {
-    ar: { count: function (n) { return n + " عناصر مبدئية"; }, all: "كل الأقسام" },
-    en: { count: function (n) { return n + (n === 1 ? " placeholder item" : " placeholder items"); }, all: "All categories" }
+    ar: { count: function (n) { return n + " منتج"; }, all: "كل الأقسام" },
+    en: { count: function (n) { return n + (n === 1 ? " product" : " products"); }, all: "All categories" }
   }[lang] || null;
 
   /* ---- sticky header shadow ------------------------------------------- */
@@ -104,10 +104,20 @@
     var query = (params.get("q") || "").trim().toLowerCase();
     var activeCat = "all";
 
+    grid.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest(".product-thumb") : null;
+      if (!btn) return;
+      var card = btn.closest(".product-card");
+      var main = card && card.querySelector(".product-media img");
+      var thumb = btn.querySelector("img");
+      if (main && thumb) main.src = thumb.getAttribute("src");
+    });
+
     function apply() {
       var shown = 0;
       cards.forEach(function (card) {
-        var catOk = activeCat === "all" || card.getAttribute("data-cat") === activeCat;
+        var catOk = activeCat === "all" ||
+          (" " + (card.getAttribute("data-cat") || "") + " ").indexOf(" " + activeCat + " ") > -1;
         var name = (card.getAttribute("data-name") || "").toLowerCase();
         var text = (card.textContent || "").toLowerCase();
         var queryOk = !query || name.indexOf(query) > -1 || text.indexOf(query) > -1;

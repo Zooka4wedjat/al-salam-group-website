@@ -201,16 +201,19 @@ AR = {
         },
         "products": {
             "title": "المنتجات",
-            "lead": "المتجر هيكون جوه موقع السلام جروب، من غير ما الزائر يخرج لموقع تاني. "
-                    "المرحلة دي بتحضّر الشكل والهيكل بس.",
+            "lead": "منتجات مختارة من كتالوج السلام جروب، بصورها وبياناتها المتاحة.",
             "filters": ["كل الأقسام", "رجالي", "حريمي", "أطفال"],
             "item_name": "اسم المنتج",
             "item_cat": "القسم",
             "price_ph": "السعر بيتضاف",
             "soon": "قريباً",
             "empty": "مفيش منتجات مطابقة للبحث.",
-            "note": "المنتجات والأسعار والصور بتتضاف من كتالوج الشركة بعد المراجعة، "
-                    "والمتجر الكامل بيتنفذ في مرحلة لاحقة.",
+            "note": "المنتجات والصور مأخوذة من كتالوج الشركة. الأسعار المعروضة هي "
+                    "الأسعار المسجلة وقت تحديث الكتالوج، وقد تتغير. والمتجر الكامل "
+                    "يتم تطويره في مرحلة لاحقة.",
+            "hidden_filters": ["kids"],
+            "price_cur": "ج",
+            "sold_out": "غير متوفر حاليًا",
         },
         "careers": {
             "title": "الوظائف",
@@ -452,17 +455,20 @@ EN = {
         },
         "products": {
             "title": "Products",
-            "lead": "The store will live inside the El Salam Group website, with no need to "
-                    "leave for another platform. This phase prepares the structure and the "
-                    "look only.",
+            "lead": "Selected products from the El Salam Group catalogue, with the images "
+                    "and details available.",
             "filters": ["All categories", "Men", "Women", "Kids"],
             "item_name": "Product name",
             "item_cat": "Category",
             "price_ph": "Price to be added",
             "soon": "Coming soon",
             "empty": "No products match that search.",
-            "note": "Products, prices and photos are added from the company catalogue after "
-                    "review; the full store is built in a later phase.",
+            "note": "Products and images are taken from the company catalogue. The prices "
+                    "shown are those recorded when the catalogue was updated, and they may "
+                    "change. The full store is being built in a later phase.",
+            "hidden_filters": ["kids"],
+            "price_cur": "EGP",
+            "sold_out": "Currently unavailable",
         },
         "careers": {
             "title": "Careers",
