@@ -200,13 +200,13 @@ class Scene:
             if pl.kind == "glass":
                 stops = [("0%", "#b2c1c0", 0.80), ("54%", "#cfdcda", 0.84),
                          ("100%", "#ecf4f3", 0.90)]
-                side_base = "#d5dedb"
+                side_base = "#d8e0dc"
                 rim_col, rim_op = "#9a7a4e", 0.72
                 edge_col, edge_op, edge_w = "#8fd2e6", 1.0, 2.0
             elif pl.kind == "stone":
                 stops = [("0%", "#eeebe4", 1.0), ("58%", "#f8f7f3", 1.0),
                          ("100%", "#ffffff", 1.0)]
-                side_base = "#e6dcc9"
+                side_base = "#e8ddc6"
                 rim_col, rim_op = "#8f7048", 0.95
                 edge_col, edge_op, edge_w = "#ffffff", 1.0, 1.6
             elif pl.kind == "bronze":
@@ -217,7 +217,7 @@ class Scene:
             else:
                 stops = [("0%", "#cbc7bd", 1.0), ("56%", "#e2ded3", 1.0),
                          ("100%", "#f7f4ed", 1.0)]
-                side_base = "#e0d8c9"
+                side_base = "#e4dbc9"
                 rim_col, rim_op = "#9a7a4e", min(1.0, pl.rim * 1.7)
                 edge_col, edge_op, edge_w = "#ffffff", 0.95, 1.2
             g["side_base"] = side_base
@@ -289,7 +289,7 @@ class Scene:
                 body.append('<polygon points="%s" fill="#6b665a" opacity="%s" '
                             'filter="url(#%scast)"/>' % (_pts(wide), _fmt(0.16 * st), prefix))
                 body.append('<polygon points="%s" fill="#4a463d" opacity="%s" '
-                            'filter="url(#%sedge)"/>' % (_pts(tight), _fmt(0.34 * st), prefix))
+                            'filter="url(#%sedge)"/>' % (_pts(tight), _fmt(0.40 * st), prefix))
                 body.append("</g>")
 
             body.append('<g opacity="%s">' % _fmt(pl.alpha))
@@ -307,7 +307,7 @@ class Scene:
                 if _dot(nv, out) < 0:
                     nv = (-nv[0], -nv[1], -nv[2])
                 lam = max(0.0, _dot(nv, LIGHT))
-                k2 = 0.78 + 0.24 * lam
+                k2 = 0.80 + 0.22 * lam
                 quad = [pt[a], pt[b], pb[b], pb[a]]
                 body.append('<polygon points="%s" fill="%s"/>'
                             % (_pts(quad), _shade(g["side_base"], k2)))
@@ -387,36 +387,36 @@ def desktop():
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     # --- the back wall the structure is built against ----------------------
-    stand(470, 200, -3.35, (2.6, 2.2), 24, kind="ivory", thick=0.034,
+    stand(470, 200, -3.70, (2.6, 2.2), 24, kind="ivory", thick=0.050,
           shadow=0.3, rim=0.4, shade=0.17)
-    stand(150, 180, -2.80, (1.35, 1.8), -34, kind="glass", thick=0.026,
+    stand(150, 180, -3.05, (1.35, 1.8), -34, kind="glass", thick=0.034,
           shadow=0.3, rim=0.5, shade=0.14)
 
     # --- upper planes, running off the top and left edges ------------------
-    add(200, 60, -3.05, (1.95, 1.08), 10, kind="glass", thick=0.022, shadow=0.45, shade=0.13)
-    add(430, 40, -2.85, (1.85, 1.02), 40, kind="ivory", thick=0.036,
+    add(200, 60, -3.35, (1.95, 1.08), 10, kind="glass", thick=0.030, shadow=0.45, shade=0.13)
+    add(430, 40, -3.10, (1.85, 1.02), 40, kind="ivory", thick=0.058,
         shadow=0.62, rim=0.5, shade=0.12)
-    add(90, 250, -2.55, (1.75, 0.98), 25, kind="ivory", thick=0.034,
+    add(90, 250, -2.70, (1.75, 0.98), 25, kind="ivory", thick=0.056,
         shadow=0.6, rim=0.45, shade=0.11)
-    add(305, 215, -2.35, (1.72, 0.96), 50, kind="glass", thick=0.024, shadow=0.55, shade=0.12)
-    add(625, 130, -2.15, (1.60, 0.90), 4, kind="ivory", thick=0.032,
+    add(305, 215, -2.45, (1.72, 0.96), 50, kind="glass", thick=0.032, shadow=0.55, shade=0.12)
+    add(625, 130, -2.10, (1.60, 0.90), 4, kind="ivory", thick=0.052,
         shadow=0.5, rim=0.4, shade=0.08)
 
     # --- middle planes, crossing under the wall ----------------------------
-    add(150, 430, -1.75, (1.85, 1.02), 35, kind="glass", thick=0.024, shadow=0.7, shade=0.10)
-    add(400, 380, -1.45, (1.62, 0.92), 12, kind="ivory", thick=0.036,
+    add(150, 430, -1.60, (1.85, 1.02), 35, kind="glass", thick=0.032, shadow=0.7, shade=0.10)
+    add(400, 380, -1.25, (1.62, 0.92), 12, kind="ivory", thick=0.060,
         shadow=0.6, rim=0.45, shade=0.06)
-    add(645, 335, -1.20, (1.50, 0.86), 55, kind="glass", thick=0.024, shadow=0.55, shade=0.07)
-    stand(760, 430, -0.95, (1.15, 1.5), 34, kind="glass", thick=0.024, shadow=0.3, shade=0.05)
+    add(645, 335, -0.85, (1.50, 0.86), 55, kind="glass", thick=0.032, shadow=0.55, shade=0.07)
+    stand(760, 430, -0.55, (1.15, 1.5), 34, kind="glass", thick=0.032, shadow=0.3, shade=0.05)
 
     # --- lower planes, running off the bottom edge -------------------------
-    add(285, 625, -0.70, (1.95, 1.08), 20, kind="glass", thick=0.026, shadow=0.72, shade=0.04)
-    add(565, 695, -0.35, (1.85, 1.02), 44, kind="ivory", thick=0.040,
+    add(285, 625, -0.20, (1.95, 1.08), 20, kind="glass", thick=0.034, shadow=0.72, shade=0.04)
+    add(565, 695, 0.25, (1.85, 1.02), 44, kind="ivory", thick=0.066,
         shadow=0.66, rim=0.45, shade=0.02)
-    add(770, 565, 0.00, (1.42, 0.80), 8, kind="glass", thick=0.026, shadow=0.55)
+    add(770, 565, 0.65, (1.42, 0.80), 8, kind="glass", thick=0.034, shadow=0.55)
 
     # --- the platform the mark rides --------------------------------------
-    add(463, 512, 0.70, (0.84, 0.84), 44, kind="stone", thick=0.058,
+    add(463, 512, 1.05, (0.84, 0.84), 44, kind="stone", thick=0.078,
         shadow=1.6, rim=0.85)
     return s.svg("d", None)
 
@@ -437,20 +437,20 @@ def mobile():
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     # the wall the composition is built against
-    stand(215, 130, -1.85, (1.70, 1.45), 21, kind="ivory", thick=0.036,
+    stand(215, 130, -2.00, (1.70, 1.45), 21, kind="ivory", thick=0.052,
           shadow=0.45, rim=0.7, shade=0.17)
-    stand(70, 130, -1.55, (1.15, 1.3), -38, kind="glass", thick=0.032,
+    stand(70, 130, -1.65, (1.15, 1.3), -38, kind="glass", thick=0.040,
           shadow=0.4, rim=0.7, shade=0.15)
 
     # glass sheets set into the wall, overlapping each other
-    add(30, 55, -1.30, (2.25, 1.32), 44, kind="glass", thick=0.036, shadow=0.6, shade=0.13)
-    add(415, 90, -1.15, (2.05, 1.22), -36, kind="glass", thick=0.036, shadow=0.6, shade=0.11)
-    add(-25, 205, -0.85, (2.15, 1.28), 60, kind="glass", thick=0.040, shadow=0.7, shade=0.04)
-    add(460, 195, -0.70, (2.05, 1.22), -52, kind="glass", thick=0.040, shadow=0.7, shade=0.04)
+    add(30, 55, -1.40, (2.25, 1.32), 44, kind="glass", thick=0.044, shadow=0.6, shade=0.13)
+    add(415, 90, -1.20, (2.05, 1.22), -36, kind="glass", thick=0.044, shadow=0.6, shade=0.11)
+    add(-25, 205, -0.80, (2.15, 1.28), 60, kind="glass", thick=0.048, shadow=0.7, shade=0.04)
+    add(460, 195, -0.65, (2.05, 1.22), -52, kind="glass", thick=0.048, shadow=0.7, shade=0.04)
 
     # floor planes under the mark, resolving into the page
-    add(215, 320, -0.45, (2.60, 1.40), 16, kind="ivory", thick=0.048,
+    add(215, 320, -0.25, (2.60, 1.40), 16, kind="ivory", thick=0.062,
         shadow=0.7, rim=0.45)
-    add(120, 345, -0.20, (2.15, 1.22), 38, kind="glass", thick=0.038, shadow=0.65)
-    add(330, 360, -0.05, (1.90, 1.10), -14, kind="glass", thick=0.038, shadow=0.6)
+    add(120, 345, 0.15, (2.15, 1.22), 38, kind="glass", thick=0.046, shadow=0.65)
+    add(330, 360, 0.45, (1.90, 1.10), -14, kind="glass", thick=0.046, shadow=0.6)
     return s.svg("m", None)
