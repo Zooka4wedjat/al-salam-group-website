@@ -12,8 +12,8 @@
   var lang = html.getAttribute("lang") || "ar";
 
   var TEXT = {
-    ar: { count: function (n) { if (n === 1) return "منتج واحد"; if (n === 2) return "منتجين"; if (n >= 3 && n <= 10) return n + " منتجات"; return n + " منتج"; }, all: "كل المنتجات" },
-    en: { count: function (n) { return n + (n === 1 ? " product" : " products"); }, all: "All products" }
+    ar: { count: function (n) { return n + " عناصر مبدئية"; }, all: "كل الأقسام" },
+    en: { count: function (n) { return n + (n === 1 ? " placeholder item" : " placeholder items"); }, all: "All categories" }
   }[lang] || null;
 
   /* ---- sticky header shadow ------------------------------------------- */
