@@ -125,7 +125,10 @@
     <h2 class="section-title">رحلة السلام جروب</h2>
     <p class="section-lead">صور قديمة وحديثة من رحلة الشركة، من 2001 لـ 2026. الصور بتتضاف بعد استلامها من الشركة.</p>
     <figure class="journey-collage">
-      <img src="assets/img/journey-collage.jpg" width="1066" height="1280" alt="كولاج صور يوثّق محطات رحلة السلام جروب" loading="lazy">
+      <button class="collage-open" type="button" aria-haspopup="dialog"
+              aria-controls="collageLightbox" aria-label="تكبير صورة رحلة السلام جروب">
+        <img src="assets/img/journey-collage.jpg" width="1066" height="1280" alt="كولاج صور يوثّق محطات رحلة السلام جروب" loading="lazy">
+      </button>
     </figure>
     <ul class="gallery-grid">
         <li class="gallery-slot"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="14" rx="2.2"/><circle cx="8.6" cy="10" r="1.5"/><path d="m4.5 17.5 4.6-4.3 3.3 3 2.6-2.4 4.5 4.2"/></svg><span>صورة قديمة</span><em>الصورة بتتضاف</em></li>
@@ -192,5 +195,20 @@
   </div>
 </footer>
 <script src="assets/js/main.js" defer></script>
+
+<div class="collage-lightbox" id="collageLightbox" role="dialog" aria-modal="true"
+     aria-label="صورة رحلة السلام جروب بالحجم الكامل" hidden>
+  <div class="cl-stage" data-stage>
+    <img class="cl-img" data-img src="assets/img/journey-collage.jpg"
+         width="1066" height="1280" alt="كولاج صور يوثّق محطات رحلة السلام جروب" draggable="false">
+  </div>
+  <div class="cl-tools">
+    <button class="cl-btn" type="button" data-zoom-out aria-label="تصغير"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 12h13.6"/></svg></button>
+    <button class="cl-btn" type="button" data-reset aria-label="الحجم الأصلي"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 4.6H4.6v4.6"/><path d="M14.8 4.6h4.6v4.6"/><path d="M19.4 14.8v4.6h-4.6"/><path d="M4.6 14.8v4.6h4.6"/></svg></button>
+    <button class="cl-btn" type="button" data-zoom-in aria-label="تكبير"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.2v13.6"/><path d="M5.2 12h13.6"/></svg></button>
+  </div>
+  <button class="cl-close" type="button" data-close aria-label="إغلاق"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg></button>
+</div>
+<script src="assets/js/collage.js" defer></script>
 </body>
 </html>

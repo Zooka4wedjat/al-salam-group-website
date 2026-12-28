@@ -189,6 +189,10 @@ AR = {
                           "صورة حديثة", "صورة حديثة", "صورة حديثة"],
                 "slot_note": "الصورة بتتضاف",
                 "collage_alt": "كولاج صور يوثّق محطات رحلة السلام جروب",
+                "collage_open": "تكبير صورة رحلة السلام جروب",
+                "collage_dialog": "صورة رحلة السلام جروب بالحجم الكامل",
+                "zoom_in": "تكبير", "zoom_out": "تصغير",
+                "zoom_reset": "الحجم الأصلي", "close": "إغلاق",
             },
             "closing": {
                 "line": "تاريخ طويل... ومستقبل واعد",
@@ -434,6 +438,10 @@ EN = {
                 "slot_note": "Photo to be added",
                 "collage_alt": "Collage of photos documenting the milestones of the "
                                "El Salam Group journey",
+                "collage_open": "Enlarge the journey collage",
+                "collage_dialog": "The El Salam Group journey collage, full size",
+                "zoom_in": "Zoom in", "zoom_out": "Zoom out",
+                "zoom_reset": "Actual size", "close": "Close",
             },
             "closing": {
                 "line": "A long history... and a promising future",

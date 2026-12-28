@@ -57,6 +57,10 @@ ICONS = {
     "play": '<circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.7 15.4 12l-5.2 3.3V8.7Z"/>',
     "image": '<rect x="3.2" y="5" width="17.6" height="14" rx="2.2"/><circle cx="8.6" cy="10" r="1.5"/>'
              '<path d="m4.5 17.5 4.6-4.3 3.3 3 2.6-2.4 4.5 4.2"/>',
+    "plus": '<path d="M12 5.2v13.6"/><path d="M5.2 12h13.6"/>',
+    "minus": '<path d="M5.2 12h13.6"/>',
+    "fit": '<path d="M9.2 4.6H4.6v4.6"/><path d="M14.8 4.6h4.6v4.6"/>'
+           '<path d="M19.4 14.8v4.6h-4.6"/><path d="M4.6 14.8v4.6h4.6"/>',
 }
 
 
@@ -256,7 +260,7 @@ def footer(lang):
     )
 
 
-def shell(lang, page, title, description, body, body_class=""):
+def shell(lang, page, title, description, body, body_class="", extra=""):
     c = C.CONTENT[lang]
     a = assets(lang)
     page_file = dict((k, f) for k, _ar, _en, f in C.NAV).get(page, "index.html")
@@ -292,7 +296,7 @@ def shell(lang, page, title, description, body, body_class=""):
 </main>
 {footer}
 <script src="{a}assets/js/main.js" defer></script>
-</body>
+{extra}</body>
 </html>
 """.format(
         lang=lang,
@@ -308,6 +312,7 @@ def shell(lang, page, title, description, body, body_class=""):
         header=header(lang, page),
         body=body,
         footer=footer(lang),
+        extra=(extra + "\n") if extra else "",
     )
 
 
@@ -783,7 +788,10 @@ def build_about(lang):
     <h2 class="section-title">%s</h2>
     <p class="section-lead">%s</p>
     <figure class="journey-collage">
-      <img src="%sassets/img/journey-collage.jpg" width="1066" height="1280" alt="%s" loading="lazy">
+      <button class="collage-open" type="button" aria-haspopup="dialog"
+              aria-controls="collageLightbox" aria-label="%s">
+        <img src="%sassets/img/journey-collage.jpg" width="1066" height="1280" alt="%s" loading="lazy">
+      </button>
     </figure>
     <ul class="gallery-grid">
         %s
@@ -804,11 +812,34 @@ def build_about(lang):
         esc(chair["eyebrow"]), esc(chair["name"]), esc(chair["role"]), esc(chair["msg_ph"]),
         icon("play", 26), esc(chair["video_ph"]), esc(chair["video_note"]),
         esc(gal["eyebrow"]), esc(gal["title"]), esc(gal["lead"].format(end=end_year)),
+        esc(gal["collage_open"]),
         assets(lang), esc(gal["collage_alt"]),
         slots, esc(gal["range"].format(end=end_year)),
         esc(p["closing"]["line"]), esc(p["closing"]["brand"]),
     )
-    return shell(lang, "about", p["title"], p["lead"], body)
+    lightbox = """
+<div class="collage-lightbox" id="collageLightbox" role="dialog" aria-modal="true"
+     aria-label="%s" hidden>
+  <div class="cl-stage" data-stage>
+    <img class="cl-img" data-img src="%sassets/img/journey-collage.jpg"
+         width="1066" height="1280" alt="%s" draggable="false">
+  </div>
+  <div class="cl-tools">
+    <button class="cl-btn" type="button" data-zoom-out aria-label="%s">%s</button>
+    <button class="cl-btn" type="button" data-reset aria-label="%s">%s</button>
+    <button class="cl-btn" type="button" data-zoom-in aria-label="%s">%s</button>
+  </div>
+  <button class="cl-close" type="button" data-close aria-label="%s">%s</button>
+</div>
+<script src="%sassets/js/collage.js" defer></script>""" % (
+        esc(gal["collage_dialog"]), assets(lang), esc(gal["collage_alt"]),
+        esc(gal["zoom_out"]), icon("minus", 20),
+        esc(gal["zoom_reset"]), icon("fit", 20),
+        esc(gal["zoom_in"]), icon("plus", 20),
+        esc(gal["close"]), icon("close", 22),
+        assets(lang),
+    )
+    return shell(lang, "about", p["title"], p["lead"], body, "", lightbox)
 
 
 # --------------------------------------------------------------------------- #

@@ -974,6 +974,58 @@ a.contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); b
 .journey-collage { margin: 1.7rem 0 0; }
 .journey-collage img { display: block; width: 100%; max-width: 1066px; height: auto; margin-inline: auto; }
 
+/* The collage opens into a full-screen viewer. The in-page thumbnail keeps
+   exactly the box it had; only the click behaviour is new. */
+.journey-collage .collage-open {
+  display: block; width: 100%; padding: 0; border: 0; background: none;
+  cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+}
+.journey-collage .collage-open:focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 6px;
+}
+
+.collage-lightbox {
+  position: fixed; inset: 0; z-index: 120;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  gap: .4rem; padding: 3.2rem .9rem 1.1rem;
+  background: #0d2246;
+  overscroll-behavior: contain;
+}
+.collage-lightbox[hidden] { display: none; }
+
+.cl-stage {
+  position: relative; min-height: 0; overflow: hidden;
+  display: grid; place-items: center;
+  touch-action: none; cursor: zoom-in;
+}
+.cl-stage.is-zoomed { cursor: grab; }
+.cl-stage.is-dragging { cursor: grabbing; }
+.cl-img {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain;
+  transform-origin: center center; will-change: transform;
+  user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+}
+
+.cl-tools { display: flex; gap: .55rem; justify-content: center; }
+.cl-btn, .cl-close {
+  display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgb(255 255 255 / .28); border-radius: 999px;
+  background: rgb(255 255 255 / .10); color: #fff;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background .18s ease, border-color .18s ease;
+}
+.cl-btn { width: 2.9rem; height: 2.9rem; }
+.cl-close { position: absolute; inset-block-start: 1rem; inset-inline-end: 1rem; width: 2.8rem; height: 2.8rem; }
+.cl-btn:hover, .cl-close:hover { background: rgb(255 255 255 / .2); border-color: rgb(255 255 255 / .5); }
+.cl-btn:focus-visible, .cl-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+html.lb-open, html.lb-open body { overflow: hidden; }
+
+@media (max-width: 559px) {
+  .collage-lightbox { padding: 3rem .5rem .9rem; }
+  .cl-btn { width: 2.7rem; height: 2.7rem; }
+}
+
 .closing-band {
   background: var(--platinum-2); border-block-start: 1px solid rgb(var(--silver-rgb) / .45);
   padding-block: 2.8rem; text-align: center;
