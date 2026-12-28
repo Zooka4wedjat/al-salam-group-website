@@ -111,6 +111,31 @@ alpha-trimmed; the pixels themselves are untouched. `logo-128.png` (header),
 platinum tile) are plain downscales of that master. The header and footer show
 the mark alone — no wordmark was typeset beside it.
 
+### Geometry
+
+The layered architecture is drawn in CSS only — no background images, no new
+dependencies — so it scales with the layout and stays crisp at any density.
+
+- **Hero** — `.hero-geo` holds nine slabs (`.hs-1` … `.hs-9`): thin-edged
+  rectangular and angled planes at three depths behind the logo plate, warm
+  ivory and frosted with a faint azure tint, each carrying a fine silver
+  border and one hairline edge highlight that fades into muted bronze. The
+  plate itself sits at the front on `.geo-step-1…3`, three platforms that
+  step back and down, so the logo reads as raised rather than pasted on.
+  Slabs pass behind the plate and stop short of the Arabic headline; the text
+  side keeps only two very faint planes at the outer edge.
+- **Section seams** — a shallow tilted ledge with a bronze hairline marks the
+  top of the ivory bands, and the page head of the inner pages carries the
+  same ledge along its lower seam, on the side away from the heading.
+- **CTA card** — one angled glass plane in the corner, behind the copy.
+- **Mobile** — the composition is re-cut, not switched off: the plate narrows
+  to 87% so slabs stay visible on both sides, four slabs are re-positioned as
+  a tighter stack, and the platforms tighten under the plate. The headline
+  stays clear of every plane.
+
+Bronze and azure stay at hairline weight throughout: bronze only on thin
+edges, azure only as a glass tint and edge glow.
+
 ## Page structure
 
 - **Home** — a light hero of layered glass panels: the logo on a large glass

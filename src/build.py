@@ -348,6 +348,17 @@ def hero(lang):
         l1, l2 = raw, ""
     return """
 <section class="hero">
+  <div class="hero-geo" aria-hidden="true">
+    <span class="hs hs-1"></span>
+    <span class="hs hs-2"></span>
+    <span class="hs hs-3"></span>
+    <span class="hs hs-4"></span>
+    <span class="hs hs-5 is-glass"></span>
+    <span class="hs hs-6 is-glass"></span>
+    <span class="hs hs-7 is-glass"></span>
+    <span class="hs hs-8"></span>
+    <span class="hs hs-9"></span>
+  </div>
   <div class="container hero-in">
     <div class="hero-copy">
       <p class="hero-kicker">{kicker}</p>
@@ -359,7 +370,11 @@ def hero(lang):
       </div>
     </div>
     <div class="hero-art">
-      <div class="geo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="geo" aria-hidden="true">
+        <span class="geo-step geo-step-1"></span>
+        <span class="geo-step geo-step-2"></span>
+        <span class="geo-step geo-step-3"></span>
+      </div>
       <div class="hero-plate">
         <img class="hero-logo" src="{a}assets/img/logo.png" width="752" height="801" alt="{brand}">
       </div>
