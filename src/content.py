@@ -133,7 +133,7 @@ AR = {
         "btn2": "الفروع",
     },
     "footer": {
-        "about": "السلام جروب — تصنيع وتجارة الملابس الجاهزة. من سنة 2001.",
+        "about": "السلام جروب — متخصصون في تسويق وتجارة الملابس الجاهزة منذ عام 2001.",
         "quick": "روابط سريعة",
         "quick_items": [
             ("الرئيسية", "index.html"),
@@ -214,8 +214,8 @@ AR = {
         },
         "careers": {
             "title": "الوظائف",
-            "lead": "عندنا نوعين من الفرص: أونلاين وأوفلاين. كل نوع له مسار تقديم لوحده، "
-                    "والاستمارة بتتضاف في المرحلة الجاية.",
+            "lead": "اختر المسار المناسب لك، وتعرّف على فرص العمل المتاحة أونلاين "
+                    "أو داخل فروعنا ومخازننا.",
             "hero_alt": "تصميم شجرة السلام جروب: شعار الشركة في وسط الشجرة، "
                         "وفروعها بتحمل صور من فرق العمل، وجذورها أيادي متشابكة",
             "slogan": "كن جزءًا من رحلتنا... وشاركنا صناعة المستقبل",
@@ -383,7 +383,8 @@ EN = {
         "btn2": "Branches",
     },
     "footer": {
-        "about": "El Salam Group — garment manufacturing and trade. Since 2001.",
+        "about": "El Salam Group — Specialists in the marketing and trade of ready-made "
+                 "garments since 2001.",
         "quick": "Quick links",
         "quick_items": [
             ("Home", "index.html"),
@@ -467,8 +468,8 @@ EN = {
         },
         "careers": {
             "title": "Careers",
-            "lead": "There are two kinds of opportunity: online and offline. Each has its own "
-                    "application path, and the forms arrive in the next phase.",
+            "lead": "Choose the path that suits you and explore opportunities online or "
+                    "within our branches and warehouses.",
             "hero_alt": "The El Salam Group tree artwork: the company logo at the "
                         "centre of the tree, teams from the company along its "
                         "branches, and interlocked hands at its roots",

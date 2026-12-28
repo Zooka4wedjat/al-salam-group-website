@@ -939,6 +939,7 @@ def careers_hero(c, p, prefix):
     <div class="careers-hero-copy">
       <h1>%s</h1>
       <p class="careers-slogan">%s</p>
+      <p class="careers-intro">%s</p>
       <p class="page-note">%s %s</p>
     </div>
   </div>
@@ -946,6 +947,7 @@ def careers_hero(c, p, prefix):
         esc(c["nav_home"]), esc(p["title"]),
         prefix, esc(p["hero_alt"]),
         esc(p["title"]), esc(p["slogan"]),
+        esc(p["lead"]),
         icon("info", 16), esc(c["ph_note"]),
     )
 
@@ -955,9 +957,8 @@ def build_careers(lang):
     p = c["pages"]["careers"]
     body = """
 %s
-<section class="section">
+<section class="section careers-paths">
   <div class="container">
-    <p class="careers-lead">%s</p>
     <div class="careers-split">
       %s
       %s
@@ -972,7 +973,6 @@ def build_careers(lang):
 </section>
 %s""" % (
         careers_hero(c, p, assets(lang)),
-        esc(p["lead"]),
         career_panel(p["online"], "online"),
         career_panel(p["offline"], "offline"),
         icon("info", 18), esc(p["note"]),

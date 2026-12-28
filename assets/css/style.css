@@ -757,27 +757,30 @@ html[lang="en"] .card-body strong { font-family: var(--latin); }
    slogan, read as one composition. The artwork is shown whole at every
    width, aspect ratio kept, never cropped and never upscaled (native 1280px;
    the container caps it lower). */
-.careers-hero { padding-block: 1.2rem 0; }
-.careers-hero .crumbs { margin-block-end: .9rem; }
-.careers-hero-figure { margin: 0; }
+.careers-hero { padding-block: .7rem 0; }
+.careers-hero .crumbs { margin-block-end: .7rem; }
+/* The artwork keeps its own ratio and is never cropped: on a short desktop
+   window the width follows a capped height so the title still shows below it
+   on open. On phones the container is the limit. */
+.careers-hero-figure { margin: 0 auto; max-width: min(100%, 82vh); }
 .careers-hero-figure img {
   display: block; width: 100%; height: auto;
   box-shadow: var(--shadow);
 }
-.careers-hero-copy { max-width: 44rem; margin: 1.7rem auto 0; text-align: center; }
+.careers-hero-copy { max-width: 44rem; margin: 1.05rem auto 0; text-align: center; }
 .careers-hero-copy h1 {
   margin: 0; color: var(--blue); font-size: clamp(1.9rem, 4.8vw, 2.8rem);
 }
 .careers-slogan {
-  margin: .6rem 0 0; font-family: var(--head); font-weight: 700;
+  margin: .5rem 0 0; font-family: var(--head); font-weight: 700;
   color: var(--bronze-ink); font-size: clamp(1.05rem, 2.5vw, 1.4rem);
   line-height: 1.55;
 }
-.careers-hero-copy .page-note { margin-block-start: 1.1rem; }
-.careers-lead {
-  max-width: 62ch; margin: 0 auto 1.6rem; text-align: center;
-  color: var(--ink-soft);
+.careers-intro {
+  max-width: 56ch; margin: .65rem auto 0; color: var(--ink-soft);
 }
+.careers-hero-copy .page-note { margin-block-start: .9rem; }
+.careers-paths { padding-block-start: 2.2rem; }
 .careers-note {
   display: flex; align-items: center; justify-content: center; gap: .5rem;
   max-width: 46rem; margin: 0 auto; text-align: center;
