@@ -218,18 +218,19 @@ AR = {
                     "والاستمارة بتتضاف في المرحلة الجاية.",
             "hero_alt": "تصميم شجرة السلام جروب: شعار الشركة في وسط الشجرة، "
                         "وفروعها بتحمل صور من فرق العمل، وجذورها أيادي متشابكة",
+            "slogan": "كن جزءًا من رحلتنا... وشاركنا صناعة المستقبل",
             "online": {
                 "tag": "أونلاين",
-                "title": "فرص أونلاين",
-                "body": "شغل بيتنفذ أونلاين، من أي مكان.",
+                "title": "فرص العمل أونلاين",
+                "body": "العمل عن بُعد من أي مكان، وفق طبيعة المهام المتاحة.",
                 "poster_ph": "بوستر الفرص الأونلاين بيتضاف هنا",
                 "path": "مسار التقديم — أونلاين",
                 "soon": "الاستمارة بتتضاف في المرحلة الجاية",
             },
             "offline": {
                 "tag": "أوفلاين",
-                "title": "فرص أوفلاين",
-                "body": "شغل في الفروع والمخازن.",
+                "title": "فرص العمل أوفلاين",
+                "body": "فرص العمل داخل فروع ومخازن السلام جروب.",
                 "poster_ph": "بوستر الفرص الأوفلاين بيتضاف هنا",
                 "path": "مسار التقديم — أوفلاين",
                 "soon": "الاستمارة بتتضاف في المرحلة الجاية",
@@ -245,7 +246,7 @@ AR = {
                 "المحافظة",
                 "كود الإعلان أو المصدر",
             ],
-            "note": "مفيش وظايف معلنة على الموقع لحد ما القايمة الرسمية توصل من الشركة.",
+            "note": "مفيش وظائف معلنة على الموقع لحد ما توصل القايمة الرسمية من الشركة.",
         },
         "branches": {
             "title": "الفروع",
@@ -471,18 +472,19 @@ EN = {
             "hero_alt": "The El Salam Group tree artwork: the company logo at the "
                         "centre of the tree, teams from the company along its "
                         "branches, and interlocked hands at its roots",
+            "slogan": "Be part of our journey and help shape the future.",
             "online": {
                 "tag": "Online",
-                "title": "Online opportunities",
-                "body": "Work delivered online, from anywhere.",
+                "title": "Online work opportunities",
+                "body": "Remote work from anywhere, depending on the tasks available.",
                 "poster_ph": "Online opportunities poster goes here",
                 "path": "Application path — online",
                 "soon": "The form arrives in the next phase",
             },
             "offline": {
                 "tag": "Offline",
-                "title": "Offline opportunities",
-                "body": "Work in the branches and warehouses.",
+                "title": "Offline work opportunities",
+                "body": "Work opportunities inside El Salam Group's branches and warehouses.",
                 "poster_ph": "Offline opportunities poster goes here",
                 "path": "Application path — offline",
                 "soon": "The form arrives in the next phase",
@@ -498,8 +500,8 @@ EN = {
                 "Governorate",
                 "Advertisement or source code",
             ],
-            "note": "No vacancies are published on the site until the official list arrives "
-                    "from the company.",
+            "note": "No roles are advertised on the site yet, until the official list "
+                    "arrives from the company.",
         },
         "branches": {
             "title": "Branches",

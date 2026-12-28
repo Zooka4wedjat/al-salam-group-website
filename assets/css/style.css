@@ -753,15 +753,37 @@ html[lang="en"] .card-body strong { font-family: var(--latin); }
   border: 1px solid rgb(var(--bronze-rgb) / .4);
   padding: .2rem .65rem; border-radius: 999px; margin-block-end: .4rem;
 }
-/* The careers hero artwork: shown whole at every width, aspect ratio kept,
-   never cropped and never upscaled (native 1280px; the container caps it
-   lower). Sits directly under the page head and leads into the two paths. */
-.careers-hero-media { padding-block: 2.2rem 0; }
+/* Careers opening: the tree artwork first, then the page title and the
+   slogan, read as one composition. The artwork is shown whole at every
+   width, aspect ratio kept, never cropped and never upscaled (native 1280px;
+   the container caps it lower). */
+.careers-hero { padding-block: 1.2rem 0; }
+.careers-hero .crumbs { margin-block-end: .9rem; }
 .careers-hero-figure { margin: 0; }
 .careers-hero-figure img {
   display: block; width: 100%; height: auto;
   box-shadow: var(--shadow);
 }
+.careers-hero-copy { max-width: 44rem; margin: 1.7rem auto 0; text-align: center; }
+.careers-hero-copy h1 {
+  margin: 0; color: var(--blue); font-size: clamp(1.9rem, 4.8vw, 2.8rem);
+}
+.careers-slogan {
+  margin: .6rem 0 0; font-family: var(--head); font-weight: 700;
+  color: var(--bronze-ink); font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+  line-height: 1.55;
+}
+.careers-hero-copy .page-note { margin-block-start: 1.1rem; }
+.careers-lead {
+  max-width: 62ch; margin: 0 auto 1.6rem; text-align: center;
+  color: var(--ink-soft);
+}
+.careers-note {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  max-width: 46rem; margin: 0 auto; text-align: center;
+  color: var(--ink-soft); font-size: .9rem;
+}
+.careers-note .ico { color: var(--bronze-ink); flex: none; }
 
 .careers-split { display: grid; gap: 1.2rem; }
 .career-panel {

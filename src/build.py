@@ -926,38 +926,56 @@ def apply_block(p, key, title, soon):
       </article>""" % (key, esc(title), fields, esc(soon))
 
 
+def careers_hero(c, p, prefix):
+    """The careers opening: the company's tree artwork first, then the page
+    title, then the slogan, as one composition."""
+    return """
+<section class="careers-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">%s</a> <span>/</span> <span>%s</span></nav>
+    <figure class="careers-hero-figure">
+      <img src="%sassets/img/salam-tree.jpg" width="1280" height="1024" alt="%s">
+    </figure>
+    <div class="careers-hero-copy">
+      <h1>%s</h1>
+      <p class="careers-slogan">%s</p>
+      <p class="page-note">%s %s</p>
+    </div>
+  </div>
+</section>""" % (
+        esc(c["nav_home"]), esc(p["title"]),
+        prefix, esc(p["hero_alt"]),
+        esc(p["title"]), esc(p["slogan"]),
+        icon("info", 16), esc(c["ph_note"]),
+    )
+
+
 def build_careers(lang):
     c = C.CONTENT[lang]
     p = c["pages"]["careers"]
     body = """
 %s
-<section class="section careers-hero-media">
-  <div class="container">
-    <figure class="careers-hero-figure">
-      <img src="%sassets/img/salam-tree.jpg" width="1280" height="1024"
-           alt="%s">
-    </figure>
-  </div>
-</section>
-
 <section class="section">
-  <div class="container careers-split">
-    %s
-    %s
+  <div class="container">
+    <p class="careers-lead">%s</p>
+    <div class="careers-split">
+      %s
+      %s
+    </div>
   </div>
 </section>
 
 <section class="section section-ivory">
   <div class="container">
-    <p class="note">%s</p>
+    <p class="careers-note">%s %s</p>
   </div>
 </section>
 %s""" % (
-        page_head(c, p["title"], p["lead"], c["ph_note"]),
-        assets(lang), esc(p["hero_alt"]),
+        careers_hero(c, p, assets(lang)),
+        esc(p["lead"]),
         career_panel(p["online"], "online"),
         career_panel(p["offline"], "offline"),
-        esc(p["note"]),
+        icon("info", 18), esc(p["note"]),
         cta_strip(lang),
     )
     return shell(lang, "careers", p["title"], p["lead"], body)
