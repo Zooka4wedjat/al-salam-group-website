@@ -753,6 +753,16 @@ html[lang="en"] .card-body strong { font-family: var(--latin); }
   border: 1px solid rgb(var(--bronze-rgb) / .4);
   padding: .2rem .65rem; border-radius: 999px; margin-block-end: .4rem;
 }
+/* The careers hero artwork: shown whole at every width, aspect ratio kept,
+   never cropped and never upscaled (native 1280px; the container caps it
+   lower). Sits directly under the page head and leads into the two paths. */
+.careers-hero-media { padding-block: 2.2rem 0; }
+.careers-hero-figure { margin: 0; }
+.careers-hero-figure img {
+  display: block; width: 100%; height: auto;
+  box-shadow: var(--shadow);
+}
+
 .careers-split { display: grid; gap: 1.2rem; }
 .career-panel {
   display: grid; gap: .6rem; align-content: start;
@@ -973,14 +983,6 @@ a.contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); b
    1066px so it is never upscaled and stays crisp on wide screens. */
 .journey-collage { margin: 1.7rem 0 0; }
 .journey-collage img { display: block; width: 100%; max-width: 1066px; height: auto; margin-inline: auto; }
-
-/* The company's own tree artwork: its own band, shown whole at every width,
-   never cropped, never upscaled (native 1280px; the container caps it lower). */
-.vision-figure { margin: 0; }
-.vision-figure img {
-  display: block; width: 100%; height: auto;
-  box-shadow: var(--shadow);
-}
 
 /* The collage opens into a full-screen viewer. The in-page thumbnail keeps
    exactly the box it had; only the click behaviour is new. */

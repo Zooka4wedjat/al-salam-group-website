@@ -194,10 +194,6 @@ AR = {
                 "zoom_in": "تكبير", "zoom_out": "تصغير",
                 "zoom_reset": "الحجم الأصلي", "close": "إغلاق",
             },
-            "vision": {
-                "alt": "تصميم شجرة السلام جروب: شعار الشركة في وسط الشجرة، "
-                       "وفروعها بتحمل صور من فرق العمل، وجذورها أيادي متشابكة",
-            },
             "closing": {
                 "line": "تاريخ طويل... ومستقبل واعد",
                 "brand": "السلام جروب – منذ 2001",
@@ -220,6 +216,8 @@ AR = {
             "title": "الوظائف",
             "lead": "عندنا نوعين من الفرص: أونلاين وأوفلاين. كل نوع له مسار تقديم لوحده، "
                     "والاستمارة بتتضاف في المرحلة الجاية.",
+            "hero_alt": "تصميم شجرة السلام جروب: شعار الشركة في وسط الشجرة، "
+                        "وفروعها بتحمل صور من فرق العمل، وجذورها أيادي متشابكة",
             "online": {
                 "tag": "أونلاين",
                 "title": "فرص أونلاين",
@@ -447,11 +445,6 @@ EN = {
                 "zoom_in": "Zoom in", "zoom_out": "Zoom out",
                 "zoom_reset": "Actual size", "close": "Close",
             },
-            "vision": {
-                "alt": "The El Salam Group tree artwork: the company logo at the "
-                       "centre of the tree, teams from the company along its "
-                       "branches, and interlocked hands at its roots",
-            },
             "closing": {
                 "line": "A long history... and a promising future",
                 "brand": "El Salam Group - since 2001",
@@ -475,6 +468,9 @@ EN = {
             "title": "Careers",
             "lead": "There are two kinds of opportunity: online and offline. Each has its own "
                     "application path, and the forms arrive in the next phase.",
+            "hero_alt": "The El Salam Group tree artwork: the company logo at the "
+                        "centre of the tree, teams from the company along its "
+                        "branches, and interlocked hands at its roots",
             "online": {
                 "tag": "Online",
                 "title": "Online opportunities",

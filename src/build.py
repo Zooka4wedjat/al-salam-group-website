@@ -800,15 +800,6 @@ def build_about(lang):
   </div>
 </section>
 
-<section class="section section-ivory vision-band">
-  <div class="container">
-    <figure class="vision-figure">
-      <img src="%sassets/img/salam-tree.jpg" width="1280" height="1024"
-           alt="%s" loading="lazy">
-    </figure>
-  </div>
-</section>
-
 <section class="closing-band">
   <div class="container">
     <p class="closing-line">%s</p>
@@ -824,7 +815,6 @@ def build_about(lang):
         esc(gal["collage_open"]),
         assets(lang), esc(gal["collage_alt"]),
         slots, esc(gal["range"].format(end=end_year)),
-        assets(lang), esc(p["vision"]["alt"]),
         esc(p["closing"]["line"]), esc(p["closing"]["brand"]),
     )
     lightbox = """
@@ -941,6 +931,15 @@ def build_careers(lang):
     p = c["pages"]["careers"]
     body = """
 %s
+<section class="section careers-hero-media">
+  <div class="container">
+    <figure class="careers-hero-figure">
+      <img src="%sassets/img/salam-tree.jpg" width="1280" height="1024"
+           alt="%s">
+    </figure>
+  </div>
+</section>
+
 <section class="section">
   <div class="container careers-split">
     %s
@@ -955,6 +954,7 @@ def build_careers(lang):
 </section>
 %s""" % (
         page_head(c, p["title"], p["lead"], c["ph_note"]),
+        assets(lang), esc(p["hero_alt"]),
         career_panel(p["online"], "online"),
         career_panel(p["offline"], "offline"),
         esc(p["note"]),
