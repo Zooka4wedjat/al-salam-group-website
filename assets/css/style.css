@@ -359,28 +359,19 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
 
 .hero-art { position: relative; display: grid; place-items: center; padding-block: .4rem; }
 
-.hero-plate {
+/* The mark floats directly on the geometry: no card, no plate, no frame.
+   Separation is carried only by a soft shadow that follows the logo's own
+   silhouette, so the slabs stay visible right up to its edges. */
+.hero-mark {
   position: relative; z-index: 4;
   display: grid; place-items: center;
   width: 100%;
-  padding: clamp(1.2rem, 5vw, 2.4rem);
-  border-radius: var(--radius-lg);
-  background: var(--glass-strong);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-lg),
-              0 14px 0 -4px rgb(255 255 255 / .55),
-              0 14px 0 -3px rgb(var(--bronze-rgb) / .22),
-              inset 0 1px 0 rgb(255 255 255 / .95),
-              inset 0 0 0 1px rgb(var(--bronze-rgb) / .14);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
 }
-.hero-plate::before {
-  content: ""; position: absolute; inset-block-start: 0; inset-inline: 12%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(var(--azure-rgb) / .85), transparent);
+.hero-logo {
+  width: min(240px, 70%); height: auto;
+  filter: drop-shadow(0 20px 30px rgb(var(--blue-rgb) / .18))
+          drop-shadow(0 2px 3px rgb(var(--blue-rgb) / .10));
 }
-.hero-logo { width: min(230px, 64%); height: auto; filter: drop-shadow(0 18px 26px rgb(var(--blue-rgb) / .16)); }
 
 /* Architectural geometry -------------------------------------------------
    Large thin-edged slabs crossing the hero at different depths, the way the
@@ -388,19 +379,29 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
    the edges, and stay palest on the side that carries the Arabic text. */
 .hero-geo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .hero-geo .hs {
-  position: absolute; display: block; border-radius: 20px;
-  background: linear-gradient(160deg, #fffefb 0%, #f6f3ec 46%, #e9e5db 100%);
-  border: 1px solid rgb(var(--silver-rgb) / .85);
-  box-shadow: 0 26px 54px rgb(var(--blue-rgb) / .13),
-              0 2px 0 rgb(var(--silver-rgb) / .45),
-              inset 0 1px 0 rgb(255 255 255 / .95);
+  position: absolute; display: block; border-radius: 8px;
+  background: linear-gradient(160deg, #fefdf9 0%, #f3efe6 46%, #e4dfd2 100%);
+  border: 1px solid rgb(var(--silver-rgb) / .95);
+  /* A visible side face gives every sheet real thickness, then a soft
+     contact shadow under it, so overlapping planes read as stacked boards
+     rather than flat tinted rectangles. */
+  box-shadow: 0 4px 0 rgb(216 210 197 / 1),
+              0 5px 0 rgb(var(--bronze-rgb) / .32),
+              0 22px 44px rgb(var(--blue-rgb) / .14),
+              inset 0 1px 0 rgb(255 255 255 / 1);
 }
 .hero-geo .hs.is-glass {
-  background: linear-gradient(160deg, rgb(255 255 255 / .88), rgb(var(--azure-rgb) / .16) 62%, rgb(var(--grey-rgb) / .28));
+  background: linear-gradient(160deg, rgb(255 255 255 / .9), rgb(var(--azure-rgb) / .26) 58%, rgb(var(--grey-rgb) / .34));
+  border-color: rgb(var(--azure-rgb) / .62);
+  box-shadow: 0 4px 0 rgb(203 228 240 / 1),
+              0 5px 0 rgb(var(--azure-rgb) / .5),
+              0 20px 40px rgb(var(--blue-rgb) / .12),
+              inset 0 1px 0 rgb(255 255 255 / .95),
+              inset 0 0 0 1px rgb(var(--azure-rgb) / .18);
 }
 .hero-geo .hs::after {
-  content: ""; position: absolute; inset-inline: 4%; inset-block-start: -1px; height: 2px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 1) 20%, rgb(var(--bronze-rgb) / .6) 68%, transparent);
+  content: ""; position: absolute; inset-inline: 3%; inset-block-start: -1px; height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 1) 18%, rgb(var(--bronze-rgb) / .8) 64%, transparent);
 }
 .hero-geo .hs-1 {
   inset-inline-end: -10%; inset-block-start: -20%; width: 76%; height: 74%;
@@ -446,30 +447,37 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
 }
 .hero-geo .hs-8::after, .hero-geo .hs-9::after { display: none; }
 
-/* The plate sits on a stack of platforms, each one stepping back and down */
-.geo { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.geo .geo-step {
-  position: absolute; display: block; border-radius: 22px;
-  background: linear-gradient(155deg, rgb(255 255 255 / .72), rgb(var(--platinum-2) / .5));
-  border: 1px solid rgb(var(--silver-rgb) / .55);
-  box-shadow: 0 26px 50px rgb(var(--blue-rgb) / .08);
+/* Edge-on plates: almost no face, mostly a fine bright edge with a bronze
+   underside, so the stack reads as real sheets of material in depth. */
+.hero-geo .hs.is-thin {
+  height: 10px; border-radius: 4px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f4f0e7 52%, #d6cfc1 100%);
+  border-color: rgb(var(--silver-rgb) / .9);
+  box-shadow: 0 12px 24px rgb(var(--blue-rgb) / .14);
 }
-.geo .geo-step::after {
-  content: ""; position: absolute; inset-inline: 8%; inset-block-start: -1px; height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(var(--bronze-rgb) / .45), transparent);
+.hero-geo .hs.is-thin::after {
+  inset-inline: 1%; height: 1px; inset-block-start: 0;
+  background: linear-gradient(90deg, transparent, rgb(var(--bronze-rgb) / .9) 42%, transparent);
 }
-.geo .geo-step::before {
-  content: ""; position: absolute; inset-inline: 10%; inset-block-end: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(var(--bronze-rgb) / .28), transparent);
+.hero-geo .hs-10 { inset-inline-end: -18%; inset-block-start: 1.5%; width: 56%; transform: rotate(-15deg); }
+.hero-geo .hs-11 { inset-inline-end: -12%; inset-block-start: 92%; width: 52%; transform: rotate(-6deg); }
+.hero-geo .hs-12 { display: none; }
+.hero-geo .hs-13 { inset-inline-end: -22%; inset-block-start: 74%; width: 30%; transform: rotate(12deg); opacity: .75; }
+/* Two sheets in the gap between the mark and the headline: they fill the
+   middle of the composition without ever reaching the Arabic. */
+.hero-geo .hs-14 {
+  inset-inline-end: 34%; inset-block-start: 60%; width: 40%; height: 26%;
+  transform: rotate(9deg); z-index: 2;
 }
-.geo-step-1 { inset: 4% -4% -2% -4%; transform: rotate(-2deg); z-index: 3; }
-.geo-step-2 { inset: 9% 5% -7% 5%; transform: rotate(3deg); z-index: 2; opacity: .92; }
-.geo-step-3 { inset: 14% 12% -12% 12%; transform: rotate(-5deg); z-index: 1; opacity: .78; }
+.hero-geo .hs-15 {
+  inset-inline-end: 40%; inset-block-start: -10%; width: 32%; height: 28%;
+  transform: rotate(-12deg); opacity: .95;
+}
 
 @media (min-width: 900px) {
-  .hero { padding-block: 3.2rem 4.6rem; }
+  .hero { padding-block: 4.4rem 7rem; }
   .hero-in { grid-template-columns: 1.02fr .98fr; align-items: center; gap: 3.4rem; }
-  .hero-logo { width: min(400px, 88%); }
+  .hero-logo { width: min(360px, 72%); }
   .hero-art { padding-block: 1.6rem; }
   .hero-lead { font-size: 1.04rem; }
 }
@@ -480,8 +488,8 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
 @media (max-width: 899px) {
   .hero-art { order: -1; }
   .hero { padding-block: 1.2rem 2.6rem; }
-  .hero-plate { width: 87%; margin-inline: auto; padding: 1.4rem 1.2rem; }
-  .hero-logo { width: min(250px, 76%); }
+  .hero-logo { width: min(280px, 80%); }
+  .hero-mark { padding-block: .6rem; }
   .hero-kicker { margin-block-start: .4rem; }
 
   /* The same architecture, re-cut for the narrow frame: a tight stack of
@@ -506,10 +514,17 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
   }
   .hero-geo .hs-7 { display: none; }
   .hero-geo .hs-8, .hero-geo .hs-9 { display: none; }
+  /* On the narrow frame the two gap sheets would reach the headline, so the
+     stack is rebuilt from the side planes instead. */
+  .hero-geo .hs-12, .hero-geo .hs-13, .hero-geo .hs-14, .hero-geo .hs-15 { display: none; }
+  .hero-geo .hs-10 { inset-inline-end: -30%; inset-block-start: -1%; width: 96%; transform: rotate(-9deg); }
+  .hero-geo .hs-11 { inset-inline-end: -16%; inset-block-start: 43.5%; width: 78%; transform: rotate(-4deg); }
 
-  .geo-step-1 { inset: 5% 5% -1% 5%; }
-  .geo-step-2 { inset: 10% 11% -5% 11%; }
-  .geo-step-3 { inset: 15% 17% -9% 17%; }
+}
+
+/* Tablet: the mark scales with the frame instead of staying phone-sized */
+@media (min-width: 560px) and (max-width: 899px) {
+  .hero-logo { width: min(380px, 62%); }
 }
 
 /* Features strip --------------------------------------------------------- */
@@ -997,7 +1012,7 @@ a.contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); b
 
 @media print {
   .site-header, .drawer, .drawer-scrim, .search-panel, .cta-strip, .site-footer,
-  .hero-cta, .skip-link, .geo, .page-head::after { display: none !important; }
+  .hero-cta, .skip-link, .hero-geo, .page-head::after, .page-head::before { display: none !important; }
   body { color: #000; background: #fff; }
   .hero, .page-head { background: #fff !important; }
   .hero h1, .page-head h1, .hero-lead { color: #000 !important; }

@@ -116,30 +116,34 @@ the mark alone — no wordmark was typeset beside it.
 The layered architecture is drawn in CSS only — no background images, no new
 dependencies — so it scales with the layout and stays crisp at any density.
 
-- **Hero** — `.hero-geo` holds nine slabs (`.hs-1` … `.hs-9`): thin-edged
-  rectangular and angled planes at three depths behind the logo plate, warm
-  ivory and frosted with a faint azure tint, each carrying a fine silver
-  border and one hairline edge highlight that fades into muted bronze. The
-  plate itself sits at the front on `.geo-step-1…3`, three platforms that
-  step back and down, so the logo reads as raised rather than pasted on.
-  Slabs pass behind the plate and stop short of the Arabic headline; the text
-  side keeps only two very faint planes at the outer edge.
+- **Hero** — `.hero-geo` holds fifteen sheets (`.hs-1` … `.hs-15`): layered
+  slabs at four depths across the whole hero, warm ivory and frosted with a
+  faint azure tint, each carrying a fine silver border, a visible side face
+  (a short grey extrusion under a bronze hairline) and a soft contact shadow,
+  so they read as thick sheets stacked in space rather than tinted rectangles.
+  `.hs-10` … `.hs-13` are edge-on plates that show the sheet thickness alone.
+  The logo (`.hero-mark` / `.hero-logo`) sits directly on top of them with
+  nothing behind it but its own soft silhouette shadow — no plate, card, tile
+  or backing of any kind — and the sheets stay visible around and behind the
+  mark. Slabs stop short of the Arabic headline; the text side keeps only
+  faint planes at the outer edge.
 - **Section seams** — a shallow tilted ledge with a bronze hairline marks the
   top of the ivory bands, and the page head of the inner pages carries the
   same ledge along its lower seam, on the side away from the heading.
 - **CTA card** — one angled glass plane in the corner, behind the copy.
-- **Mobile** — the composition is re-cut, not switched off: the plate narrows
-  to 87% so slabs stay visible on both sides, four slabs are re-positioned as
-  a tighter stack, and the platforms tighten under the plate. The headline
-  stays clear of every plane.
+- **Mobile and tablet** — the composition is re-cut, not switched off: eight
+  sheets are dropped and the rest are re-positioned into a tighter stack that
+  crops at the frame edges, so the logo keeps slabs visible on both sides and
+  the headline stays clear of every plane. The mark scales with the frame
+  (280px on phones, 380px on tablets, up to 360px on desktop).
 
 Bronze and azure stay at hairline weight throughout: bronze only on thin
 edges, azure only as a glass tint and edge glow.
 
 ## Page structure
 
-- **Home** — a light hero of layered glass panels: the logo on a large glass
-  plate on one side, the brand line «تاريخ طويل... ومستقبل واعد» in deep blue
+- **Home** — a light hero of layered glass sheets: the logo sitting directly on
+  the sheets on one side, the brand line «تاريخ طويل... ومستقبل واعد» in deep blue
   on the other, with a short lead and two buttons (solid blue, outlined
   light). A four-pillar strip overlaps the hero from below, then section
   cards, a short about block with a figures card, a careers teaser
