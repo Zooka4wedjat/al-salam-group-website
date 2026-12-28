@@ -94,26 +94,92 @@ def brand_href(lang):
 # --------------------------------------------------------------------------- #
 # Page furniture
 # --------------------------------------------------------------------------- #
-def topbar(lang):
-    c = C.CONTENT[lang]["topbar"]
-    return """
-<div class="topbar">
-  <div class="container topbar-in">
-    <a class="topbar-item" href="tel:{href}">{pico}<span dir="ltr">{phone}</span></a>
-    <span class="topbar-item topbar-addr">{pin}<span>{addr}</span></span>
-    <span class="topbar-item">{clock}<span>{hours}</span></span>
-  </div>
-</div>""".format(
-        href=C.PHONE_HREF,
-        pico=icon("phone", 15),
-        phone=esc(c["phone"]),
-        pin=icon("pin", 15),
-        addr=esc(c["address"]),
-        clock=icon("clock", 15),
-        hours=esc(c["hours"]),
+def shell(lang, page, title, description, body, body_class=""):
+    c = C.CONTENT[lang]
+    a = assets(lang)
+    page_file = dict((k, f) for k, _ar, _en, f in C.NAV).get(page, "index.html")
+    ar_href = page_file if lang == "ar" else "../" + page_file
+    en_href = "en/" + page_file if lang == "ar" else page_file
+    full_title = "%s | %s" % (title, c["brand"])
+    return """<!DOCTYPE html>
+<html lang="{lang}" dir="{dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#10233F">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{a}assets/img/logo-180.png">
+<link rel="icon" href="{a}assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{a}assets/img/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{fonts}">
+<link rel="alternate" hreflang="ar" href="{ar_href}">
+<link rel="alternate" hreflang="en" href="{en_href}">
+<link rel="stylesheet" href="{a}assets/css/style.css">
+</head>
+<body class="{bodyclass}">
+<a class="skip-link" href="#main">{skip}</a>
+{header}
+<main id="main">
+{body}
+</main>
+{footer}
+<script src="{a}assets/js/main.js" defer></script>
+</body>
+</html>
+""".format(
+        lang=lang,
+        dir=c["dir"],
+        title=esc(full_title),
+        desc=esc(description),
+        a=a,
+        fonts=FONT_HREF,
+        ar_href=ar_href,
+        en_href=en_href,
+        bodyclass=body_class,
+        skip=esc(c["header"]["skip"]),
+        header=header(lang, page),
+        body=body,
+        footer=footer(lang),
     )
 
 
+def page_head(c, title, lead, note=None):
+    n = '<p class="page-note">%s %s</p>' % (icon("info", 16), esc(note)) if note else ""
+    return """
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">%s</a> <span>/</span> <span>%s</span></nav>
+    <h1>%s</h1>
+    <p class="lead">%s</p>
+    %s
+  </div>
+</section>""" % (esc(c["nav_home"]), esc(title), esc(title), esc(lead), n)
+
+
+# --------------------------------------------------------------------------- #
+# Home
+# --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# About
+# --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# Products
+# --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# Careers
+# --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# Branches
+# --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# Contact
+# --------------------------------------------------------------------------- #
 def header(lang, page):
     c = C.CONTENT[lang]
     h = c["header"]
@@ -149,7 +215,6 @@ def header(lang, page):
     <div class="header-actions">
       <button class="icon-btn" type="button" data-search-toggle aria-label="{search}" aria-expanded="false">{sico}</button>
       <a class="lang-switch" href="{langlink}" title="{langtitle}" hreflang="{otherlang}">{langlabel}</a>
-      <a class="btn btn-gold btn-sm header-wa" href="{wa}" target="_blank" rel="noopener">{waico}<span>{walabel}</span></a>
       <button class="icon-btn menu-btn" type="button" data-drawer-open aria-label="{menu}" aria-expanded="false" aria-controls="drawer">{mico}</button>
     </div>
   </div>
@@ -176,7 +241,6 @@ def header(lang, page):
     </ul>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-gold btn-sm" href="{wa}" target="_blank" rel="noopener">{waico} {walabel}</a>
     <a class="btn btn-ghost btn-sm" href="{langlink}">{langlabel}</a>
   </div>
 </div>
@@ -189,9 +253,6 @@ def header(lang, page):
         nav=links(),
         close=esc(h["menu"]),
         x=icon("close", 20),
-        wa=C.WHATSAPP_HREF,
-        waico=icon("whatsapp", 18),
-        walabel=esc(h["whatsapp"]),
         langlink=lang_link,
         langlabel=esc(h["lang"]),
         langtitle=esc(h["lang_title"]),
@@ -209,8 +270,7 @@ def footer(lang):
     f = c["footer"]
     a = assets(lang)
     quick = "\n          ".join(
-        '<li><a href="%s">%s</a></li>' % (file, esc((ar if lang == "ar" else en)))
-        for key, ar, en, file in C.NAV
+        '<li><a href="%s">%s</a></li>' % (href, esc(label)) for label, href in f["quick_items"]
     )
     services = "\n          ".join(
         '<li><a href="%s">%s</a></li>' % (href, esc(label)) for label, href in f["services_items"]
@@ -248,15 +308,10 @@ def footer(lang):
       </ul>
     </nav>
 
-    <div class="footer-col footer-news">
-      <h2>{news_l}</h2>
-      <p>{news_body}</p>
-      <form class="news-form" onsubmit="return false">
-        <label class="sr-only" for="nl">{news_l}</label>
-        <input id="nl" type="text" placeholder="{news_ph}" autocomplete="off">
-        <button class="btn btn-gold btn-sm" type="submit">{news_btn}</button>
-      </form>
-      <p class="news-note">{news_note}</p>
+    <div class="footer-col footer-contact">
+      <h2>{contact_title}</h2>
+      <p>{contact_body}</p>
+      <a class="link-more" href="contact.html">{contact_link} {arrow}</a>
     </div>
   </div>
 
@@ -275,11 +330,10 @@ def footer(lang):
         quick_items=quick,
         services_l=esc(f["services"]),
         services_items=services,
-        news_l=esc(f["newsletter"]),
-        news_body=esc(f["newsletter_body"]),
-        news_ph=esc(f["newsletter_ph"]),
-        news_btn=esc(f["newsletter_btn"]),
-        news_note=esc(f["newsletter_note"]),
+        contact_title=esc(f["contact_title"]),
+        contact_body=esc(f["contact_body"]),
+        contact_link=esc(f["contact_link"]),
+        arrow=icon("arrow", 15, "ico-arrow"),
         rights=esc(f["rights"]),
         contact="contact.html",
         contact_l=esc("اتصل بنا" if lang == "ar" else "Contact"),
@@ -316,7 +370,6 @@ def shell(lang, page, title, description, body, body_class=""):
 </head>
 <body class="{bodyclass}">
 <a class="skip-link" href="#main">{skip}</a>
-{topbar}
 {header}
 <main id="main">
 {body}
@@ -336,7 +389,6 @@ def shell(lang, page, title, description, body, body_class=""):
         en_href=en_href,
         bodyclass=body_class,
         skip=esc(c["header"]["skip"]),
-        topbar=topbar(lang),
         header=header(lang, page),
         body=body,
         footer=footer(lang),
@@ -356,6 +408,22 @@ def page_head(c, title, lead, note=None):
 </section>""" % (esc(c["nav_home"]), esc(title), esc(title), esc(lead), n)
 
 
+def facts_card(title, facts, note):
+    rows = "\n        ".join(
+        '<li%s><strong>%s</strong><span>%s</span></li>'
+        % (' class="is-ph"' if item[2] else "", esc(item[0]), esc(item[1]))
+        for item in facts
+    )
+    return """
+      <div class="stats-card">
+        <h3>%s</h3>
+        <ul class="stats">
+        %s
+        </ul>
+        <p class="stats-note">%s</p>
+      </div>""" % (esc(title), rows, esc(note))
+
+
 # --------------------------------------------------------------------------- #
 # Home
 # --------------------------------------------------------------------------- #
@@ -368,17 +436,15 @@ def hero(lang):
   <div class="container hero-in">
     <div class="hero-copy">
       <img class="hero-logo" src="{a}assets/img/logo.png" width="640" height="433" alt="" aria-hidden="true">
-      <p class="eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
+      <h1>
+        <span class="hero-kicker">{kicker}</span>
+        <span class="hero-line">{line}</span>
+      </h1>
       <p class="hero-lead">{lead}</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="about.html">{cta1} {arrow}</a>
-        <a class="btn btn-outline" href="{wa}" target="_blank" rel="noopener">{wico} {cta2}</a>
+        <a class="btn btn-outline" href="branches.html">{cta2}</a>
       </div>
-      <ul class="hero-facts">
-        <li>{check} {fact1}</li>
-        <li>{check} {fact2}</li>
-      </ul>
     </div>
     <div class="hero-media">
       <div class="hero-frame">
@@ -388,17 +454,12 @@ def hero(lang):
     </div>
   </div>
 </section>""".format(
-        eyebrow=esc(h["eyebrow"]),
-        title=esc(h["title"]),
+        kicker=esc(h["title"]),
+        line=esc(h["title_2"]),
         lead=esc(h["lead"]),
         cta1=esc(h["cta1"]),
         arrow=icon("arrow", 18, "ico-arrow"),
-        wa=C.WHATSAPP_HREF,
-        wico=icon("whatsapp", 18),
         cta2=esc(h["cta2"]),
-        check=icon("check", 16),
-        fact1=esc("تصنيع وتجارة الملابس الجاهزة" if lang == "ar" else "Garment manufacturing and trade"),
-        fact2=esc("30 فرع في المحافظات" if lang == "ar" else "30 branches across the governorates"),
         a=a,
         alt=esc(h["photo_alt"]),
         badge=esc(h["badge"]),
@@ -406,7 +467,7 @@ def hero(lang):
 
 
 def features(lang):
-    c = C.CONTENT[lang]["features"]
+    c = C.CONTENT[lang]["pillars"]
     items = "\n    ".join(
         '<li class="feature">\n      <span class="feature-ico">%s</span>\n'
         "      <strong>%s</strong>\n      <span>%s</span>\n    </li>"
@@ -427,7 +488,8 @@ def features(lang):
 def cards(lang):
     c = C.CONTENT[lang]["cards"]
     a = assets(lang)
-    imgs = {"products": "products.jpg", "careers": "careers.jpg", "branches": "branches.jpg"}
+    imgs = {"products": "products.jpg", "careers": "careers.jpg",
+            "branches": "branches.jpg", "about": "about.jpg"}
     out = []
     for key, title, sub, href in c["items"]:
         out.append("""
@@ -447,7 +509,7 @@ def cards(lang):
   <div class="container">
     <div class="section-head">
       <h2>%s</h2>
-      <a class="link-more" href="products.html">%s %s</a>
+      <a class="link-more" href="about.html">%s %s</a>
     </div>
     <ul class="cards-grid">
     %s
@@ -456,48 +518,20 @@ def cards(lang):
 </section>""" % (esc(c["title"]), esc(c["more"]), icon("arrow", 16, "ico-arrow"), "".join(out))
 
 
-def stats_block(lang, c, title_key="title"):
-    st = c["stats"]
-    rows = "\n        ".join(
-        '<li><strong%s>%s</strong><span>%s</span></li>'
-        % (' class="is-ph"' if len(item) > 2 and item[2] else "", esc(item[0]), esc(item[1]))
-        for item in st
-    )
-    return """
-      <div class="stats-card">
-        <h3>%s</h3>
-        <ul class="stats">
-        %s
-        </ul>
-        <p class="stats-note">%s</p>
-      </div>""" % (esc(c.get(title_key, "")), rows, esc(c["stats_note"]))
-
-
 def about_block(lang):
     c = C.CONTENT[lang]
     ab = c["about_block"]
     a = assets(lang)
     points = "\n        ".join("<li>%s %s</li>" % (icon("check", 16), esc(p)) for p in ab["points"])
-    stats = "\n        ".join(
-        '<li><strong%s>%s</strong><span>%s</span></li>'
-        % (' class="is-ph"' if len(i) > 2 and i[2] else "", esc(i[0]), esc(i[1]))
-        for i in ab["stats"]
-    )
     return """
 <section class="about-block">
   <div class="container about-in">
     <div class="about-media">
       <img src="{a}assets/img/about.jpg" width="1200" height="800" alt="{brand}" loading="lazy">
-      <div class="stats-card">
-        <h3>{stats_title}</h3>
-        <ul class="stats">
-        {stats}
-        </ul>
-        <p class="stats-note">{note}</p>
-      </div>
+      {facts}
     </div>
     <div class="about-copy">
-      <p class="eyebrow">{eyebrow}</p>
+      <p class="section-eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       <p>{body}</p>
       <ul class="check-list">
@@ -509,15 +543,39 @@ def about_block(lang):
 </section>""".format(
         a=a,
         brand=esc(c["brand"]),
-        stats_title=esc("The company in numbers" if lang == "en" else "الشركة في أرقام"),
-        stats=stats,
-        note=esc(ab["stats_note"]),
+        facts=facts_card(c["pages"]["about"]["stats_title"], ab["facts"], ab["facts_note"]),
         eyebrow=esc(ab["eyebrow"]),
         title=esc(ab["title"]),
         body=esc(ab["body"]),
         points=points,
         cta=esc(ab["cta"]),
         arrow=icon("arrow", 17, "ico-arrow"),
+    )
+
+
+def careers_teaser(lang):
+    c = C.CONTENT[lang]["careers_teaser"]
+    items = "\n      ".join(
+        '<li class="mini-panel"><span class="mini-ico">%s</span>'
+        '<span class="mini-text"><strong>%s</strong><span>%s</span></span></li>'
+        % (icon(ic, 20), esc(t), esc(d)) for ic, t, d in c["items"]
+    )
+    return """
+<section class="section section-ivory">
+  <div class="container careers-teaser">
+    <div class="careers-teaser-copy">
+      <p class="section-eyebrow">%s</p>
+      <h2>%s</h2>
+      <p>%s</p>
+      <a class="btn btn-navy" href="careers.html">%s %s</a>
+    </div>
+    <ul class="mini-panels">
+      %s
+    </ul>
+  </div>
+</section>""" % (
+        esc(c["eyebrow"]), esc(c["title"]), esc(c["body"]),
+        esc(c["cta"]), icon("arrow", 17, "ico-arrow"), items,
     )
 
 
@@ -531,21 +589,19 @@ def cta_strip(lang):
       <p>%s</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-gold" href="%s" target="_blank" rel="noopener">%s %s</a>
-      <a class="btn btn-outline" href="contact.html">%s</a>
+      <a class="btn btn-gold" href="about.html">%s %s</a>
+      <a class="btn btn-outline" href="branches.html">%s</a>
     </div>
   </div>
-</section>""" % (
-        esc(c["title"]), esc(c["body"]), C.WHATSAPP_HREF, icon("whatsapp", 18),
-        esc(c["btn"]), esc(c["btn2"]),
-    )
+</section>""" % (esc(c["title"]), esc(c["body"]), esc(c["btn"]),
+                 icon("arrow", 17, "ico-arrow"), esc(c["btn2"]))
 
 
 def build_home(lang):
     c = C.CONTENT[lang]
-    body = "\n".join([hero(lang), features(lang), cards(lang), about_block(lang), cta_strip(lang)])
-    desc = c["hero"]["lead"]
-    return shell(lang, "home", c["nav_home"], desc, body, "page-home")
+    body = "\n".join([hero(lang), features(lang), cards(lang), about_block(lang),
+                      careers_teaser(lang), cta_strip(lang)])
+    return shell(lang, "home", c["nav_home"], c["hero"]["lead"], body, "page-home")
 
 
 # --------------------------------------------------------------------------- #
@@ -554,25 +610,22 @@ def build_home(lang):
 def build_about(lang):
     c = C.CONTENT[lang]
     p = c["pages"]["about"]
+    ab = c["about_block"]
     a = assets(lang)
     sections = "\n".join(
-        "<h2>%s</h2>\n        %s" % (esc(s["title"]), "\n        ".join("<p>%s</p>" % esc(x) for x in s["body"]))
+        "<h2>%s</h2>\n        %s" % (esc(s["title"]),
+                                     "\n        ".join("<p>%s</p>" % esc(x) for x in s["body"]))
         for s in p["sections"]
     )
-    tl = "\n      ".join(
-        '<li%s><span class="tl-year">%s</span><div><strong>%s</strong><p>%s</p></div></li>'
-        % (' class="is-ph"' if len(t) > 3 and t[3] else "", esc(t[0]), esc(t[1]), esc(t[2]))
-        for t in p["timeline"]
+    journey = "\n      ".join(
+        '<li class="journey-step%s"><span class="journey-year">%s</span>'
+        "<strong>%s</strong><p>%s</p></li>"
+        % (" is-ph" if len(t) > 3 and t[3] else "", esc(t[0]), esc(t[1]), esc(t[2]))
+        for t in p["journey"]
     )
     values = "\n      ".join(
         '<li class="value"><span class="feature-ico">%s</span><strong>%s</strong><span>%s</span></li>'
         % (icon(ic, 22), esc(t), esc(d)) for ic, t, d in p["values"]
-    )
-    ab = c["about_block"]
-    stats = "\n          ".join(
-        '<li><strong%s>%s</strong><span>%s</span></li>'
-        % (' class="is-ph"' if len(i) > 2 and i[2] else "", esc(i[0]), esc(i[1]))
-        for i in ab["stats"]
     )
     body = """
 %s
@@ -583,23 +636,23 @@ def build_about(lang):
     </div>
     <div class="about-side">
       <img src="%sassets/img/about.jpg" width="1200" height="800" alt="%s" loading="lazy">
-      <div class="stats-card">
-        <h3>%s</h3>
-        <ul class="stats">
-          %s
-        </ul>
-        <p class="stats-note">%s</p>
-      </div>
+      %s
     </div>
   </div>
 </section>
 
 <section class="section section-ivory">
   <div class="container">
+    <p class="section-eyebrow">%s</p>
     <h2 class="section-title">%s</h2>
-    <ol class="timeline">
+    <p class="section-lead">%s</p>
+    <ol class="journey">
       %s
     </ol>
+    <div class="anniversary ph-frame">
+      <span class="anniversary-range">%s</span>
+      <p>%s</p>
+    </div>
   </div>
 </section>
 
@@ -612,13 +665,26 @@ def build_about(lang):
   </div>
 </section>
 
+<section class="section section-ivory">
+  <div class="container presence">
+    <div>
+      <h2>%s</h2>
+      <p>%s</p>
+    </div>
+    <a class="btn btn-navy" href="branches.html">%s %s</a>
+  </div>
+</section>
+
 %s""" % (
         page_head(c, p["title"], p["lead"], c["ph_note"]),
         sections,
         a, esc(c["brand"]),
-        esc(p["stats_title"]), stats, esc(ab["stats_note"]),
-        esc(p["timeline_title"]), tl,
+        facts_card(p["stats_title"], ab["facts"], ab["facts_note"]),
+        esc(p["journey_title"]), esc(p["journey_title"]), esc(p["journey_lead"]), journey,
+        esc(p["anniversary_range"]), esc(p["anniversary_ph"]),
         esc(p["values_title"]), values,
+        esc(p["presence_title"]), esc(p["presence_body"]),
+        esc(p["presence_cta"]), icon("arrow", 17, "ico-arrow"),
         cta_strip(lang),
     )
     return shell(lang, "about", p["title"], p["lead"], body)
@@ -630,7 +696,7 @@ def build_about(lang):
 def build_products(lang):
     c = C.CONTENT[lang]
     p = c["pages"]["products"]
-    cats = ["men", "women", "kids", "men", "women", "kids", "men", "women"]
+    cats = ["men", "women", "kids", "men", "women", "kids"]
     cards_html = []
     for i, cat in enumerate(cats):
         cards_html.append("""
@@ -639,20 +705,19 @@ def build_products(lang):
         <div class="product-body">
           <span class="product-cat">%s</span>
           <strong class="product-name">%s</strong>
-          <span class="product-price">%s</span>
-          <a class="btn btn-outline btn-sm" href="%s" target="_blank" rel="noopener">%s</a>
+          <span class="product-soon">%s</span>
         </div>
       </li>""" % (
             cat, esc(p["item_name"]), i + 1,
             icon("box", 34),
-            ph(p["filters"][cats.index(cat) + 1] if cats.index(cat) + 1 < len(p["filters"]) else p["item_cat"]),
+            esc(p["filters"][cats.index(cat) + 1] if cats.index(cat) + 1 < len(p["filters"]) else p["item_cat"]),
             ph("%s %d" % (p["item_name"], i + 1)),
-            ph(p["price_ph"]),
-            C.WHATSAPP_HREF, esc(p["order"]),
+            esc(p["soon"]),
         ))
     chips = "".join(
-        '<button class="chip%s" type="button" data-filter="%s">%s</button>'
-        % (" is-active" if i == 0 else "", "all" if i == 0 else ["all", "men", "women", "kids"][i], esc(f))
+        '<button class="chip%s" type="button" data-filter="%s" aria-pressed="%s">%s</button>'
+        % (" is-active" if i == 0 else "", "all" if i == 0 else ["all", "men", "women", "kids"][i],
+           "true" if i == 0 else "false", esc(f))
         for i, f in enumerate(p["filters"])
     )
     body = """
@@ -667,13 +732,15 @@ def build_products(lang):
       %s
     </ul>
     <p class="empty-state" id="products-empty" hidden>%s</p>
+    <p class="note">%s</p>
   </div>
 </section>
 %s""" % (
-        page_head(c, p["title"], p["lead"], p["note"]),
+        page_head(c, p["title"], p["lead"], c["ph_note"]),
         esc(p["title"]), chips,
         "".join(cards_html),
         esc(p["empty"]),
+        esc(p["note"]),
         cta_strip(lang),
     )
     return shell(lang, "products", p["title"], p["lead"], body)
@@ -682,64 +749,62 @@ def build_products(lang):
 # --------------------------------------------------------------------------- #
 # Careers
 # --------------------------------------------------------------------------- #
+def career_panel(panel, anchor):
+    return """
+    <article class="career-panel" id="%s">
+      <span class="tag">%s</span>
+      <h2>%s</h2>
+      <p>%s</p>
+      <div class="poster ph-frame"><span>%s</span></div>
+      <a class="btn btn-gold" href="#apply-%s">%s %s</a>
+      <p class="career-soon">%s</p>
+    </article>""" % (
+        anchor, esc(panel["tag"]), esc(panel["title"]), esc(panel["body"]),
+        esc(panel["poster_ph"]), anchor, esc(panel["path"]),
+        icon("arrow", 17, "ico-arrow"), esc(panel["soon"]),
+    )
+
+
+def apply_block(p, key, title, soon):
+    fields = "".join('<li>%s</li>' % esc(f) for f in p["fields"])
+    return """
+      <article class="apply-card" id="apply-%s">
+        <h3>%s</h3>
+        <ul class="fields-grid">%s</ul>
+        <p class="career-soon">%s</p>
+      </article>""" % (key, esc(title), fields, esc(soon))
+
+
 def build_careers(lang):
     c = C.CONTENT[lang]
     p = c["pages"]["careers"]
-    perks = "\n      ".join(
-        '<li class="value%s"><span class="feature-ico">%s</span><strong>%s</strong></li>'
-        % (' is-ph' if is_ph else "", icon(ic, 22), esc(t)) for ic, t, is_ph in p["perks"]
-    )
-    jobs = "\n      ".join("""
-      <li class="job-row ph-card">
-        <div class="job-main">
-          <strong>%s</strong>
-          <span class="job-meta">%s %s<span class="dot"></span>%s %s<span class="dot"></span>%s</span>
-        </div>
-        <a class="btn btn-navy btn-sm" href="%s" target="_blank" rel="noopener">%s</a>
-      </li>""" % (
-        ph("%s %d" % (p["job_name"], i + 1)),
-        icon("briefcase", 15), ph(p["job_dept"]),
-        icon("clock", 15), esc(p["job_type"]),
-        ph(p["job_place"]),
-        C.WHATSAPP_HREF, esc(p["apply"]),
-    ) for i in range(4))
     body = """
 %s
 <section class="section">
-  <div class="container">
-    <h2 class="section-title">%s</h2>
-    <ul class="values-grid">
-      %s
-    </ul>
+  <div class="container careers-split">
+    %s
+    %s
   </div>
 </section>
 
-<section class="section section-ivory">
+<section class="section section-ivory" id="apply">
   <div class="container">
     <h2 class="section-title">%s</h2>
-    <ul class="jobs-list">
-      %s
-    </ul>
+    <div class="apply-grid">
+    %s
+    %s
+    </div>
     <p class="note">%s</p>
   </div>
 </section>
-
-<section class="section">
-  <div class="container apply-band">
-    <div>
-      <h2>%s</h2>
-      <p>%s</p>
-    </div>
-    <a class="btn btn-gold" href="%s" target="_blank" rel="noopener">%s %s</a>
-  </div>
-</section>
-
 %s""" % (
         page_head(c, p["title"], p["lead"], c["ph_note"]),
-        esc(p["perks_title"]), perks,
-        esc(p["jobs_title"]), jobs, esc(p["note"]),
-        esc(p["cta_title"]), esc(p["cta_body"]),
-        C.WHATSAPP_HREF, icon("whatsapp", 18), esc(c["header"]["whatsapp"]),
+        career_panel(p["online"], "online"),
+        career_panel(p["offline"], "offline"),
+        esc(p["fields_title"]),
+        apply_block(p, "online", p["online"]["path"], p["online"]["soon"]),
+        apply_block(p, "offline", p["offline"]["path"], p["offline"]["soon"]),
+        esc(p["note"]),
         cta_strip(lang),
     )
     return shell(lang, "careers", p["title"], p["lead"], body)
@@ -751,44 +816,26 @@ def build_careers(lang):
 def build_branches(lang):
     c = C.CONTENT[lang]
     p = c["pages"]["branches"]
-    addr = C.ADDRESS_AR if lang == "ar" else C.ADDRESS_EN
-    hours = C.HOURS_AR if lang == "ar" else C.HOURS_EN
-    placeholders = "\n      ".join("""
-      <li class="branch-card ph-card">
-        <span class="branch-flag">%s</span>
-        <strong>%s</strong>
-        <span class="branch-line">%s %s</span>
-        <span class="branch-line">%s %s</span>
-      </li>""" % (
-        esc(p["branch_name"]), ph("%s %d" % (p["branch_name"], i + 2)),
-        icon("pin", 15), ph(p["branch_addr"]),
-        icon("clock", 15), ph(p["branch_hours"]),
-    ) for i in range(5))
+    govs = []
+    for name, is_ph, branches in p["govs"]:
+        slots = "".join(
+            '<li class="branch-slot%s">%s</li>'
+            % (" is-ph" if bph else "", esc(bname))
+            for bname, bph in branches
+        )
+        govs.append("""
+      <li class="gov-card%s">
+        <div class="gov-head">
+          <span class="gov-name">%s</span>
+        </div>
+        <ul class="gov-branches">%s</ul>
+      </li>""" % (" is-ph" if is_ph else "", esc(name), slots))
     body = """
 %s
 <section class="section">
   <div class="container">
-    <div class="branch-featured">
-      <div class="branch-featured-media">
-        <img src="%sassets/img/branches.jpg" width="1200" height="800" alt="%s" loading="lazy">
-      </div>
-      <div class="branch-featured-body">
-        <span class="tag">%s</span>
-        <h2>%s</h2>
-        <ul class="branch-details">
-          <li>%s<span>%s</span></li>
-          <li>%s<a href="tel:%s" dir="ltr">%s</a></li>
-          <li>%s<span>%s</span></li>
-        </ul>
-        <div class="branch-actions">
-          <a class="btn btn-navy btn-sm" href="%s" target="_blank" rel="noopener">%s</a>
-          <a class="btn btn-outline btn-sm" href="tel:%s">%s</a>
-        </div>
-      </div>
-    </div>
-
     <h2 class="section-title">%s</h2>
-    <ul class="branches-grid">
+    <ul class="gov-grid">
       %s
     </ul>
     <p class="note">%s</p>
@@ -796,14 +843,8 @@ def build_branches(lang):
 </section>
 %s""" % (
         page_head(c, p["title"], p["lead"], c["ph_note"]),
-        assets(lang), esc(p["real_name"]),
-        esc(p["real_label"]), esc(p["real_name"]),
-        icon("pin", 17), esc(addr),
-        icon("phone", 17), C.PHONE_HREF, esc(C.PHONE_DISPLAY),
-        icon("clock", 17), esc(hours),
-        C.MAP_HREF, esc(p["directions"]),
-        C.PHONE_HREF, esc(p["call"]),
-        esc("كل الفروع" if lang == "ar" else "All branches"), placeholders,
+        esc(p["gov_title"]),
+        "".join(govs),
         esc(p["note"]),
         cta_strip(lang),
     )
@@ -816,8 +857,12 @@ def build_branches(lang):
 def build_contact(lang):
     c = C.CONTENT[lang]
     p = c["pages"]["contact"]
-    addr = C.ADDRESS_AR if lang == "ar" else C.ADDRESS_EN
-    hours = C.HOURS_AR if lang == "ar" else C.HOURS_EN
+    tiles = "\n      ".join(
+        '<li class="contact-card is-ph"><span class="feature-ico">%s</span>'
+        '<span class="contact-label">%s</span><strong>%s</strong></li>'
+        % (icon(ic, 22), esc(label), esc(value))
+        for ic, label, value in p["tiles"]
+    )
     socials = "".join(
         '<span class="social ph-social" title="%s" aria-label="%s">%s</span>'
         % (esc(c["footer"]["social_ph"]), esc(c["footer"]["social_ph"]), icon("star", 18))
@@ -827,44 +872,23 @@ def build_contact(lang):
 %s
 <section class="section">
   <div class="container">
-    <div class="contact-grid">
-      <a class="contact-card" href="tel:%s">
-        <span class="feature-ico">%s</span>
-        <span class="contact-label">%s</span>
-        <strong dir="ltr">%s</strong>
-      </a>
-      <a class="contact-card" href="%s" target="_blank" rel="noopener">
-        <span class="feature-ico">%s</span>
-        <span class="contact-label">%s</span>
-        <strong dir="ltr">%s</strong>
-      </a>
-      <div class="contact-card">
-        <span class="feature-ico">%s</span>
-        <span class="contact-label">%s</span>
-        <strong>%s</strong>
-        <a class="link-more" href="%s" target="_blank" rel="noopener">%s %s</a>
-      </div>
-      <div class="contact-card">
-        <span class="feature-ico">%s</span>
-        <span class="contact-label">%s</span>
-        <strong>%s</strong>
-      </div>
-    </div>
+    <ul class="contact-grid">
+      %s
+    </ul>
 
     <div class="contact-social">
       <h2>%s</h2>
       <div class="socials">%s</div>
     </div>
+
+    <p class="note">%s</p>
   </div>
 </section>
 %s""" % (
-        page_head(c, p["title"], p["lead"], p["note"]),
-        C.PHONE_HREF, icon("phone", 22), esc(p["phone_t"]), esc(C.PHONE_DISPLAY),
-        C.WHATSAPP_HREF, icon("whatsapp", 22), esc(p["wa_t"]), esc(C.WHATSAPP_DISPLAY),
-        icon("pin", 22), esc(p["addr_t"]), esc(addr),
-        C.MAP_HREF, esc(p["map"]), icon("arrow", 16, "ico-arrow"),
-        icon("clock", 22), esc(p["hours_t"]), esc(hours),
+        page_head(c, p["title"], p["lead"], c["ph_note"]),
+        tiles,
         esc(p["social_t"]), socials,
+        esc(p["note"]),
         cta_strip(lang),
     )
     return shell(lang, "contact", p["title"], p["lead"], body)

@@ -2,33 +2,32 @@
 """All site copy and data in one place.
 
 Every string the site shows lives here so the Arabic and English versions stay
-in sync and nothing is buried inside markup. Anything the company has not
-confirmed yet is marked with a ``ph`` flag and rendered as a dashed placeholder
-on the page, never as real data.
+in sync and nothing is buried inside markup.
+
+Rules this file follows:
+
+* No contact detail of any kind lives here. No phone number, no WhatsApp
+  number, no address, no map link, no opening hours. The contact areas of the
+  site are deliberate placeholders until the company supplies verified details.
+* Nothing unverified is stated as fact. Anything the company has not confirmed
+  is flagged ``True`` in the third slot of its tuple and rendered on the page as
+  a dashed placeholder, never as real data.
+* The only company facts used are the ones the company itself supplies: the
+  name, the field (garment manufacturing and trade), Alexandria, and the year
+  2001 that appears on the logo.
 """
 
 BRAND_AR = "السلام جروب"
 BRAND_EN = "El Salam Group"
 
-# ---- Confirmed contact details (from the company's own page) -----------------
-PHONE_DISPLAY = "010 70793553"
-PHONE_HREF = "tel:+201070793553"
-WHATSAPP_DISPLAY = "+20 10 00815026"
-WHATSAPP_HREF = "https://wa.me/201000815026"
-ADDRESS_AR = "44 شارع محمد جلال حماد، متفرع من شارع جمال عبد الناصر، ميامي، الإسكندرية"
-ADDRESS_EN = "44 Mohamed Galal Hammad St., off Gamal Abdel Nasser St., Miami, Alexandria"
-MAP_HREF = ("https://www.google.com/maps/search/?api=1&query="
-            "44+Mohamed+Galal+Hammad+St+Miami+Alexandria+Egypt")
-HOURS_AR = "السبت – الخميس، 10 ص – 8 م"
-HOURS_EN = "Sat – Thu, 10 am – 8 pm"
 FOUNDED = "2001"
 
 # Navigation: key, Arabic label, English label, file
 NAV = [
     ("home", "الرئيسية", "Home", "index.html"),
     ("about", "عن الشركة", "About", "about.html"),
-    ("products", "المنتجات", "Products", "products.html"),
     ("careers", "الوظائف", "Careers", "careers.html"),
+    ("products", "المنتجات", "Products", "products.html"),
     ("branches", "الفروع", "Branches", "branches.html"),
     ("contact", "اتصل بنا", "Contact", "contact.html"),
 ]
@@ -39,194 +38,222 @@ AR = {
     "brand": BRAND_AR,
     "brand_sub": "تصنيع وتجارة الملابس الجاهزة",
     "nav_home": "الرئيسية",
-    "topbar": {
-        "phone": PHONE_DISPLAY,
-        "address": ADDRESS_AR,
-        "hours": HOURS_AR,
-    },
     "header": {
         "search": "ابحث",
         "search_hint": "دوّر على منتج أو صفحة",
-        "search_action": "ابحث",
         "lang": "EN",
         "lang_title": "English version",
         "menu": "القائمة",
         "skip": "تخطَّ إلى المحتوى",
-        "whatsapp": "واتساب",
     },
     "hero": {
-        "eyebrow": "من سنة 2001 · أكثر من 25 عاماً في السوق",
+        "eyebrow": "من سنة 2001",
         "title": "السلام جروب",
-        "lead": "مجموعة مصرية في تصنيع وتجارة الملابس الجاهزة، من الإسكندرية لكل المحافظات. "
-                "شغلنا مبني على الجودة والالتزام، ومن سنة 2001 وإحنا على نفس الطريق.",
+        "title_2": "تاريخ طويل... ومستقبل واعد",
+        "lead": "مجموعة مصرية في تصنيع وتجارة الملابس الجاهزة، من الإسكندرية. "
+                "بنكبر سنة عن سنة، وبنشتغل على أساس واحد: منتج يليق بالاسم اللي عليه.",
         "cta1": "اعرف عن الشركة",
-        "cta2": "كلمنا على واتساب",
-        "photo_alt": "فرع من فروع السلام جروب",
+        "cta2": "شوف الفروع",
+        "photo_alt": "من داخل أحد فروع السلام جروب",
         "badge": "من سنة 2001",
     },
-    "features": {
-        "title": "ليه السلام جروب",
+    "pillars": {
+        "title": "السلام جروب في سطور",
         "items": [
-            ("pin", "فروع متعددة", "30 فرع في المحافظات"),
-            ("briefcase", "فرص عمل", "وظايف في الفروع والمخازن"),
-            ("box", "نوع المنتجات", "تشكيلات ملابس جاهزة"),
-            ("shield", "جودة مضمونة", "مراجعة على كل قطعة"),
+            ("shield", "تصنيع وتجارة", "ملابس جاهزة"),
+            ("pin", "شبكة فروع", "الفروع حسب المحافظة"),
+            ("briefcase", "فرص عمل", "أونلاين وأوفلاين"),
+            ("box", "منتجات", "تشكيلات ملابس جاهزة"),
         ],
     },
     "cards": {
-        "title": "أهم الأقسام",
-        "more": "الكل",
+        "title": "أقسام الموقع",
+        "more": "كل الصفحات",
         "items": [
-            ("products", "المتجر", "تشكيلات الملابس", "products.html"),
-            ("careers", "الوظايف", "انضم لفريق السلام جروب", "careers.html"),
-            ("branches", "فروعنا", "30 فرع في المحافظات", "branches.html"),
+            ("about", "عن الشركة", "الحكاية ورحلة صعود", "about.html"),
+            ("careers", "الوظائف", "فرص أونلاين وأوفلاين", "careers.html"),
+            ("products", "المنتجات", "تشكيلات الملابس", "products.html"),
+            ("branches", "الفروع", "الانتشار في المحافظات", "branches.html"),
         ],
     },
     "about_block": {
         "eyebrow": "عن الشركة",
         "title": "مجموعة مصرية في تصنيع وتجارة الملابس الجاهزة",
-        "body": "السلام جروب شركة مصرية بتشتغل في تصنيع وتجارة الملابس الجاهزة، مركزها في "
-                "الإسكندرية، وبتخدم المحافظات من خلال شبكة فروع. بدأنا سنة 2001، وكملنا "
-                "على نفس المبدأ: منتج يليق بالناس اللي بتشتريه.",
+        "body": "السلام جروب مجموعة مصرية بتشتغل في تصنيع وتجارة الملابس الجاهزة، "
+                "ومركزها الإسكندرية. الشغل بدأ سنة 2001، والشركة كملت على نفس الخط: "
+                "منتج يليق بالاسم اللي عليه.",
         "points": [
             "تصنيع وتجارة الملابس الجاهزة",
-            "شبكة فروع في المحافظات",
-            "فريق بيكبر مع الشركة",
+            "الشغل من الإسكندرية",
+            "فروع بتوصل للمحافظات",
         ],
-        "cta": "اقرأ المزيد",
-        "stats": [
-            ("25+", "سنة خبرة"),
-            ("30", "فرع"),
-            ("—", "محافظة", True),
+        "cta": "اقرأ عن الشركة",
+        "facts": [
+            ("2001", "بداية الشغل", False),
+            ("—", "عدد الفروع", True),
+            ("—", "عدد المحافظات", True),
         ],
-        "stats_note": "الأرقام المعلَّمة بالخط المتقطع بتتأكد من الشركة.",
+        "facts_note": "الأرقام المعلَّمة بالخط المتقطع بانتظار تأكيد الشركة.",
+    },
+    "careers_teaser": {
+        "eyebrow": "الوظائف",
+        "title": "فرص أونلاين وفرص أوفلاين",
+        "body": "الوظائف عندنا نوعين: فرص أونلاين بتتنفذ من أي مكان، وفرص أوفلاين في "
+                "الفروع. كل نوع له مسار تقديم لوحده، والاستمارة بتتضاف في المرحلة الجاية.",
+        "items": [
+            ("users", "أونلاين", "شغل بيتنفذ أونلاين"),
+            ("briefcase", "أوفلاين", "شغل في الفروع"),
+        ],
+        "cta": "صفحة الوظائف",
     },
     "cta_strip": {
-        "title": "عندك سؤال أو عايز تطلب؟",
-        "body": "كلمنا على واتساب أو على التليفون، وهنرد عليك في أسرع وقت.",
-        "btn": "كلمنا على واتساب",
-        "btn2": "كل الأرقام",
+        "title": "عايز تعرف أكتر عن السلام جروب؟",
+        "body": "ابدأ من حكاية الشركة، أو شوف الفروع حسب المحافظة.",
+        "btn": "حكاية الشركة",
+        "btn2": "الفروع",
     },
     "footer": {
         "about": "السلام جروب — تصنيع وتجارة الملابس الجاهزة. من سنة 2001.",
         "quick": "روابط سريعة",
-        "services": "خدماتنا",
+        "quick_items": [
+            ("الرئيسية", "index.html"),
+            ("عن الشركة", "about.html"),
+            ("الوظائف", "careers.html"),
+        ],
+        "services": "أقسام الموقع",
         "services_items": [
-            ("المتجر", "products.html"),
-            ("الوظايف", "careers.html"),
+            ("المنتجات", "products.html"),
             ("الفروع", "branches.html"),
             ("اتصل بنا", "contact.html"),
         ],
-        "newsletter": "خليك على تواصل",
-        "newsletter_body": "سيب رقمك أو ايميلك وهنبعتلك كل جديد. (الخدمة لسه مش مفعّلة)",
-        "newsletter_ph": "رقم الموبايل أو الايميل",
-        "newsletter_btn": "اشترك",
-        "newsletter_note": "الفورم مش متوصل بخدمة بعد — بيتعرض كتصميم.",
-        "social": "حساباتنا",
+        "contact_title": "بيانات التواصل",
+        "contact_body": "بيانات التواصل الرسمية بتتضاف بعد المراجعة، والموقع مش بينشر "
+                        "أي رقم أو عنوان غير مؤكد.",
+        "contact_link": "صفحة التواصل",
+        "social": "حسابات التواصل",
         "social_ph": "لينك الحساب بيتضاف",
         "rights": "كل الحقوق محفوظة",
-        "made": "السلام جروب",
     },
     "ph_note": "الحقول المعلَّمة بالخط المتقطع بيانات مبدئية، بانتظار المحتوى الرسمي من الشركة.",
     "pages": {
         "about": {
             "title": "عن الشركة",
-            "lead": "من سنة 2001، السلام جروب بتشتغل في تصنيع وتجارة الملابس الجاهزة من الإسكندرية.",
+            "lead": "السلام جروب مجموعة مصرية في تصنيع وتجارة الملابس الجاهزة، من سنة 2001.",
             "sections": [
                 {
                     "title": "مين إحنا",
                     "body": [
-                        "السلام جروب مجموعة مصرية مقرها الإسكندرية، بتشتغل في تصنيع وتجارة "
-                        "الملابس الجاهزة. الشغل بدأ سنة 2001، ومن وقتها الشركة بتكبر في "
-                        "التصنيع وفي شبكة الفروع.",
-                        "بنشتغل على تشكيلات ملابس جاهزة، وبنوصل للمحافظات من خلال فروع "
-                        "الشركة. الفريق بيكبر مع الشركة، والوظايف متاحة بشكل مستمر في "
-                        "الفروع والمخازن.",
+                        "السلام جروب مجموعة مصرية بتشتغل في تصنيع وتجارة الملابس الجاهزة، "
+                        "ومركزها الإسكندرية.",
+                        "الشغل بدأ سنة 2001، والشركة كملت على نفس الخط: منتج يليق بالاسم "
+                        "اللي عليه، وشغل بيكبر مع الوقت.",
                     ],
                 },
                 {
                     "title": "مبدأ الشغل",
                     "body": [
-                        "كل قطعة بتخرج باسم الشركة لازم تعدّي على مراجعة، وكل فرع بيمثل "
-                        "الاسم قدام الناس. عشان كده الجودة والالتزام عندنا مش شعارات، "
-                        "دي طريقة شغل يومية.",
+                        "كل قطعة بتخرج باسم الشركة لازم تستاهل الاسم ده، وكل فرع بيمثل "
+                        "الاسم قدام الناس.",
                     ],
                 },
             ],
-            "timeline_title": "المسيرة",
-            "timeline": [
-                ("2001", "التأسيس", "بداية الشغل في تصنيع وتجارة الملابس الجاهزة."),
-                ("اليوم", "شبكة فروع", "30 فرع في المحافظات (بيتأكد)."),
-                ("بعد كده", "مرحلة جديدة", "التوسع في الفروع والمنتجات — التفاصيل بتتكتب هنا.", True),
+            "journey_title": "رحلة صعود",
+            "journey_lead": "من سنة 2001 لسنة 2026. المحطات بتتكتب بعد مراجعة الشركة، "
+                            "ومعاها تركيب صور الذكرى.",
+            "journey": [
+                ("2001", "البداية", "بداية الشغل في تصنيع وتجارة الملابس الجاهزة.", False),
+                ("—", "محطة تُضاف", "تفاصيل المحطة بتتكتب بعد المراجعة.", True),
+                ("—", "محطة تُضاف", "تفاصيل المحطة بتتكتب بعد المراجعة.", True),
+                ("2026", "الذكرى", "تركيب صور الذكرى بيتضاف هنا.", True),
             ],
+            "anniversary_title": "تركيب صور الذكرى",
+            "anniversary_range": "2001 — 2026",
+            "anniversary_ph": "مساحة محجوزة لتركيب صور الذكرى",
             "values_title": "بنشتغل على إيه",
             "values": [
-                ("shield", "الجودة", "مراجعة على كل قطعة قبل ما توصل للعميل."),
-                ("users", "الناس", "فريق بيكبر مع الشركة، وفرص عمل متاحة."),
-                ("pin", "الانتشار", "فروع بتقرب المنتج من المحافظات."),
+                ("shield", "الجودة", "معيار واحد بنشتغل بيه."),
+                ("users", "الناس", "فريق بيكبر مع الشركة."),
+                ("pin", "الانتشار", "فروع في المحافظات."),
             ],
+            "presence_title": "الانتشار في المحافظات",
+            "presence_body": "الفروع بتتعرض حسب المحافظة، والقايمة الرسمية بتتضاف بعد "
+                             "المراجعة.",
+            "presence_cta": "صفحة الفروع",
             "stats_title": "الشركة في أرقام",
         },
         "products": {
             "title": "المنتجات",
-            "lead": "تشكيلات ملابس جاهزة من تصنيع السلام جروب. المنتجات المعروضة هنا "
-                    "نماذج تصميم لحد ما تتضاف التشكيلة الرسمية.",
-            "filters": ["كل المنتجات", "رجالي", "حريمي", "أطفال"],
-            "all": "المنتجات",
+            "lead": "المتجر هيكون جوه موقع السلام جروب، من غير ما الزائر يخرج لموقع تاني. "
+                    "المرحلة دي بتحضّر الشكل والهيكل بس.",
+            "filters": ["كل الأقسام", "رجالي", "حريمي", "أطفال"],
             "item_name": "اسم المنتج",
             "item_cat": "القسم",
-            "item_price": "السعر",
-            "price_ph": "— ج.م",
-            "order": "اطلب على واتساب",
+            "price_ph": "السعر بيتضاف",
+            "soon": "قريباً",
             "empty": "مفيش منتجات مطابقة للبحث.",
-            "note": "الكروت دي أماكن محجوزة للمنتجات — الاسم والسعر والصورة بيتحطوا من "
-                    "كتالوج الشركة.",
+            "note": "المنتجات والأسعار والصور بتتضاف من كتالوج الشركة بعد المراجعة، "
+                    "والمتجر الكامل بيتنفذ في مرحلة لاحقة.",
         },
         "careers": {
-            "title": "الوظايف",
-            "lead": "السلام جروب بتوظف بشكل مستمر في الفروع والمخازن. لو حابب تنضم "
-                    "للفريق، ابعتلنا على واتساب.",
-            "perks_title": "ليه تشتغل معانا",
-            "perks": [
-                ("home", "سكن مجهز للمغتربين", False),
-                ("truck", "مواصلات حسب الفرع", True),
-                ("star", "باقي المزايا تتكتب هنا", True),
+            "title": "الوظائف",
+            "lead": "عندنا نوعين من الفرص: أونلاين وأوفلاين. كل نوع له مسار تقديم لوحده، "
+                    "والاستمارة بتتضاف في المرحلة الجاية.",
+            "online": {
+                "tag": "أونلاين",
+                "title": "فرص أونلاين",
+                "body": "شغل بيتنفذ أونلاين، من أي مكان.",
+                "poster_ph": "بوستر الفرص الأونلاين بيتضاف هنا",
+                "path": "مسار التقديم — أونلاين",
+                "soon": "الاستمارة بتتضاف في المرحلة الجاية",
+            },
+            "offline": {
+                "tag": "أوفلاين",
+                "title": "فرص أوفلاين",
+                "body": "شغل في الفروع والمخازن.",
+                "poster_ph": "بوستر الفرص الأوفلاين بيتضاف هنا",
+                "path": "مسار التقديم — أوفلاين",
+                "soon": "الاستمارة بتتضاف في المرحلة الجاية",
+            },
+            "fields_title": "الحقول اللي هتتجمع في الاستمارة",
+            "fields": [
+                "البيانات الشخصية",
+                "التعليم",
+                "الخبرة",
+                "العمل السابق",
+                "الوظيفة المفضّلة",
+                "التوفر",
+                "المحافظة",
+                "كود الإعلان أو المصدر",
             ],
-            "jobs_title": "الوظايف المتاحة",
-            "job_name": "اسم الوظيفة",
-            "job_dept": "القسم",
-            "job_type": "دوام كامل",
-            "job_place": "الفرع",
-            "apply": "قدّم على وظيفة",
-            "note": "الوظايف المعروضة نماذج بانتظار قائمة الوظايف الرسمية من الشركة.",
-            "cta_title": "مفيش وظيفة مناسبة؟",
-            "cta_body": "ابعتلنا على واتساب وقولنا بتدور على إيه، وهنكلمك لو فيه مكان.",
+            "note": "مفيش وظايف معلنة على الموقع لحد ما القايمة الرسمية توصل من الشركة.",
         },
         "branches": {
             "title": "الفروع",
-            "lead": "شبكة فروع السلام جروب في المحافظات. فرع ميامي هو العنوان الرسمي "
-                    "المتاح، وباقي الفروع بتتضاف.",
-            "real_label": "الفرع الرئيسي",
-            "real_name": "فرع ميامي — الإسكندرية",
-            "details": "التفاصيل",
+            "lead": "الفروع بتتعرض حسب المحافظة. البيانات الرسمية بتتضاف بعد المراجعة.",
+            "gov_title": "الفروع حسب المحافظة",
             "branch_name": "اسم الفرع",
-            "branch_addr": "العنوان",
-            "branch_hours": "المواعيد",
-            "directions": "الاتجاهات على الخريطة",
-            "call": "اتصل",
-            "note": "الفروع المعلَّمة بالخط المتقطع بانتظار بياناتها الرسمية.",
+            "gov_name": "اسم المحافظة",
+            "count_ph": "عدد الفروع",
+            "govs": [
+                ("الإسكندرية", False, [("اسم الفرع", True)]),
+                ("اسم المحافظة", True, [("اسم الفرع", True)]),
+                ("اسم المحافظة", True, [("اسم الفرع", True)]),
+                ("اسم المحافظة", True, [("اسم الفرع", True)]),
+            ],
+            "note": "من غير خرائط ولا أرقام فروع ولا عناوين تفصيلية لحد ما البيانات "
+                    "الرسمية تتأكد.",
         },
         "contact": {
             "title": "اتصل بنا",
-            "lead": "كلمنا على التليفون أو واتساب، أو تعالى لفرع ميامي.",
-            "phone_t": "تليفون",
-            "wa_t": "واتساب",
-            "addr_t": "العنوان",
-            "hours_t": "مواعيد العمل",
+            "lead": "بيانات التواصل الرسمية بتتضاف بعد المراجعة.",
+            "tiles": [
+                ("phone", "تليفون", "الرقم بيتضاف بعد المراجعة"),
+                ("whatsapp", "واتساب", "الرقم بيتضاف بعد المراجعة"),
+                ("pin", "العنوان", "العنوان بيتضاف بعد المراجعة"),
+            ],
             "social_t": "حسابات التواصل",
-            "map": "افتح على الخريطة",
-            "note": "الشركة مش بتستخدم ايميل للتواصل حالياً، فالتواصل على التليفون أو "
-                    "واتساب. لينكات الحسابات بتتضاف لما تتأكد.",
+            "note": "الموقع مش بينشر أي بيانات تواصل غير مؤكدة، والصفحة دي جاهزة "
+                    "لاستقبال البيانات الرسمية.",
         },
     },
 }
@@ -237,200 +264,232 @@ EN = {
     "brand": BRAND_EN,
     "brand_sub": "Garment manufacturing & trade",
     "nav_home": "Home",
-    "topbar": {
-        "phone": PHONE_DISPLAY,
-        "address": ADDRESS_EN,
-        "hours": HOURS_EN,
-    },
     "header": {
         "search": "Search",
         "search_hint": "Find a product or a page",
-        "search_action": "Search",
         "lang": "AR",
         "lang_title": "النسخة العربية",
         "menu": "Menu",
         "skip": "Skip to content",
-        "whatsapp": "WhatsApp",
     },
     "hero": {
-        "eyebrow": "Since 2001 · more than 25 years in the market",
+        "eyebrow": "Since 2001",
         "title": "El Salam Group",
-        "lead": "An Egyptian group in garment manufacturing and trade, based in Alexandria "
-                "and serving the governorates through its branch network. We have worked to "
-                "the same standard since 2001: quality and commitment.",
+        "title_2": "A long history… and a promising future",
+        "lead": "An Egyptian group in garment manufacturing and trade, working from "
+                "Alexandria. We grow year on year, with one standard: a product that earns "
+                "the name on it.",
         "cta1": "About the company",
-        "cta2": "Chat on WhatsApp",
-        "photo_alt": "An El Salam Group branch",
+        "cta2": "See the branches",
+        "photo_alt": "Inside one of the El Salam Group branches",
         "badge": "Since 2001",
     },
-    "features": {
-        "title": "Why El Salam Group",
+    "pillars": {
+        "title": "El Salam Group at a glance",
         "items": [
-            ("pin", "Branch network", "30 branches across the governorates"),
-            ("briefcase", "Careers", "Jobs in branches and warehouses"),
+            ("shield", "Manufacturing and trade", "Ready-made garments"),
+            ("pin", "Branch network", "Branches by governorate"),
+            ("briefcase", "Careers", "Online and offline"),
             ("box", "Products", "Ready-made garment collections"),
-            ("shield", "Quality", "Every piece is checked"),
         ],
     },
     "cards": {
-        "title": "Main sections",
-        "more": "All",
+        "title": "Sections",
+        "more": "All pages",
         "items": [
-            ("products", "Store", "Garment collections", "products.html"),
-            ("careers", "Careers", "Join the El Salam Group team", "careers.html"),
-            ("branches", "Branches", "30 branches across the governorates", "branches.html"),
+            ("about", "About", "The story and the journey", "about.html"),
+            ("careers", "Careers", "Online and offline roles", "careers.html"),
+            ("products", "Products", "Garment collections", "products.html"),
+            ("branches", "Branches", "Presence across the governorates", "branches.html"),
         ],
     },
     "about_block": {
         "eyebrow": "About the company",
         "title": "An Egyptian group in garment manufacturing and trade",
         "body": "El Salam Group is an Egyptian company working in garment manufacturing and "
-                "trade, based in Alexandria and serving the governorates through a branch "
-                "network. We started in 2001 and have kept the same principle since: a product "
-                "that earns the people who buy it.",
+                "trade, based in Alexandria. The work started in 2001, and the company has "
+                "kept the same line since: a product that earns the name on it.",
         "points": [
             "Garment manufacturing and trade",
-            "A branch network across the governorates",
-            "A team that grows with the company",
+            "Working from Alexandria",
+            "Branches reaching the governorates",
         ],
-        "cta": "Read more",
-        "stats": [
-            ("25+", "Years of experience"),
-            ("30", "Branches"),
+        "cta": "Read about the company",
+        "facts": [
+            ("2001", "Work began", False),
+            ("—", "Branches", True),
             ("—", "Governorates", True),
         ],
-        "stats_note": "Figures marked with a dashed line are being confirmed by the company.",
+        "facts_note": "Figures marked with a dashed line are awaiting confirmation from the "
+                      "company.",
+    },
+    "careers_teaser": {
+        "eyebrow": "Careers",
+        "title": "Online roles and offline roles",
+        "body": "There are two kinds of opportunity here: online roles that run from anywhere, "
+                "and offline roles in the branches. Each has its own application path, and the "
+                "forms arrive in the next phase.",
+        "items": [
+            ("users", "Online", "Work delivered online"),
+            ("briefcase", "Offline", "Work in the branches"),
+        ],
+        "cta": "Careers page",
     },
     "cta_strip": {
-        "title": "A question, or ready to order?",
-        "body": "Message us on WhatsApp or call, and we will get back to you quickly.",
-        "btn": "Chat on WhatsApp",
-        "btn2": "All numbers",
+        "title": "Want to know more about El Salam Group?",
+        "body": "Start with the company story, or look at the branches by governorate.",
+        "btn": "The company story",
+        "btn2": "Branches",
     },
     "footer": {
         "about": "El Salam Group — garment manufacturing and trade. Since 2001.",
         "quick": "Quick links",
-        "services": "Our services",
-        "services_items": [
-            ("Store", "products.html"),
+        "quick_items": [
+            ("Home", "index.html"),
+            ("About", "about.html"),
             ("Careers", "careers.html"),
+        ],
+        "services": "Sections",
+        "services_items": [
+            ("Products", "products.html"),
             ("Branches", "branches.html"),
             ("Contact", "contact.html"),
         ],
-        "newsletter": "Stay in touch",
-        "newsletter_body": "Leave your number or email and we will send you what is new. "
-                           "(Not connected yet.)",
-        "newsletter_ph": "Phone number or email",
-        "newsletter_btn": "Subscribe",
-        "newsletter_note": "This form is not connected to a service yet — shown as a design.",
-        "social": "Follow us",
+        "contact_title": "Contact details",
+        "contact_body": "Official contact details are added after review. The site does not "
+                        "publish an unverified number or address.",
+        "contact_link": "Contact page",
+        "social": "Social profiles",
         "social_ph": "Profile link to be added",
         "rights": "All rights reserved",
-        "made": "El Salam Group",
     },
     "ph_note": "Fields marked with a dashed line are provisional, pending official content "
                "from the company.",
     "pages": {
         "about": {
             "title": "About",
-            "lead": "Since 2001, El Salam Group has worked in garment manufacturing and trade "
-                    "from Alexandria.",
+            "lead": "El Salam Group is an Egyptian group in garment manufacturing and trade, "
+                    "since 2001.",
             "sections": [
                 {
                     "title": "Who we are",
                     "body": [
-                        "El Salam Group is an Egyptian group based in Alexandria, working in "
-                        "garment manufacturing and trade. The work started in 2001, and the "
-                        "company has grown in both manufacturing and its branch network since.",
-                        "We work on ready-made garment collections and reach the governorates "
-                        "through the company's branches. The team grows with the company, and "
-                        "roles are regularly open in branches and warehouses.",
+                        "El Salam Group is an Egyptian company working in garment "
+                        "manufacturing and trade, based in Alexandria.",
+                        "The work started in 2001, and the company has kept the same line "
+                        "since: a product that earns the name on it, and work that grows with "
+                        "time.",
                     ],
                 },
                 {
                     "title": "How we work",
                     "body": [
-                        "Every piece that leaves with the company's name is checked, and every "
-                        "branch represents that name in front of customers. Quality and "
-                        "commitment are a daily practice here, not a slogan.",
+                        "Every piece that leaves with the company's name has to earn that "
+                        "name, and every branch represents it in front of people.",
                     ],
                 },
             ],
-            "timeline_title": "Our story",
-            "timeline": [
-                ("2001", "Founded", "The start of garment manufacturing and trade."),
-                ("Today", "Branch network", "30 branches across the governorates (to confirm)."),
-                ("Next", "A new phase", "Growth in branches and products — details to come.", True),
+            "journey_title": "Journey of growth",
+            "journey_lead": "From 2001 to 2026. Milestones are written after the company "
+                            "reviews them, alongside the anniversary composition.",
+            "journey": [
+                ("2001", "The beginning", "The start of garment manufacturing and trade.",
+                 False),
+                ("—", "Milestone to add", "Details are added after review.", True),
+                ("—", "Milestone to add", "Details are added after review.", True),
+                ("2026", "The anniversary", "The anniversary photo composition is added here.",
+                 True),
             ],
+            "anniversary_title": "Anniversary composition",
+            "anniversary_range": "2001 — 2026",
+            "anniversary_ph": "Reserved space for the anniversary composition",
             "values_title": "What we work on",
             "values": [
-                ("shield", "Quality", "Every piece is checked before it reaches a customer."),
-                ("users", "People", "A team that grows with the company, with roles open."),
-                ("pin", "Reach", "Branches that bring the product closer to the governorates."),
+                ("shield", "Quality", "One standard to work by."),
+                ("users", "People", "A team that grows with the company."),
+                ("pin", "Reach", "Branches across the governorates."),
             ],
+            "presence_title": "Presence across the governorates",
+            "presence_body": "Branches are shown by governorate, and the official list is added "
+                             "after review.",
+            "presence_cta": "Branches page",
             "stats_title": "The company in numbers",
         },
         "products": {
             "title": "Products",
-            "lead": "Ready-made garment collections made by El Salam Group. The products shown "
-                    "here are design placeholders until the official collection is added.",
-            "filters": ["All products", "Men", "Women", "Kids"],
-            "all": "Products",
+            "lead": "The store will live inside the El Salam Group website, with no need to "
+                    "leave for another platform. This phase prepares the structure and the "
+                    "look only.",
+            "filters": ["All categories", "Men", "Women", "Kids"],
             "item_name": "Product name",
             "item_cat": "Category",
-            "item_price": "Price",
-            "price_ph": "— EGP",
-            "order": "Order on WhatsApp",
+            "price_ph": "Price to be added",
+            "soon": "Coming soon",
             "empty": "No products match that search.",
-            "note": "These cards are placeholders for products — name, price and photo come "
-                    "from the company's catalogue.",
+            "note": "Products, prices and photos are added from the company catalogue after "
+                    "review; the full store is built in a later phase.",
         },
         "careers": {
             "title": "Careers",
-            "lead": "El Salam Group hires regularly in branches and warehouses. If you would "
-                    "like to join the team, message us on WhatsApp.",
-            "perks_title": "Why work with us",
-            "perks": [
-                ("home", "Housing for relocating staff", False),
-                ("truck", "Transport depends on the branch", True),
-                ("star", "More benefits to be added", True),
+            "lead": "There are two kinds of opportunity: online and offline. Each has its own "
+                    "application path, and the forms arrive in the next phase.",
+            "online": {
+                "tag": "Online",
+                "title": "Online opportunities",
+                "body": "Work delivered online, from anywhere.",
+                "poster_ph": "Online opportunities poster goes here",
+                "path": "Application path — online",
+                "soon": "The form arrives in the next phase",
+            },
+            "offline": {
+                "tag": "Offline",
+                "title": "Offline opportunities",
+                "body": "Work in the branches and warehouses.",
+                "poster_ph": "Offline opportunities poster goes here",
+                "path": "Application path — offline",
+                "soon": "The form arrives in the next phase",
+            },
+            "fields_title": "Fields the form will collect",
+            "fields": [
+                "Personal details",
+                "Education",
+                "Experience",
+                "Previous work",
+                "Preferred position",
+                "Availability",
+                "Governorate",
+                "Advertisement or source code",
             ],
-            "jobs_title": "Open roles",
-            "job_name": "Job title",
-            "job_dept": "Department",
-            "job_type": "Full time",
-            "job_place": "Branch",
-            "apply": "Apply for a role",
-            "note": "The roles shown are placeholders, pending the company's official list.",
-            "cta_title": "No role that fits?",
-            "cta_body": "Message us on WhatsApp and tell us what you are looking for. We will "
-                        "call you if a place opens.",
+            "note": "No vacancies are published on the site until the official list arrives "
+                    "from the company.",
         },
         "branches": {
             "title": "Branches",
-            "lead": "The El Salam Group branch network across the governorates. The Miami "
-                    "branch is the official address available so far; the rest are being added.",
-            "real_label": "Main branch",
-            "real_name": "Miami branch — Alexandria",
-            "details": "Details",
+            "lead": "Branches are shown by governorate. Official details are added after review.",
+            "gov_title": "Branches by governorate",
             "branch_name": "Branch name",
-            "branch_addr": "Address",
-            "branch_hours": "Opening hours",
-            "directions": "Directions",
-            "call": "Call",
-            "note": "Branches marked with a dashed line are awaiting their official details.",
+            "gov_name": "Governorate name",
+            "count_ph": "Number of branches",
+            "govs": [
+                ("Alexandria", False, [("Branch name", True)]),
+                ("Governorate name", True, [("Branch name", True)]),
+                ("Governorate name", True, [("Branch name", True)]),
+                ("Governorate name", True, [("Branch name", True)]),
+            ],
+            "note": "No maps, branch phone numbers or detailed addresses until the official "
+                    "data is confirmed.",
         },
         "contact": {
             "title": "Contact",
-            "lead": "Call or message us on WhatsApp, or visit the Miami branch.",
-            "phone_t": "Phone",
-            "wa_t": "WhatsApp",
-            "addr_t": "Address",
-            "hours_t": "Opening hours",
+            "lead": "Official contact details are added after review.",
+            "tiles": [
+                ("phone", "Phone", "Number to be added after review"),
+                ("whatsapp", "WhatsApp", "Number to be added after review"),
+                ("pin", "Address", "Address to be added after review"),
+            ],
             "social_t": "Social profiles",
-            "map": "Open in maps",
-            "note": "The company does not use email for contact at the moment, so please call "
-                    "or message on WhatsApp. Profile links are added once confirmed.",
+            "note": "The site does not publish unverified contact details. This page is ready "
+                    "to receive the official ones.",
         },
     },
 }
