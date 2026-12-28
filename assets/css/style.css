@@ -415,6 +415,7 @@ html[lang="en"] .hero-geo svg { transform: scaleX(-1); }
 @media (max-width: 899px) {
   .hero { padding-block: 1.5rem 2.2rem; }
   .hero-art { order: -1; margin-inline: -1.2rem; }
+  .hero-in { gap: 2.6rem; }
 }
 @media (max-width: 559px) {
   .hero-logo { width: min(178px, 50%); }
