@@ -15,6 +15,7 @@ Every piece of copy comes from ``src/content.py``.
 """
 
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -333,6 +334,127 @@ def facts_card(title, facts, note):
 # --------------------------------------------------------------------------- #
 # Home
 # --------------------------------------------------------------------------- #
+GEO_DEFS = """<defs>
+      <linearGradient id="gw" x1="0" y1="0" x2=".35" y2="1">
+        <stop offset="0" stop-color="#fffdf8"/><stop offset=".45" stop-color="#faf6ec"/><stop offset="1" stop-color="#efeade"/>
+      </linearGradient>
+      <linearGradient id="gd" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#f4efe5"/><stop offset=".5" stop-color="#ebe5d6"/><stop offset="1" stop-color="#dcd4c2"/>
+      </linearGradient>
+      <linearGradient id="gwd" x1="0" y1="0" x2=".35" y2="1">
+        <stop offset="0" stop-color="#fbf7ee"/><stop offset=".45" stop-color="#f6f1e6"/><stop offset="1" stop-color="#ede8dd"/>
+      </linearGradient>
+      <linearGradient id="gg" x1="0" y1="0" x2=".35" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+        <stop offset=".42" stop-color="#86d5f7" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#c2cad2" stop-opacity=".62"/>
+      </linearGradient>
+      <linearGradient id="gg2" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".84"/>
+        <stop offset=".46" stop-color="#86d5f7" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#b9c3cc" stop-opacity=".7"/>
+      </linearGradient>
+      <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+        <feDropShadow dx="0" dy="9" stdDeviation="11" flood-color="#123060" flood-opacity=".12"/>
+      </filter>
+      <filter id="soft2" x="-25%" y="-25%" width="150%" height="150%">
+        <feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#123060" flood-opacity=".16"/>
+      </filter>
+    </defs>"""
+
+# phone composition, drawn for RTL and mirrored for LTR
+GEO_M = """<svg class="geo-m" viewBox="0 0 390 660" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    """ + GEO_DEFS + """
+    <g>
+      <polygon points="-24,-24 150,-24 62,64 -24,150" fill="url(#gd)"/>
+      <polygon points="250,-24 414,-24 414,150 300,104" fill="url(#gd)"/>
+      <polygon points="-24,392 84,360 84,684 -24,684" fill="url(#gd)"/>
+      <polygon points="300,362 414,392 414,684 300,684" fill="url(#gd)"/>
+      <polygon points="52,64 152,34 300,58 322,70 322,352 52,352" fill="url(#gw)"/>
+      <g filter="url(#soft2)">
+        <polygon points="52,64 152,34 300,58 322,70 322,118 52,118" fill="#fffefa" opacity=".5"/>
+        <polygon points="52,118 66,118 66,352 52,352" fill="#f7f2e7" opacity=".85"/>
+        <polygon points="308,122 322,126 322,352 308,352" fill="#f7f2e7" opacity=".8"/>
+      </g>
+      <g filter="url(#soft2)">
+        <polygon points="-30,72 96,34 96,488 -30,542" fill="url(#gg)"/>
+        <polygon points="300,32 420,10 420,432 300,406" fill="url(#gg2)"/>
+        <polygon points="-30,158 46,124 46,520 -30,566" fill="url(#gg)" opacity=".55"/>
+        <polygon points="286,104 420,78 420,466 286,442" fill="url(#gg2)" opacity=".5"/>
+      </g>
+      <g opacity=".5">
+        <polygon points="-30,72 96,34 96,74 -30,114" fill="#fff"/>
+        <polygon points="300,32 420,10 420,44 300,68" fill="#fff"/>
+      </g>
+      <polygon points="52,352 262,352 262,364 52,358" fill="#e7e0d2" filter="url(#soft2)"/>
+    </g>
+    <g fill="none" stroke="#9c7245" stroke-opacity=".8" stroke-width="1" vector-effect="non-scaling-stroke">
+      <path d="M-24 152 L52 66 L152 34 L300 58 L322 70 L416 96"/>
+      <path d="M-24 166 L52 80 L152 48 L300 72 L322 84 L416 110" stroke-opacity=".3"/>
+      <path d="M52 66 L52 352"/><path d="M66 118 L66 352" stroke-opacity=".55"/>
+      <path d="M322 70 L322 352"/><path d="M308 122 L308 352" stroke-opacity=".55"/>
+      <path d="M52 118 L322 118" stroke-opacity=".3"/>
+      <path d="M-30 74 L96 34"/><path d="M300 32 L420 10"/>
+      <path d="M-30 116 L96 76" stroke-opacity=".4"/><path d="M300 70 L420 48" stroke-opacity=".4"/>
+      <path d="M96 34 L96 488"/><path d="M300 32 L300 406"/>
+      <path d="M46 124 L46 520" stroke-opacity=".5"/><path d="M286 104 L286 442" stroke-opacity=".5"/>
+      <path d="M52 352 L262 352"/>
+      <path d="M-30 544 L96 490" stroke-opacity=".4"/>
+      <path d="M300 408 L420 434" stroke-opacity=".4"/>
+      <path d="M-24 394 L84 362" stroke-opacity=".38"/>
+      <path d="M300 362 L416 394" stroke-opacity=".38"/>
+      <path d="M-24 540 L150 430" stroke-opacity=".24"/>
+    </g>
+  </svg>"""
+
+# desktop composition, drawn for RTL and mirrored for LTR
+GEO_D = """<svg class="geo-d" viewBox="0 0 1440 680" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    """ + GEO_DEFS + """
+    <g>
+      <polygon points="-40,-40 420,-40 210,150 -40,260" fill="url(#gd)"/>
+      <polygon points="1010,-40 1480,-40 1480,210 1150,120" fill="url(#gd)"/>
+      <polygon points="-40,600 150,556 150,720 -40,720" fill="url(#gd)"/>
+      <polygon points="1180,470 1480,530 1480,720 1180,720" fill="url(#gd)"/>
+      <polygon points="76,96 300,8 590,48 694,76 694,584 76,584" fill="url(#gwd)"/>
+      <g filter="url(#soft2)">
+        <polygon points="76,96 300,8 590,48 694,76 694,176 76,176" fill="#fffefa" opacity=".26"/>
+      </g>
+      <g filter="url(#soft2)">
+        <polygon points="-44,150 176,70 176,614 -44,692" fill="url(#gg)"/>
+        <polygon points="604,32 862,100 862,646 604,568" fill="url(#gg2)"/>
+        <polygon points="1330,60 1484,20 1484,600 1330,650" fill="url(#gg2)" opacity=".7"/>
+      </g>
+      <g opacity=".45">
+        <polygon points="-44,150 176,70 176,112 -44,196" fill="#fff"/>
+        <polygon points="604,32 862,100 862,140 604,74" fill="#fff"/>
+      </g>
+      <polygon points="76,584 650,584 650,602 76,594" fill="#e7e0d2" filter="url(#soft2)"/>
+    </g>
+    <g fill="none" stroke="#9c7245" stroke-opacity=".8" stroke-width="1" vector-effect="non-scaling-stroke">
+      <path d="M-40 240 L76 98 L300 8 L590 48 L694 76 L1010 176 L1484 70"/>
+      <path d="M-40 262 L76 122 L300 32 L590 72 L694 100 L1010 200 L1484 94" stroke-opacity=".26"/>
+      <path d="M76 96 L76 584"/><path d="M694 76 L694 584"/>
+      <path d="M76 176 L694 176" stroke-opacity=".22"/>
+      <path d="M-44 152 L176 72"/><path d="M604 34 L862 102"/>
+      <path d="M176 72 L176 616"/><path d="M862 102 L862 648"/>
+      <path d="M-44 196 L176 114" stroke-opacity=".45"/><path d="M604 76 L862 144" stroke-opacity=".45"/>
+      <path d="M-44 694 L176 616" stroke-opacity=".4"/><path d="M604 570 L862 648" stroke-opacity=".4"/>
+      <path d="M1330 60 L1484 20"/><path d="M1330 60 L1330 652"/>
+      <path d="M76 584 L650 584"/>
+      <path d="M-44 682 L86 602" stroke-opacity=".4"/>
+      <path d="M1330 652 L1484 604" stroke-opacity=".4"/>
+      <path d="M-40 602 L150 558" stroke-opacity=".35"/>
+      <path d="M1180 470 L1484 532" stroke-opacity=".35"/>
+      <path d="M760 240 L1180 180" stroke-opacity=".2"/>
+    </g>
+  </svg>"""
+
+# the two compositions each carry their own copy of the shared defs, so the
+# second one gets its own ids and never competes with the first for a paint server
+GEO_D = re.sub(r"(#|id=\")(gwd|gg2|gg|gw|gd|soft2|soft)\b",
+               lambda m: "%s%sd" % (m.group(1), m.group(2)), GEO_D)
+
+
 def hero(lang):
     c = C.CONTENT[lang]
     h = c["hero"]
@@ -349,21 +471,7 @@ def hero(lang):
     return """
 <section class="hero">
   <div class="hero-geo" aria-hidden="true">
-    <span class="hs hs-1"></span>
-    <span class="hs hs-2"></span>
-    <span class="hs hs-3"></span>
-    <span class="hs hs-4"></span>
-    <span class="hs hs-5 is-glass"></span>
-    <span class="hs hs-6 is-glass"></span>
-    <span class="hs hs-7 is-glass"></span>
-    <span class="hs hs-8"></span>
-    <span class="hs hs-9"></span>
-    <span class="hs hs-10 is-thin"></span>
-    <span class="hs hs-11 is-thin"></span>
-    <span class="hs hs-12 is-thin"></span>
-    <span class="hs hs-13 is-thin"></span>
-    <span class="hs hs-14"></span>
-    <span class="hs hs-15"></span>
+    {geo}
   </div>
   <div class="container hero-in">
     <div class="hero-copy">
@@ -391,6 +499,7 @@ def hero(lang):
         cta2=esc(h["cta2"]),
         a=a,
         brand=esc(c["brand"]),
+        geo=GEO_M + GEO_D,
     )
 
 

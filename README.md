@@ -113,37 +113,43 @@ the mark alone — no wordmark was typeset beside it.
 
 ### Geometry
 
-The layered architecture is drawn in CSS only — no background images, no new
-dependencies — so it scales with the layout and stays crisp at any density.
+The hero architecture is one vector composition drawn inline in the markup —
+no background images, no new dependencies — so it holds its proportions at any
+width and its hairlines stay exactly one pixel.
 
-- **Hero** — `.hero-geo` holds fifteen sheets (`.hs-1` … `.hs-15`): layered
-  slabs at four depths across the whole hero, warm ivory and frosted with a
-  faint azure tint, each carrying a fine silver border, a visible side face
-  (a short grey extrusion under a bronze hairline) and a soft contact shadow,
-  so they read as thick sheets stacked in space rather than tinted rectangles.
-  `.hs-10` … `.hs-13` are edge-on plates that show the sheet thickness alone.
-  The logo (`.hero-mark` / `.hero-logo`) sits directly on top of them with
-  nothing behind it but its own soft silhouette shadow — no plate, card, tile
-  or backing of any kind — and the sheets stay visible around and behind the
-  mark. Slabs stop short of the Arabic headline; the text side keeps only
-  faint planes at the outer edge.
+- **Hero** — `.hero-geo` holds two `<svg>` compositions that share one set of
+  gradients and filters: `.geo-m` (viewBox 390×660) for phones and tablets and
+  `.geo-d` (viewBox 1440×680) for desktop, where the frame is wide enough for a
+  different cut. Each draws the same architecture: a large ivory wall with a
+  chevron top standing behind and around the logo, raised wall strips traced by
+  a bronze hairline on both flanks, translucent pale-cyan glass fins running off
+  the left and right edges, warm darker corner planes, and a shallow shelf lip
+  under the wall. Depth comes from soft drop shadows where the planes overlap;
+  every edge is a one-pixel bronze line held at one pixel at any size by
+  `vector-effect="non-scaling-stroke"`. The logo (`.hero-mark` / `.hero-logo`)
+  floats in the middle of the wall with nothing behind it but its own soft
+  silhouette shadow — no plate, card, tile or backing of any kind — and the
+  architecture stays visible around and behind the mark on both sides. The
+  composition is drawn once for Arabic and mirrored with a single
+  `scaleX(-1)` for English, so the wall frames the same side of the frame in
+  both directions.
 - **Section seams** — a shallow tilted ledge with a bronze hairline marks the
   top of the ivory bands, and the page head of the inner pages carries the
   same ledge along its lower seam, on the side away from the heading.
 - **CTA card** — one angled glass plane in the corner, behind the copy.
-- **Mobile and tablet** — the composition is re-cut, not switched off: eight
-  sheets are dropped and the rest are re-positioned into a tighter stack that
-  crops at the frame edges, so the logo keeps slabs visible on both sides and
-  the headline stays clear of every plane. The mark scales with the frame
-  (280px on phones, 380px on tablets, up to 360px on desktop).
+- **Responsive** — below 900px the hero becomes one column with the mark first
+  and the copy beneath it, and the phone composition carries the frame; at
+  900px and up the two-column layout returns and the wide composition takes
+  over. The mark scales with the frame (200px on phones, 300px on tablets, up
+  to 420px on desktop).
 
 Bronze and azure stay at hairline weight throughout: bronze only on thin
 edges, azure only as a glass tint and edge glow.
 
 ## Page structure
 
-- **Home** — a light hero of layered glass sheets: the logo sitting directly on
-  the sheets on one side, the brand line «تاريخ طويل... ومستقبل واعد» in deep blue
+- **Home** — a light hero of ivory walls and glass fins: the logo sitting
+  directly on the architecture on one side, the brand line «تاريخ طويل... ومستقبل واعد» in deep blue
   on the other, with a short lead and two buttons (solid blue, outlined
   light). A four-pillar strip overlaps the hero from below, then section
   cards, a short about block with a figures card, a careers teaser
