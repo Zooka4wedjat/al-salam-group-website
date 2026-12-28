@@ -488,13 +488,11 @@ def mobile():
     def add(sx, sy, z, size, plan, **kw):
         kw.setdefault("rot", (-90, 0, plan))
         kw.setdefault("chamfer", 0.075)
-        kw.setdefault("rim_near", True)
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     def stand(sx, sy, z, size, yaw, **kw):
         kw.setdefault("rot", (0, yaw, 0))
         kw.setdefault("chamfer", 0.08)
-        kw.setdefault("rim_near", True)
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     # the wall the composition is built against
@@ -504,16 +502,16 @@ def mobile():
           shadow=0.4, rim=0.7, shade=0.15)
 
     # glass sheets set into the wall, overlapping each other
-    add(30, 55, -1.40, (2.25, 1.32), 44, kind="glass", thick=0.044, shadow=0.6, shade=0.13)
-    add(415, 90, -1.20, (2.05, 1.22), -36, kind="glass", thick=0.044, shadow=0.6, shade=0.11)
-    add(-25, 205, -0.80, (2.15, 1.28), 60, kind="glass", thick=0.048, shadow=0.7, shade=0.04)
-    add(460, 195, -0.65, (2.05, 1.22), -52, kind="glass", thick=0.048, shadow=0.7, shade=0.04)
+    add(30, -5, -1.40, (2.25, 1.32), 44, kind="glass", thick=0.044, shadow=0.6, shade=0.13)
+    add(415, 30, -1.20, (2.05, 1.22), -36, kind="glass", thick=0.044, shadow=0.6, shade=0.11)
+    add(-120, 215, -0.80, (2.15, 1.28), 60, kind="glass", thick=0.048, shadow=0.7, shade=0.04)
+    add(560, 205, -0.65, (2.05, 1.22), -52, kind="glass", thick=0.048, shadow=0.7, shade=0.04)
 
     # floor planes under the mark, resolving into the page
-    add(215, 185, -0.25, (2.60, 2.60), 16, kind="ivory", thick=0.062,
-        shadow=0.7, rim=0.45)
+    add(215, 320, -0.25, (2.60, 1.40), 16, kind="ivory", thick=0.062,
+        shadow=0.7, rim=0.45, rim_near=True, far_shade=0.55)
     add(120, 345, 0.15, (2.15, 1.22), 38, kind="glass", thick=0.046, shadow=0.65,
-        edge_fade=0.42, edge_fade_w=54.0)
+        rim_near=True)
     add(330, 360, 0.45, (1.90, 1.10), -14, kind="glass", thick=0.046, shadow=0.6,
-        edge_fade=0.42, edge_fade_w=54.0)
+        rim_near=True)
     return s.svg("m", None)
