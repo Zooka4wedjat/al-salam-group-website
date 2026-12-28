@@ -17,6 +17,7 @@ Every piece of copy comes from ``src/content.py``.
 import os
 import re
 import sys
+from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -53,6 +54,9 @@ ICONS = {
     "arrow": '<path d="M4 12h15"/><path d="m13.5 6.2 5.8 5.8-5.8 5.8"/>',
     "mail": '<rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m4 7 8 5.6L20 7"/>',
     "info": '<circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4"/><path d="M12 7.9h.01"/>',
+    "play": '<circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.7 15.4 12l-5.2 3.3V8.7Z"/>',
+    "image": '<rect x="3.2" y="5" width="17.6" height="14" rx="2.2"/><circle cx="8.6" cy="10" r="1.5"/>'
+             '<path d="m4.5 17.5 4.6-4.3 3.3 3 2.6-2.4 4.5 4.2"/>',
 }
 
 
@@ -552,22 +556,21 @@ def hero(lang):
 
 def cards(lang):
     c = C.CONTENT[lang]["cards"]
-    a = assets(lang)
-    imgs = {"products": "products.jpg", "careers": "careers.jpg",
-            "branches": "branches.jpg", "about": "about.jpg"}
+    icos = {"products": "box", "careers": "briefcase",
+            "branches": "pin", "about": "users"}
     out = []
     for key, title, sub, href in c["items"]:
         out.append("""
     <li class="card">
       <a class="card-link" href="%s">
-        <span class="card-media"><img src="%sassets/img/%s" width="1200" height="800" alt="%s" loading="lazy"></span>
+        <span class="card-ico">%s</span>
         <span class="card-body">
           <strong>%s</strong>
           <span class="card-sub">%s</span>
           <span class="card-more">%s %s</span>
         </span>
       </a>
-    </li>""" % (href, a, imgs[key], esc(title), esc(title), esc(sub),
+    </li>""" % (href, icon(icos[key], 30), esc(title), esc(sub),
                 esc("اعرف أكثر" if lang == "ar" else "Learn more"), icon("arrow", 16, "ico-arrow")))
     return """
 <section class="cards">
@@ -717,37 +720,77 @@ def build_home(lang):
 # --------------------------------------------------------------------------- #
 # About
 # --------------------------------------------------------------------------- #
+START_YEAR = 2001
+# The company approved "26 years of success and excellence". That number is the
+# floor: from 2027 on the figure follows the calendar by itself, so the approved
+# copy never has to be rewritten as the years pass.
+APPROVED_YEARS = 26
+
+
+def years_of_success():
+    return max(APPROVED_YEARS, date.today().year - START_YEAR)
+
+
 def build_about(lang):
     c = C.CONTENT[lang]
     p = c["pages"]["about"]
-    ab = c["about_block"]
-    a = assets(lang)
+    intro, chair, gal = p["intro"], p["chair"], p["gallery"]
+    years = years_of_success()
+    end_year = date.today().year
     sections = "\n".join(
         "<h2>%s</h2>\n        %s" % (esc(s["title"]),
                                      "\n        ".join("<p>%s</p>" % esc(x) for x in s["body"]))
         for s in p["sections"]
     )
-    journey = "\n      ".join(
-        '<li class="journey-step%s"><span class="journey-year">%s</span>'
-        "<strong>%s</strong><p>%s</p></li>"
-        % (" is-ph" if len(t) > 3 and t[3] else "", esc(t[0]), esc(t[1]), esc(t[2]))
-        for t in p["journey"]
+    facts = "\n        ".join(
+        '<li><strong>%s</strong><span>%s</span></li>'
+        % (esc(num.format(years=years)), esc(label)) for _, num, label in intro["facts"]
     )
     values = "\n      ".join(
         '<li class="value"><span class="feature-ico">%s</span><strong>%s</strong><span>%s</span></li>'
         % (icon(ic, 22), esc(t), esc(d)) for ic, t, d in p["values"]
     )
+    slots = "\n        ".join(
+        '<li class="gallery-slot">%s<span>%s</span><em>%s</em></li>'
+        % (icon("image", 26), esc(name), esc(gal["slot_note"])) for name in gal["slots"]
+    )
     body = """
 %s
 <section class="section">
+  <div class="container about-intro">
+    <div class="about-intro-copy">
+      <p class="section-eyebrow">%s</p>
+      <h2>%s</h2>
+      <p class="about-tagline">%s</p>
+      <p class="about-lede">%s</p>
+      <p class="about-since">%s</p>
+    </div>
+    <ul class="fact-cards">
+        %s
+    </ul>
+  </div>
+</section>
+
+<section class="section section-ivory">
   <div class="container about-page">
     <div class="prose">
         %s
     </div>
-    <div class="about-side">
-      <img src="%sassets/img/about.jpg" width="1200" height="800" alt="%s" loading="lazy">
-      %s
+  </div>
+</section>
+
+<section class="section">
+  <div class="container chair">
+    <div class="chair-copy">
+      <p class="section-eyebrow">%s</p>
+      <h2>%s</h2>
+      <p class="chair-role">%s</p>
+      <div class="chair-msg ph-frame"><p>%s</p></div>
     </div>
+    <figure class="video-slot">
+      <div class="video-frame ph-frame"><span class="video-play">%s</span></div>
+      <figcaption>%s <span class="video-note">%s</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -756,13 +799,10 @@ def build_about(lang):
     <p class="section-eyebrow">%s</p>
     <h2 class="section-title">%s</h2>
     <p class="section-lead">%s</p>
-    <ol class="journey">
-      %s
-    </ol>
-    <div class="anniversary ph-frame">
-      <span class="anniversary-range">%s</span>
-      <p>%s</p>
-    </div>
+    <ul class="gallery-grid">
+        %s
+    </ul>
+    <p class="gallery-range">%s</p>
   </div>
 </section>
 
@@ -785,17 +825,27 @@ def build_about(lang):
   </div>
 </section>
 
-%s""" % (
+%s
+
+<section class="closing-band">
+  <div class="container">
+    <p class="closing-line">%s</p>
+    <p class="closing-brand">%s</p>
+  </div>
+</section>""" % (
         page_head(c, p["title"], p["lead"], c["ph_note"]),
+        esc(intro["eyebrow"]), esc(intro["name"]), esc(intro["tagline"]),
+        esc(intro["body"]), esc(intro["since"]), facts,
         sections,
-        a, esc(c["brand"]),
-        facts_card(p["stats_title"], ab["facts"], ab["facts_note"]),
-        esc(p["journey_title"]), esc(p["journey_title"]), esc(p["journey_lead"]), journey,
-        esc(p["anniversary_range"]), esc(p["anniversary_ph"]),
+        esc(chair["eyebrow"]), esc(chair["name"]), esc(chair["role"]), esc(chair["msg_ph"]),
+        icon("play", 26), esc(chair["video_ph"]), esc(chair["video_note"]),
+        esc(gal["eyebrow"]), esc(gal["title"]), esc(gal["lead"].format(end=end_year)),
+        slots, esc(gal["range"].format(end=end_year)),
         esc(p["values_title"]), values,
         esc(p["presence_title"]), esc(p["presence_body"]),
         esc(p["presence_cta"]), icon("arrow", 17, "ico-arrow"),
         cta_strip(lang),
+        esc(p["closing"]["line"]), esc(p["closing"]["brand"]),
     )
     return shell(lang, "about", p["title"], p["lead"], body)
 

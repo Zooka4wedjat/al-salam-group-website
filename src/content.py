@@ -158,7 +158,19 @@ AR = {
     "pages": {
         "about": {
             "title": "عن السلام جروب",
-            "lead": "السلام جروب مجموعة مصرية في تصنيع وتجارة الملابس الجاهزة، من سنة 2001.",
+            "lead": "متخصصون في تسويق وتجارة الملابس الجاهزة",
+            "intro": {
+                "eyebrow": "عن الشركة",
+                "name": "السلام جروب",
+                "tagline": "متخصصون في تسويق وتجارة الملابس الجاهزة",
+                "body": "منذ عام 2001، ونحن نعمل في السوق المصري، ونواصل رحلتنا نحو "
+                        "النجاح والتطور والانتشار.",
+                "facts": [
+                    ("more", "أكثر من 30", "فرعًا في جميع أنحاء الجمهورية"),
+                    ("years", "{years}", "عامًا من النجاح والتميز"),
+                ],
+                "since": "السلام جروب – منذ 2001",
+            },
             "sections": [
                 {
                     "title": "مين إحنا",
@@ -177,18 +189,28 @@ AR = {
                     ],
                 },
             ],
-            "journey_title": "رحلة صعود",
-            "journey_lead": "من سنة 2001 لسنة 2026. المحطات بتتكتب بعد مراجعة الشركة، "
-                            "ومعاها تركيب صور الذكرى.",
-            "journey": [
-                ("2001", "البداية", "بداية الشغل في تصنيع وتجارة الملابس الجاهزة.", False),
-                ("—", "محطة تُضاف", "تفاصيل المحطة بتتكتب بعد المراجعة.", True),
-                ("—", "محطة تُضاف", "تفاصيل المحطة بتتكتب بعد المراجعة.", True),
-                ("2026", "الذكرى", "تركيب صور الذكرى بيتضاف هنا.", True),
-            ],
-            "anniversary_title": "تركيب صور الذكرى",
-            "anniversary_range": "2001 — 2026",
-            "anniversary_ph": "مساحة الصور التاريخية من 2001 لـ 2026",
+            "chair": {
+                "eyebrow": "كلمة رئيس مجلس الإدارة",
+                "name": "الدكتور محمود سالم",
+                "role": "رئيس مجلس الإدارة",
+                "msg_ph": "نص كلمة رئيس مجلس الإدارة بيتضاف هنا بعد استلامه من الشركة.",
+                "video_ph": "مكان مخصص للفيديو أو الرسالة المصورة",
+                "video_note": "بيتضاف بعد استلام الملف من الشركة.",
+            },
+            "gallery": {
+                "eyebrow": "معرض الصور",
+                "title": "رحلة السلام جروب",
+                "lead": "صور قديمة وحديثة من رحلة الشركة، من 2001 لـ {end}. "
+                        "الصور بتتضاف بعد استلامها من الشركة.",
+                "range": "2001 — {end}",
+                "slots": ["صورة قديمة", "صورة قديمة", "صورة حديثة",
+                          "صورة حديثة", "صورة حديثة", "صورة حديثة"],
+                "slot_note": "الصورة بتتضاف",
+            },
+            "closing": {
+                "line": "تاريخ طويل... ومستقبل واعد",
+                "brand": "السلام جروب – منذ 2001",
+            },
             "values_title": "بنشتغل على إيه",
             "values": [
                 ("shield", "الجودة", "معيار واحد بنشتغل بيه."),
@@ -408,8 +430,19 @@ EN = {
     "pages": {
         "about": {
             "title": "About El Salam Group",
-            "lead": "El Salam Group is an Egyptian group in garment manufacturing and trade, "
-                    "since 2001.",
+            "lead": "Specialists in the marketing and trade of ready-made garments",
+            "intro": {
+                "eyebrow": "About the company",
+                "name": "El Salam Group",
+                "tagline": "Specialists in the marketing and trade of ready-made garments",
+                "body": "Since 2001 we have worked in the Egyptian market, and we continue our "
+                        "journey of success, growth and reach.",
+                "facts": [
+                    ("more", "More than 30", "branches across Egypt"),
+                    ("years", "{years}", "years of success and excellence"),
+                ],
+                "since": "El Salam Group - since 2001",
+            },
             "sections": [
                 {
                     "title": "Who we are",
@@ -429,20 +462,28 @@ EN = {
                     ],
                 },
             ],
-            "journey_title": "Journey of growth",
-            "journey_lead": "From 2001 to 2026. Milestones are written after the company "
-                            "reviews them, alongside the anniversary composition.",
-            "journey": [
-                ("2001", "The beginning", "The start of garment manufacturing and trade.",
-                 False),
-                ("—", "Milestone to add", "Details are added after review.", True),
-                ("—", "Milestone to add", "Details are added after review.", True),
-                ("2026", "The anniversary", "The anniversary photo composition is added here.",
-                 True),
-            ],
-            "anniversary_title": "Anniversary composition",
-            "anniversary_range": "2001 — 2026",
-            "anniversary_ph": "Historical photo area, 2001 to 2026",
+            "chair": {
+                "eyebrow": "Chairman's message",
+                "name": "Dr. Mahmoud Salem",
+                "role": "Chairman of the board",
+                "msg_ph": "The chairman's message is added here once the company supplies it.",
+                "video_ph": "A place reserved for the video or recorded message",
+                "video_note": "Added once the file arrives from the company.",
+            },
+            "gallery": {
+                "eyebrow": "Photo gallery",
+                "title": "The El Salam Group journey",
+                "lead": "Old and recent photos from the company's journey, from 2001 to {end}. "
+                        "Photos are added once the company supplies them.",
+                "range": "2001 - {end}",
+                "slots": ["Older photo", "Older photo", "Recent photo",
+                          "Recent photo", "Recent photo", "Recent photo"],
+                "slot_note": "Photo to be added",
+            },
+            "closing": {
+                "line": "A long history... and a promising future",
+                "brand": "El Salam Group - since 2001",
+            },
             "values_title": "What we work on",
             "values": [
                 ("shield", "Quality", "One standard to work by."),
