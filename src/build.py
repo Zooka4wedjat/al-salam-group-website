@@ -14,6 +14,8 @@ header, footer, navigation and page furniture in one place.
 Every piece of copy comes from ``src/content.py``.
 """
 
+import io
+import json
 import os
 import re
 import sys
@@ -836,13 +838,90 @@ def build_about(lang):
 # --------------------------------------------------------------------------- #
 # Products
 # --------------------------------------------------------------------------- #
+PRODUCTS_JSON = os.path.join(ROOT, "src", "products.json")
+CAT_KEYS = ["men", "women", "kids"]
+FILTER_KEYS = ["all", "men", "women", "kids"]
+NUM_RUN = re.compile(r'(\d+(?:-\d+)+)')
+
+
+def load_products():
+    """Product records imported from the company catalogue, if any."""
+    try:
+        with io.open(PRODUCTS_JSON, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (IOError, OSError, ValueError):
+        return []
+    items = [p for p in data.get("products", []) if p.get("images")]
+    return items
+
+
+def product_card(lang, item, a, p):
+    """One store card, built from an imported product record."""
+    name = (item.get("name_%s" % lang) or item.get("name_ar") or item.get("name") or "")
+    cats = [c for c in (item.get("categories") or []) if c in CAT_KEYS]
+    cat_label = " · ".join(p["filters"][CAT_KEYS.index(c) + 1] for c in cats)
+    cur = p["price_cur"]
+    images = item["images"]
+    price = (item.get("price") or "").strip()
+    old = (item.get("price_old") or "").strip()
+
+    price_html = ""
+    if price:
+        old_html = ""
+        try:
+            if old and int(old) > int(price):
+                old_html = ' <s class="price-old">%s %s</s>' % (esc(old), esc(cur))
+        except ValueError:
+            old_html = ""
+        price_html = '<p class="product-price"><span class="price-now">%s %s</span>%s</p>' % (
+            esc(price), esc(cur), old_html)
+
+    sold_out = item.get("availability") == "sold_out"
+    if sold_out:
+        price_html += '<span class="product-soldout">%s</span>' % esc(p["sold_out"])
+
+    thumbs = ""
+    if len(images) > 1:
+        thumbs = '<div class="product-thumbs">%s</div>' % "".join(
+            '<button class="product-thumb" type="button" aria-label="%s">'
+            '<img src="%s" alt="" loading="lazy" decoding="async"></button>'
+            % (esc(name), esc(a + img)) for img in images[1:])
+
+    name_html = NUM_RUN.sub(r'<span dir="ltr">\1</span>', esc(name))
+
+    return """
+      <li class="product-card%s" data-cat="%s" data-name="%s">
+        <div class="product-media has-img">
+          <img src="%s" alt="%s" loading="lazy" decoding="async">
+        </div>%s
+        <div class="product-body">
+          %s<strong class="product-name">%s</strong>%s
+        </div>
+      </li>""" % (
+        " is-sold-out" if sold_out else "",
+        esc(" ".join(cats)),
+        esc(name),
+        esc(a + images[0]),
+        esc(name),
+        thumbs,
+        ('<span class="product-cat">%s</span>' % esc(cat_label)) if cat_label else "",
+        name_html,
+        price_html,
+    )
+
+
 def build_products(lang):
     c = C.CONTENT[lang]
     p = c["pages"]["products"]
-    cats = ["men", "women", "kids", "men", "women", "kids"]
-    cards_html = []
-    for i, cat in enumerate(cats):
-        cards_html.append("""
+    a = assets(lang)
+    real = load_products()
+    if real:
+        cards_html = [product_card(lang, item, a, p) for item in real]
+    else:
+        cats = ["men", "women", "kids", "men", "women", "kids"]
+        cards_html = []
+        for i, cat in enumerate(cats):
+            cards_html.append("""
       <li class="product-card ph-card" data-cat="%s" data-name="%s %s">
         <div class="product-media">%s</div>
         <div class="product-body">
@@ -851,17 +930,19 @@ def build_products(lang):
           <span class="product-soon">%s</span>
         </div>
       </li>""" % (
-            cat, esc(p["item_name"]), i + 1,
-            icon("box", 34),
-            esc(p["filters"][cats.index(cat) + 1] if cats.index(cat) + 1 < len(p["filters"]) else p["item_cat"]),
-            ph("%s %d" % (p["item_name"], i + 1)),
-            esc(p["soon"]),
-        ))
+                cat, esc(p["item_name"]), i + 1,
+                icon("box", 34),
+                esc(p["filters"][cats.index(cat) + 1] if cats.index(cat) + 1 < len(p["filters"]) else p["item_cat"]),
+                ph("%s %d" % (p["item_name"], i + 1)),
+                esc(p["soon"]),
+            ))
+    hidden = set(p.get("hidden_filters") or [])
     chips = "".join(
         '<button class="chip%s" type="button" data-filter="%s" aria-pressed="%s">%s</button>'
-        % (" is-active" if i == 0 else "", "all" if i == 0 else ["all", "men", "women", "kids"][i],
+        % (" is-active" if i == 0 else "", FILTER_KEYS[i],
            "true" if i == 0 else "false", esc(f))
         for i, f in enumerate(p["filters"])
+        if FILTER_KEYS[i] not in hidden
     )
     body = """
 %s
@@ -879,7 +960,7 @@ def build_products(lang):
   </div>
 </section>
 %s""" % (
-        page_head(c, p["title"], p["lead"], c["ph_note"]),
+        page_head(c, p["title"], p["lead"], None if real else c["ph_note"]),
         esc(p["title"]), chips,
         "".join(cards_html),
         esc(p["empty"]),
@@ -889,9 +970,6 @@ def build_products(lang):
     return shell(lang, "products", p["title"], p["lead"], body)
 
 
-# --------------------------------------------------------------------------- #
-# Careers
-# --------------------------------------------------------------------------- #
 def career_panel(panel, anchor):
     return """
     <article class="career-panel" id="%s">
