@@ -549,24 +549,6 @@ def hero(lang):
     )
 
 
-def features(lang):
-    c = C.CONTENT[lang]["pillars"]
-    items = "\n    ".join(
-        '<li class="feature">\n      <span class="feature-ico">%s</span>\n'
-        "      <strong>%s</strong>\n      <span>%s</span>\n    </li>"
-        % (icon(ic, 24), esc(t), esc(d))
-        for ic, t, d in c["items"]
-    )
-    return """
-<section class="features">
-  <div class="container">
-    <h2 class="sr-only">%s</h2>
-    <ul class="features-list">
-    %s
-    </ul>
-  </div>
-</section>""" % (esc(c["title"]), items)
-
 
 def cards(lang):
     c = C.CONTENT[lang]["cards"]
@@ -727,7 +709,7 @@ def home_products(lang):
 
 def build_home(lang):
     c = C.CONTENT[lang]
-    body = "\n".join([hero(lang), features(lang), home_branches(lang),
+    body = "\n".join([hero(lang), home_branches(lang),
                       careers_teaser(lang), home_products(lang), cards(lang)])
     return shell(lang, "home", c["nav_home"], c["hero"]["lead"], body, "page-home")
 
