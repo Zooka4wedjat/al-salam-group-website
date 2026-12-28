@@ -142,11 +142,11 @@ class Scene:
             tid = "%st%d" % (prefix, i)
             sid = "%ss%d" % (prefix, i)
             if pl.kind == "glass":
-                stops = [("0%", "#b7d6e2", 0.62), ("52%", "#d2eaf1", 0.66),
-                         ("100%", "#eef8fa", 0.70)]
-                side = [("0%", "#d6ebf1", 0.78), ("100%", "#8fb4c4", 0.70)]
-                rim_col, rim_op = "#9dc4d2", 0.5
-                edge_col, edge_op, edge_w = "#bde6f2", 0.95, 1.8
+                stops = [("0%", "#a4c9d9", 0.80), ("54%", "#cae5ef", 0.82),
+                         ("100%", "#f1fafd", 0.88)]
+                side = [("0%", "#c4e1eb", 0.86), ("100%", "#7ea9bd", 0.84)]
+                rim_col, rim_op = "#a8895f", 0.40
+                edge_col, edge_op, edge_w = "#dcf4fc", 1.0, 1.5
             elif pl.kind == "stone":
                 stops = [("0%", "#eeebe4", 1.0), ("58%", "#f8f7f3", 1.0),
                          ("100%", "#ffffff", 1.0)]
@@ -159,11 +159,11 @@ class Scene:
                 rim_col, rim_op = "#a8895f", 0.55
                 edge_col, edge_op, edge_w = "#ffffff", 0.5, 1.0
             else:
-                stops = [("0%", "#d6d4cf", 1.0), ("58%", "#eae9e5", 1.0),
-                         ("100%", "#fbfaf7", 1.0)]
-                side = [("0%", "#cbc7be", 1.0), ("100%", "#a9a49a", 1.0)]
+                stops = [("0%", "#cfcdc7", 1.0), ("56%", "#e8e7e3", 1.0),
+                         ("100%", "#fdfcf9", 1.0)]
+                side = [("0%", "#c8c4bb", 1.0), ("100%", "#9e998f", 1.0)]
                 rim_col, rim_op = "#a8895f", pl.rim
-                edge_col, edge_op, edge_w = "#ffffff", 0.9, 1.2
+                edge_col, edge_op, edge_w = "#ffffff", 0.95, 1.2
 
             # top-face gradient: far edge -> near edge
             far = _mid(pt[4], pt[5]) if pl.chamfer else _mid(pt[2], pt[3])
@@ -254,20 +254,21 @@ def desktop():
 
     def add(sx, sy, z, size, plan, **kw):
         kw.setdefault("rot", (-90, 0, plan))
+        kw.setdefault("chamfer", 0.055)
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     # --- deep planes, running off the top and left edges ------------------
-    add(150, 70, -2.90, (1.60, 0.90), 14, kind="glass", thick=0.013, shadow=0.55)
+    add(150, 70, -2.90, (1.60, 0.90), 14, kind="glass", thick=0.016, shadow=0.55)
     add(240, 40, -2.55, (1.45, 0.82), 33, kind="ivory", thick=0.028, shadow=0.9, rim=0.5)
     add(120, 235, -2.15, (1.30, 0.74), 7, kind="ivory", thick=0.026, shadow=0.85, rim=0.45)
-    add(275, 205, -1.85, (1.22, 0.70), 44, kind="glass", thick=0.013, shadow=0.7)
+    add(275, 205, -1.85, (1.22, 0.70), 44, kind="glass", thick=0.016, shadow=0.7)
     add(150, 380, -1.50, (1.24, 0.70), 25, kind="ivory", thick=0.026, shadow=0.85, rim=0.45)
-    add(340, 335, -1.20, (1.14, 0.64), 3, kind="glass", thick=0.013, shadow=0.7)
+    add(340, 335, -1.20, (1.14, 0.64), 3, kind="glass", thick=0.016, shadow=0.7)
     add(490, 185, -1.70, (1.26, 0.72), 51, kind="ivory", thick=0.026, shadow=0.75, rim=0.42)
-    add(650, 320, -1.05, (1.10, 0.62), 19, kind="glass", thick=0.013, shadow=0.65)
-    add(330, 590, -0.70, (1.35, 0.76), 37, kind="glass", thick=0.013, shadow=0.85)
+    add(650, 320, -1.05, (1.10, 0.62), 19, kind="glass", thick=0.016, shadow=0.65)
+    add(330, 590, -0.70, (1.35, 0.76), 37, kind="glass", thick=0.016, shadow=0.85)
     add(600, 640, -0.45, (1.20, 0.68), 11, kind="ivory", thick=0.024, shadow=0.8, rim=0.4)
-    add(760, 470, -0.30, (1.05, 0.60), 46, kind="glass", thick=0.013, shadow=0.6)
+    add(760, 470, -0.30, (1.05, 0.60), 46, kind="glass", thick=0.016, shadow=0.6)
 
     # --- the platform the mark rides --------------------------------------
     add(463, 512, 0.30, (0.84, 0.84), 44, kind="stone", thick=0.056,
@@ -281,16 +282,17 @@ def mobile():
 
     def add(sx, sy, z, size, plan, **kw):
         kw.setdefault("rot", (-90, 0, plan))
+        kw.setdefault("chamfer", 0.075)
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     # softly lit vertical wall behind the mark
     s.add(Plate(s.place(215, 150, -1.55), (2.30, 1.70), rot=(0, 21, 0),
                 thick=0.024, kind="ivory", shadow=0.5, rim=0.35))
     # fan of translucent panels at different depths
-    add(20, 60, -1.15, (2.20, 1.30), 44, kind="glass", thick=0.013, shadow=0.55)
-    add(430, 95, -1.05, (2.00, 1.20), -36, kind="glass", thick=0.013, shadow=0.55)
-    add(-30, 215, -0.65, (2.10, 1.25), 60, kind="glass", thick=0.013, shadow=0.65)
-    add(470, 205, -0.55, (2.00, 1.20), -52, kind="glass", thick=0.013, shadow=0.65)
+    add(20, 60, -1.15, (2.20, 1.30), 44, kind="glass", thick=0.016, shadow=0.55)
+    add(430, 95, -1.05, (2.00, 1.20), -36, kind="glass", thick=0.016, shadow=0.55)
+    add(-30, 215, -0.65, (2.10, 1.25), 60, kind="glass", thick=0.016, shadow=0.65)
+    add(470, 205, -0.55, (2.00, 1.20), -52, kind="glass", thick=0.016, shadow=0.65)
     add(215, 330, -0.30, (2.60, 1.40), 16, kind="ivory", thick=0.026, shadow=0.8, rim=0.45)
-    add(120, 350, 0.05, (2.10, 1.20), 38, kind="glass", thick=0.013, shadow=0.7)
+    add(120, 350, 0.05, (2.10, 1.20), 38, kind="glass", thick=0.016, shadow=0.7)
     return s.svg("m", None)

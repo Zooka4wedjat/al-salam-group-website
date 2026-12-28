@@ -422,15 +422,20 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
 @media (min-width: 560px) and (max-width: 899px) {
   .hero-art { height: clamp(360px, 56vw, 470px); }
   .hero-logo { width: min(300px, 44%); }
+  .hero-copy { margin-block-start: -28px; }
 }
 
 /* Phones: the composition sits directly under the header, the mark centred
    on it, and the copy follows below. */
 @media (max-width: 899px) {
   .hero-geo {
-    -webkit-mask-image: linear-gradient(to bottom, #000 82%, rgba(0,0,0,.3) 95%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 82%, rgba(0,0,0,.3) 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, rgba(0,0,0,.35) 86%, transparent 90%);
+            mask-image: linear-gradient(to bottom, #000 78%, rgba(0,0,0,.35) 86%, transparent 90%);
   }
+  /* The copy rides up into the tail of the drawing, so the composition and the
+     eyebrow read as one block, as they do in the reference. */
+  .hero-in { padding-block-start: 0; }
+  .hero-copy { margin-block-start: -26px; }
 }
 
 @media (max-width: 559px) {
