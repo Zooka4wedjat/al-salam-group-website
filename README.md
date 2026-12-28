@@ -4,10 +4,11 @@ Static corporate website for **السلام جروب / El Salam Group**, a garme
 manufacturing and trade company in Alexandria, Egypt. Arabic (RTL) is the
 primary site; an English (LTR) version mirrors it page for page.
 
-The design follows the company's approved visual direction: royal blue
-`#153B78`, deep navy `#10233F`, metallic gold `#C8A45D` and warm ivory
-`#F7F5EF`, with the official logo used as
-supplied (not redrawn).
+The design follows the approved visual direction — **Geometric Platinum &
+Bronze**: warm platinum surfaces, translucent glass panels with thin silver
+and bronze edges, and the deep logo blue for type and primary actions. The
+official logo is used exactly as supplied, never redrawn, traced, recoloured
+or filtered.
 
 ---
 
@@ -79,26 +80,45 @@ search filter reads its query from the URL.
 ## Design system
 
 One set of colour tokens at the top of `assets/css/style.css` drives the whole
-site, Arabic and English alike:
+site, Arabic and English alike. Seven colours, nothing else is introduced:
 
 | token | value | role |
 | --- | --- | --- |
-| `--royal` | `#153B78` | royal blue: primary surfaces, buttons |
-| `--navy` | `#10233F` | deep navy: header, footer, hero, dark bands |
-| `--gold` | `#C8A45D` | metallic gold: accents, hairlines, primary CTA |
-| `--ivory` | `#F7F5EF` | warm ivory: page background |
-| `--gold-ink` | darker gold | gold text on light surfaces (contrast) |
+| `--platinum` | `#F4F1EA` | warm platinum — page background |
+| `--platinum-2` | `#EFECE4` | a shade deeper — alternating bands, footer |
+| `--grey` | `#D6D3CD` | soft neutral grey — secondary surfaces, depth |
+| `--silver` | `#C0C5CE` | brushed silver — borders, metallic hairlines |
+| `--azure` | `#7DD3FC` | soft azure — glass edges and highlights only |
+| `--blue` | `#123060` | deep logo blue — brand, headings, primary action |
+| `--slate` | `#1E293B` | slate charcoal — body text, navigation |
+| `--bronze` | `#8C6B4A` | muted bronze — fine rules and accents |
 
-Every other colour is a tint or shade of those four. Text pairs were checked
-for contrast on both surfaces (navy/ivory 14.4:1, white/navy 15.7:1,
-gold-ink/ivory 5.5:1, footer muted text 5.7:1). The gold logo keeps its
-existing gradient treatment; nothing about the logo is redrawn or flattened.
+Every other tone is derived from those seven: rgb channels for tints
+(`rgb(var(--silver-rgb) / .5)`), `--bronze-ink` (`#6E5338`) for bronze that has
+to read as text, `--surface` / `--surface-2` for warm cards, and the ink scale
+`--ink` → `--ink-2`. Glass is a token too — `--glass`, `--glass-strong`,
+`--glass-border`, `--glass-blur` — so the panel treatment stays identical
+everywhere instead of being retyped per component.
+
+There are no large dark-navy surfaces and no bright gold or copper fills: dark
+tone appears only as type and as small solid buttons.
+
+### Logo
+
+`assets/img/logo.png` is the supplied artwork, cropped to its bounding box and
+alpha-trimmed; the pixels themselves are untouched. `logo-128.png` (header),
+`logo-320.png` (footer) and `logo-180.png` (social/touch icon, set on a
+platinum tile) are plain downscales of that master. The header and footer show
+the mark alone — no wordmark was typeset beside it.
 
 ## Page structure
 
-- **Home** — hero with the brand line «السلام جروب — تاريخ طويل... ومستقبل
-  واعد», a four-pillar strip, section cards, a short about block with a
-  figures card, a careers teaser (online / offline), a closing call to action.
+- **Home** — a light hero of layered glass panels: the logo on a large glass
+  plate on one side, the brand line «تاريخ طويل... ومستقبل واعد» in deep blue
+  on the other, with a short lead and two buttons (solid blue, outlined
+  light). A four-pillar strip overlaps the hero from below, then section
+  cards, a short about block with a figures card, a careers teaser
+  (online / offline) and a closing call to action.
 - **About** — who we are, the «رحلة صعود» journey (2001 → 2026) as a
   timeline, a framed space reserved for the anniversary photo composition,
   the values, and a presence band.
@@ -167,7 +187,7 @@ to the default text direction handling and still read fine.
 - keyboard operable navigation, search and filters; visible focus rings
 - `aria-expanded` / `aria-current` state on the drawer, search toggle and nav
 - `prefers-reduced-motion` respected
-- colour pairs chosen for contrast on both the navy and ivory surfaces
+- colour pairs chosen for contrast on the platinum, glass and blue surfaces
 
 ## Licence
 
@@ -177,6 +197,6 @@ remaining the company's property) once approved.
 
 ## Credits
 
-- Fonts: Noto Naskh Arabic, Noto Sans Arabic and Inter, served by Google Fonts
-  with system fallbacks.
+- Fonts: Noto Sans Arabic (Arabic headings and body) and Inter (Latin), served
+  by Google Fonts with system fallbacks.
 - Logo: supplied by the company, used as provided.

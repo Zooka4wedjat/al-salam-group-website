@@ -25,9 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FONT_HREF = (
     "https://fonts.googleapis.com/css2?"
-    "family=Inter:wght@400;500;600;700&"
-    "family=Noto+Naskh+Arabic:wght@600;700&"
-    "family=Noto+Sans+Arabic:wght@400;500;600&display=swap"
+    "family=Inter:wght@400;500;600;700;800&"
+    "family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap"
 )
 
 # --------------------------------------------------------------------------- #
@@ -94,92 +93,6 @@ def brand_href(lang):
 # --------------------------------------------------------------------------- #
 # Page furniture
 # --------------------------------------------------------------------------- #
-def shell(lang, page, title, description, body, body_class=""):
-    c = C.CONTENT[lang]
-    a = assets(lang)
-    page_file = dict((k, f) for k, _ar, _en, f in C.NAV).get(page, "index.html")
-    ar_href = page_file if lang == "ar" else "../" + page_file
-    en_href = "en/" + page_file if lang == "ar" else page_file
-    full_title = "%s | %s" % (title, c["brand"])
-    return """<!DOCTYPE html>
-<html lang="{lang}" dir="{dir}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-<meta name="theme-color" content="#10233F">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="{a}assets/img/logo-180.png">
-<link rel="icon" href="{a}assets/img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{a}assets/img/logo-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{fonts}">
-<link rel="alternate" hreflang="ar" href="{ar_href}">
-<link rel="alternate" hreflang="en" href="{en_href}">
-<link rel="stylesheet" href="{a}assets/css/style.css">
-</head>
-<body class="{bodyclass}">
-<a class="skip-link" href="#main">{skip}</a>
-{header}
-<main id="main">
-{body}
-</main>
-{footer}
-<script src="{a}assets/js/main.js" defer></script>
-</body>
-</html>
-""".format(
-        lang=lang,
-        dir=c["dir"],
-        title=esc(full_title),
-        desc=esc(description),
-        a=a,
-        fonts=FONT_HREF,
-        ar_href=ar_href,
-        en_href=en_href,
-        bodyclass=body_class,
-        skip=esc(c["header"]["skip"]),
-        header=header(lang, page),
-        body=body,
-        footer=footer(lang),
-    )
-
-
-def page_head(c, title, lead, note=None):
-    n = '<p class="page-note">%s %s</p>' % (icon("info", 16), esc(note)) if note else ""
-    return """
-<section class="page-head">
-  <div class="container">
-    <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">%s</a> <span>/</span> <span>%s</span></nav>
-    <h1>%s</h1>
-    <p class="lead">%s</p>
-    %s
-  </div>
-</section>""" % (esc(c["nav_home"]), esc(title), esc(title), esc(lead), n)
-
-
-# --------------------------------------------------------------------------- #
-# Home
-# --------------------------------------------------------------------------- #
-# --------------------------------------------------------------------------- #
-# About
-# --------------------------------------------------------------------------- #
-# --------------------------------------------------------------------------- #
-# Products
-# --------------------------------------------------------------------------- #
-# --------------------------------------------------------------------------- #
-# Careers
-# --------------------------------------------------------------------------- #
-# --------------------------------------------------------------------------- #
-# Branches
-# --------------------------------------------------------------------------- #
-# --------------------------------------------------------------------------- #
-# Contact
-# --------------------------------------------------------------------------- #
 def header(lang, page):
     c = C.CONTENT[lang]
     h = c["header"]
@@ -199,11 +112,7 @@ def header(lang, page):
 <header class="site-header" id="site-header">
   <div class="container header-in">
     <a class="brand" href="{home}" aria-label="{brand}">
-      <img class="brand-logo" src="{a}assets/img/logo.png" width="78" height="53" alt="{brand}">
-      <span class="brand-text">
-        <strong>{brand}</strong>
-        <span>{sub}</span>
-      </span>
+      <img class="brand-logo" src="{a}assets/img/logo-128.png" width="128" height="136" alt="{brand}">
     </a>
 
     <nav class="main-nav" aria-label="{navlabel}">
@@ -213,8 +122,8 @@ def header(lang, page):
     </nav>
 
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-search-toggle aria-label="{search}" aria-expanded="false">{sico}</button>
       <a class="lang-switch" href="{langlink}" title="{langtitle}" hreflang="{otherlang}">{langlabel}</a>
+      <button class="icon-btn" type="button" data-search-toggle aria-label="{search}" aria-expanded="false">{sico}</button>
       <button class="icon-btn menu-btn" type="button" data-drawer-open aria-label="{menu}" aria-expanded="false" aria-controls="drawer">{mico}</button>
     </div>
   </div>
@@ -224,7 +133,7 @@ def header(lang, page):
       <form class="search-form" action="products.html" method="get" role="search">
         <label class="sr-only" for="q">{search}</label>
         <input id="q" name="q" type="search" placeholder="{hint}" autocomplete="off">
-        <button class="btn btn-navy btn-sm" type="submit">{sico}<span>{search}</span></button>
+        <button class="btn btn-primary btn-sm" type="submit">{sico}<span>{search}</span></button>
       </form>
     </div>
   </div>
@@ -241,14 +150,13 @@ def header(lang, page):
     </ul>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-ghost btn-sm" href="{langlink}">{langlabel}</a>
+    <a class="btn btn-secondary btn-sm" href="{langlink}">{langlabel}</a>
   </div>
 </div>
 <div class="drawer-scrim" id="drawer-scrim" hidden></div>""".format(
         home=brand_href(lang),
         a=a,
         brand=esc(c["brand"]),
-        sub=esc(c["brand_sub"]),
         navlabel=esc(h["menu"]),
         nav=links(),
         close=esc(h["menu"]),
@@ -285,8 +193,7 @@ def footer(lang):
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand brand-foot" href="{home}">
-        <img src="{a}assets/img/logo.png" width="140" height="95" alt="{brand}">
-        <span class="brand-text"><strong>{brand}</strong><span>{sub}</span></span>
+        <img src="{a}assets/img/logo-320.png" width="320" height="341" alt="{brand}">
       </a>
       <p>{about}</p>
       <div class="socials">
@@ -323,7 +230,6 @@ def footer(lang):
         home=brand_href(lang),
         a=a,
         brand=esc(c["brand"]),
-        sub=esc(c["brand_sub"]),
         about=esc(f["about"]),
         socials=socials,
         quick=esc(f["quick"]),
@@ -354,7 +260,7 @@ def shell(lang, page, title, description, body, body_class=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#10233F">
+<meta name="theme-color" content="#F4F1EA">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
@@ -431,38 +337,44 @@ def hero(lang):
     c = C.CONTENT[lang]
     h = c["hero"]
     a = assets(lang)
+    raw = h["title_2"]
+    if "..." in raw:
+        l1, l2 = raw.split("...", 1)
+        l1 += "..."
+    elif "\u2026" in raw:
+        l1, l2 = raw.split("\u2026", 1)
+        l1 += "\u2026"
+    else:
+        l1, l2 = raw, ""
     return """
 <section class="hero">
   <div class="container hero-in">
     <div class="hero-copy">
-      <img class="hero-logo" src="{a}assets/img/logo.png" width="640" height="433" alt="" aria-hidden="true">
-      <h1>
-        <span class="hero-kicker">{kicker}</span>
-        <span class="hero-line">{line}</span>
-      </h1>
+      <p class="hero-kicker">{kicker}</p>
+      <h1 class="hero-line"><span>{l1}</span> <span>{l2}</span></h1>
       <p class="hero-lead">{lead}</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="about.html">{cta1} {arrow}</a>
-        <a class="btn btn-outline" href="branches.html">{cta2}</a>
+        <a class="btn btn-primary" href="about.html">{cta1} {arrow}</a>
+        <a class="btn btn-secondary" href="branches.html">{cta2}</a>
       </div>
     </div>
-    <div class="hero-media">
-      <div class="hero-frame">
-        <img src="{a}assets/img/hero.jpg" width="1400" height="934" alt="{alt}">
-        <span class="hero-badge">{badge}</span>
+    <div class="hero-art">
+      <div class="geo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="hero-plate">
+        <img class="hero-logo" src="{a}assets/img/logo.png" width="752" height="801" alt="{brand}">
       </div>
     </div>
   </div>
 </section>""".format(
         kicker=esc(h["title"]),
-        line=esc(h["title_2"]),
+        l1=esc(l1),
+        l2=esc(l2),
         lead=esc(h["lead"]),
         cta1=esc(h["cta1"]),
         arrow=icon("arrow", 18, "ico-arrow"),
         cta2=esc(h["cta2"]),
         a=a,
-        alt=esc(h["photo_alt"]),
-        badge=esc(h["badge"]),
+        brand=esc(c["brand"]),
     )
 
 
@@ -537,7 +449,7 @@ def about_block(lang):
       <ul class="check-list">
         {points}
       </ul>
-      <a class="btn btn-navy" href="about.html">{cta} {arrow}</a>
+      <a class="btn btn-primary" href="about.html">{cta} {arrow}</a>
     </div>
   </div>
 </section>""".format(
@@ -567,7 +479,7 @@ def careers_teaser(lang):
       <p class="section-eyebrow">%s</p>
       <h2>%s</h2>
       <p>%s</p>
-      <a class="btn btn-navy" href="careers.html">%s %s</a>
+      <a class="btn btn-primary" href="careers.html">%s %s</a>
     </div>
     <ul class="mini-panels">
       %s
@@ -589,8 +501,8 @@ def cta_strip(lang):
       <p>%s</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-gold" href="about.html">%s %s</a>
-      <a class="btn btn-outline" href="branches.html">%s</a>
+      <a class="btn btn-primary" href="about.html">%s %s</a>
+      <a class="btn btn-secondary" href="branches.html">%s</a>
     </div>
   </div>
 </section>""" % (esc(c["title"]), esc(c["body"]), esc(c["btn"]),
@@ -671,7 +583,7 @@ def build_about(lang):
       <h2>%s</h2>
       <p>%s</p>
     </div>
-    <a class="btn btn-navy" href="branches.html">%s %s</a>
+    <a class="btn btn-primary" href="branches.html">%s %s</a>
   </div>
 </section>
 
@@ -756,7 +668,7 @@ def career_panel(panel, anchor):
       <h2>%s</h2>
       <p>%s</p>
       <div class="poster ph-frame"><span>%s</span></div>
-      <a class="btn btn-gold" href="#apply-%s">%s %s</a>
+      <a class="btn btn-primary" href="#apply-%s">%s %s</a>
       <p class="career-soon">%s</p>
     </article>""" % (
         anchor, esc(panel["tag"]), esc(panel["title"]), esc(panel["body"]),
