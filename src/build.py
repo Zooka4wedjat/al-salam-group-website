@@ -20,7 +20,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import content as C  # noqa: E402
+import content as C
+import hero_scene  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -513,7 +514,14 @@ def hero(lang):
         l1, l2 = raw, ""
     return """
 <section class="hero">
-  <div class="hero-edge" aria-hidden="true">{edge}</div>
+  <div class="hero-art">
+    <div class="hero-geo" aria-hidden="true">
+      {geo}
+    </div>
+    <div class="hero-mark">
+      <img class="hero-logo" src="{a}assets/img/logo.png" width="752" height="801" alt="{brand}">
+    </div>
+  </div>
   <div class="container hero-in">
     <div class="hero-copy">
       <p class="hero-kicker">{kicker}</p>
@@ -522,14 +530,6 @@ def hero(lang):
       <div class="hero-cta">
         <a class="btn btn-primary" href="about.html">{cta1} {arrow}</a>
         <a class="btn btn-secondary" href="branches.html">{cta2}</a>
-      </div>
-    </div>
-    <div class="hero-art">
-      <div class="hero-geo" aria-hidden="true">
-        {geo}
-      </div>
-      <div class="hero-mark">
-        <img class="hero-logo" src="{a}assets/img/logo.png" width="752" height="801" alt="{brand}">
       </div>
     </div>
   </div>
@@ -545,8 +545,7 @@ def hero(lang):
         wordmark=esc(c["brand"]),
         since="Since 2001",
         brand=esc(c["brand"]),
-        geo=GEO_M + GEO_D,
-        edge=EDGE_D,
+        geo=hero_scene.mobile() + hero_scene.desktop(),
     )
 
 

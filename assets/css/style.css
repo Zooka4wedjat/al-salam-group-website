@@ -195,8 +195,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   min-height: 62px;
 }
 
-.brand { display: inline-flex; align-items: center; gap: .55rem; margin-inline-end: auto; color: var(--blue); }
-.brand-logo { width: 68px; height: auto; }
+.brand { display: inline-flex; align-items: center; margin-inline-end: auto; }
+.brand-logo { width: 50px; height: auto; }
+.brand-text { display: none; }
 
 .header-actions { display: flex; align-items: center; gap: .25rem; }
 
@@ -275,8 +276,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .drawer-scrim[hidden] { display: none; }
 
 @media (min-width: 1024px) {
-  .brand-logo { width: 80px; }
-      .menu-btn, .drawer, .drawer-scrim { display: none; }
+  .brand-logo { width: 60px; }
+  .menu-btn, .drawer, .drawer-scrim { display: none; }
   .header-in { min-height: 74px; gap: 1.4rem; }
   .main-nav { display: flex; align-items: center; }
   .main-nav ul { display: flex; align-items: center; gap: .1rem; margin: 0; }
@@ -316,13 +317,39 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: 1.8rem 3rem;
+  padding-block: 1.2rem 2.2rem;
   background:
-    radial-gradient(70% 60% at 82% -8%, rgb(255 255 255 / .85), transparent 58%),
-    linear-gradient(165deg, #f6f3ec 0%, var(--platinum) 52%, #eae6dd 100%);
+    radial-gradient(70% 60% at 78% -10%, rgb(255 255 255 / .9), transparent 58%),
+    linear-gradient(165deg, #f7f4ed 0%, var(--platinum) 52%, #eae6dd 100%);
   color: var(--ink);
 }
-.hero-in { position: relative; z-index: 2; display: grid; gap: 1.8rem; }
+
+/* The composition -------------------------------------------------------
+   One perspective drawing per breakpoint, both built from real plates in the
+   page builder: a top face, a visible thickness, a lit rim and a soft contact
+   shadow under each. The drawing is clipped to its own box, so no edge of it
+   can ever reach the copy. */
+.hero-art {
+  position: relative;
+  height: clamp(300px, 84vw, 430px);
+}
+.hero-geo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero-geo svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.hero-geo .geo-d { display: none; }
+
+/* The mark sits on the platform, not on a card: no plate, no frame, no tile.
+   Separation is carried by a shadow that follows the logo's own silhouette. */
+.hero-mark {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-items: center;
+}
+.hero-logo {
+  width: min(300px, 70%); height: auto;
+  filter: drop-shadow(0 26px 34px rgb(var(--blue-rgb) / .16))
+          drop-shadow(0 3px 5px rgb(var(--blue-rgb) / .10));
+}
+
+.hero-in { position: relative; z-index: 3; padding-block-start: 1.4rem; }
 
 .hero-kicker {
   display: inline-flex; align-items: center; gap: .6rem;
@@ -356,90 +383,47 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
   .hero-cta .btn { justify-content: center; }
 }
 
-.hero-art {
-  position: relative; display: grid; place-items: center;
-  padding-block: .4rem; min-height: 320px;
-}
-
-/* The mark floats directly on the geometry: no card, no plate, no frame.
-   Separation is carried only by a soft shadow that follows the logo's own
-   silhouette, so the slabs stay visible right up to its edges. */
-.hero-mark {
-  position: relative; z-index: 4;
-  display: grid; place-items: center;
-  width: 100%;
-}
-.hero-logo {
-  width: min(240px, 70%); height: auto;
-  filter: drop-shadow(0 20px 30px rgb(var(--blue-rgb) / .18))
-          drop-shadow(0 2px 3px rgb(var(--blue-rgb) / .10));
-}
-
-/* Architectural geometry -------------------------------------------------
-   Drawn as one vector plane in the markup, to the approved reference: large
-   ivory walls with chevron tops, raised wall strips, and pale cyan glass
-   fins that run off both edges of the frame. Every edge is a one-pixel
-   bronze hairline, held at one pixel at any width by non-scaling strokes,
-   and depth comes from soft shadows where the planes overlap. The logo
-   floats in the middle of the walls; the architecture keeps clear of the
-   copy below. */
-.hero-geo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.hero-edge { display: none; }
-.hero-geo svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.hero-geo .geo-d { display: none; }
-/* The composition is drawn once, for Arabic, and mirrored for English so the
-   architecture frames the same side of the frame in both directions. */
-html[lang="en"] .hero-geo svg { transform: scaleX(-1); }
-
+/* Desktop: architecture on the left, copy on the right, exactly as the
+   reference lays it out. The drawing is anchored to the left edge of the
+   page and runs off it; the copy column starts where the drawing ends. */
 @media (min-width: 900px) {
+  .hero {
+    min-height: clamp(560px, 47vw, 730px);
+    padding-block: 0;
+    display: flex; align-items: center;
+  }
+  .hero-art {
+    position: absolute; top: 0; bottom: 0; left: 0;
+    width: 58%; height: auto;
+  }
   .hero-geo .geo-m { display: none; }
   .hero-geo .geo-d { display: block; }
-  /* The drawing bleeds past the art column and is clipped only by the hero
-     itself, so it reads as architecture running off the page rather than a
-     framed picture. Nothing is drawn on the copy side. */
-  .hero-geo, .hero-geo svg, .hero-art { overflow: visible; }
-  /* The glass fins are anchored to the hero, not to the art column, so they
-     reach the edge of the page at every width. */
-  .hero-edge {
-    display: block; position: absolute; z-index: 0; pointer-events: none;
-    top: -70px; bottom: -70px; left: 0;
-    width: clamp(130px, 15vw, 240px);
+  .hero-in {
+    width: 100%; max-width: none; margin: 0; padding: 0;
+    padding-block: 3.2rem;
   }
-  .hero-edge svg { display: block; width: 100%; height: 100%; }
-  html[lang="en"] .hero-edge { left: auto; right: 0; transform: scaleX(-1); }
-}
-
-/* Tablet: the phone structure, opened up a little. */
-@media (min-width: 560px) and (max-width: 899px) {
-  .hero-logo { width: min(250px, 46%); }
-  .hero-mark { padding-block: 0; }
-  .hero-art { min-height: 440px; }
-  /* The shelf lip closes the composition just above the eyebrow. */
-  .hero-copy { margin-block-start: -34px; }
-}
-
-@media (min-width: 900px) {
-  .hero { padding-block: 2.4rem 3.4rem; }
-  .hero-in { grid-template-columns: 1.02fr .98fr; align-items: center; gap: 3.4rem; }
-  .hero-art { padding-block: 0; min-height: 640px; }
+  .hero-copy {
+    margin-left: 58%;
+    padding-left: 3.2rem;
+    padding-right: max(2rem, calc((100vw - 1240px) / 2));
+  }
+  .hero-logo { width: clamp(220px, 22vw, 330px); }
+  .hero-line { font-size: clamp(2.2rem, 3.3vw, 3.3rem); }
+  html[lang="en"] .hero-line { font-size: clamp(2rem, 2.9vw, 3rem); }
   .hero-lead { font-size: 1.04rem; }
-  .hero-logo { width: clamp(240px, 29vw, 340px); }
 }
 
-/* Mobile: the composition is rebuilt, not shrunk, so the planes stay around
-   the mark on both sides and never reach the copy. The copy rides up into
-   the open shelf under the drawing, so the architecture and the headline
-   read as one block the way they do in the reference. */
-@media (max-width: 899px) {
-  .hero { padding-block: 1.5rem 2.2rem; }
-  .hero-art { order: -1; margin-inline: -1.2rem; }
-  .hero-in { gap: 0; }
+/* Tablet: the same vertical structure, opened up. */
+@media (min-width: 560px) and (max-width: 899px) {
+  .hero-art { height: clamp(360px, 56vw, 470px); }
+  .hero-logo { width: min(300px, 44%); }
 }
+
+/* Phones: the composition sits directly under the header, the mark centred
+   on it, and the copy follows below. */
 @media (max-width: 559px) {
-  .hero-logo { width: min(178px, 50%); }
-  .hero-mark { padding-block: 0; }
-  .hero-art { min-height: 356px; }
-  .hero-copy { margin-block-start: -28px; }
+  .hero-art { height: clamp(300px, 86vw, 420px); }
+  .hero-logo { width: min(236px, 61%); }
 }
 
 /* Features strip --------------------------------------------------------- */
