@@ -188,6 +188,7 @@ AR = {
                 "slots": ["صورة قديمة", "صورة قديمة", "صورة حديثة",
                           "صورة حديثة", "صورة حديثة", "صورة حديثة"],
                 "slot_note": "الصورة بتتضاف",
+                "collage_alt": "كولاج صور يوثّق محطات رحلة السلام جروب",
             },
             "closing": {
                 "line": "تاريخ طويل... ومستقبل واعد",
@@ -431,6 +432,8 @@ EN = {
                 "slots": ["Older photo", "Older photo", "Recent photo",
                           "Recent photo", "Recent photo", "Recent photo"],
                 "slot_note": "Photo to be added",
+                "collage_alt": "Collage of photos documenting the milestones of the "
+                               "El Salam Group journey",
             },
             "closing": {
                 "line": "A long history... and a promising future",

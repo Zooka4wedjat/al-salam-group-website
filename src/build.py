@@ -782,6 +782,9 @@ def build_about(lang):
     <p class="section-eyebrow">%s</p>
     <h2 class="section-title">%s</h2>
     <p class="section-lead">%s</p>
+    <figure class="journey-collage">
+      <img src="%sassets/img/journey-collage.jpg" width="1066" height="1280" alt="%s" loading="lazy">
+    </figure>
     <ul class="gallery-grid">
         %s
     </ul>
@@ -801,6 +804,7 @@ def build_about(lang):
         esc(chair["eyebrow"]), esc(chair["name"]), esc(chair["role"]), esc(chair["msg_ph"]),
         icon("play", 26), esc(chair["video_ph"]), esc(chair["video_note"]),
         esc(gal["eyebrow"]), esc(gal["title"]), esc(gal["lead"].format(end=end_year)),
+        assets(lang), esc(gal["collage_alt"]),
         slots, esc(gal["range"].format(end=end_year)),
         esc(p["closing"]["line"]), esc(p["closing"]["brand"]),
     )

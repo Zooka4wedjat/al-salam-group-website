@@ -969,6 +969,10 @@ a.contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); b
 .gallery-slot .ico { color: var(--bronze-ink); opacity: .75; }
 .gallery-slot em { font-style: normal; font-size: .72rem; color: var(--bronze-ink); }
 .gallery-range { margin: 1.1rem 0 0; font-family: var(--latin); font-weight: 800; color: var(--blue); letter-spacing: .06em; }
+/* The company's own collage: shown whole, never cropped, capped at its native
+   1066px so it is never upscaled and stays crisp on wide screens. */
+.journey-collage { margin: 1.7rem 0 0; }
+.journey-collage img { display: block; width: 100%; max-width: 1066px; height: auto; margin-inline: auto; }
 
 .closing-band {
   background: var(--platinum-2); border-block-start: 1px solid rgb(var(--silver-rgb) / .45);
