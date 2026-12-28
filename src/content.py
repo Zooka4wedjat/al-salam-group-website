@@ -171,24 +171,6 @@ AR = {
                 ],
                 "since": "السلام جروب – منذ 2001",
             },
-            "sections": [
-                {
-                    "title": "مين إحنا",
-                    "body": [
-                        "السلام جروب مجموعة مصرية بتشتغل في تصنيع وتجارة الملابس الجاهزة، "
-                        "ومركزها الإسكندرية.",
-                        "الشغل بدأ سنة 2001، والشركة كملت على نفس الخط: منتج يليق بالاسم "
-                        "اللي عليه، وشغل بيكبر مع الوقت.",
-                    ],
-                },
-                {
-                    "title": "مبدأ الشغل",
-                    "body": [
-                        "كل قطعة بتخرج باسم الشركة لازم تستاهل الاسم ده، وكل فرع بيمثل "
-                        "الاسم قدام الناس.",
-                    ],
-                },
-            ],
             "chair": {
                 "eyebrow": "كلمة رئيس مجلس الإدارة",
                 "name": "الدكتور محمود سالم",
@@ -211,17 +193,6 @@ AR = {
                 "line": "تاريخ طويل... ومستقبل واعد",
                 "brand": "السلام جروب – منذ 2001",
             },
-            "values_title": "بنشتغل على إيه",
-            "values": [
-                ("shield", "الجودة", "معيار واحد بنشتغل بيه."),
-                ("users", "الناس", "فريق بيكبر مع الشركة."),
-                ("pin", "الانتشار", "فروع في المحافظات."),
-            ],
-            "presence_title": "التطور والانتشار",
-            "presence_body": "الشركة بتكبر سنة عن سنة، والفروع بتوصل لمحافظات أكتر. الفروع "
-                             "بتتعرض حسب المحافظة، والقايمة الرسمية بتتضاف بعد المراجعة.",
-            "presence_cta": "صفحة الفروع",
-            "stats_title": "الشركة في أرقام",
         },
         "products": {
             "title": "المنتجات",
@@ -443,25 +414,6 @@ EN = {
                 ],
                 "since": "El Salam Group - since 2001",
             },
-            "sections": [
-                {
-                    "title": "Who we are",
-                    "body": [
-                        "El Salam Group is an Egyptian company working in garment "
-                        "manufacturing and trade, based in Alexandria.",
-                        "The work started in 2001, and the company has kept the same line "
-                        "since: a product that earns the name on it, and work that grows with "
-                        "time.",
-                    ],
-                },
-                {
-                    "title": "How we work",
-                    "body": [
-                        "Every piece that leaves with the company's name has to earn that "
-                        "name, and every branch represents it in front of people.",
-                    ],
-                },
-            ],
             "chair": {
                 "eyebrow": "Chairman's message",
                 "name": "Dr. Mahmoud Salem",
@@ -484,18 +436,6 @@ EN = {
                 "line": "A long history... and a promising future",
                 "brand": "El Salam Group - since 2001",
             },
-            "values_title": "What we work on",
-            "values": [
-                ("shield", "Quality", "One standard to work by."),
-                ("users", "People", "A team that grows with the company."),
-                ("pin", "Reach", "Branches across the governorates."),
-            ],
-            "presence_title": "Growth and reach",
-            "presence_body": "The company grows year on year and the branches reach more "
-                             "governorates. Branches are shown by governorate, and the official "
-                             "list is added after review.",
-            "presence_cta": "Branches page",
-            "stats_title": "The company in numbers",
         },
         "products": {
             "title": "Products",

@@ -613,7 +613,7 @@ def about_block(lang):
         wordmark=esc(c["brand"]),
         since="Since 2001",
         brand=esc(c["brand"]),
-        facts=facts_card(c["pages"]["about"]["stats_title"], ab["facts"], ab["facts_note"]),
+        facts=facts_card(c["pages"]["about"].get("stats_title", ""), ab["facts"], ab["facts_note"]),
         eyebrow=esc(ab["eyebrow"]),
         title=esc(ab["title"]),
         body=esc(ab["body"]),
@@ -737,18 +737,9 @@ def build_about(lang):
     intro, chair, gal = p["intro"], p["chair"], p["gallery"]
     years = years_of_success()
     end_year = date.today().year
-    sections = "\n".join(
-        "<h2>%s</h2>\n        %s" % (esc(s["title"]),
-                                     "\n        ".join("<p>%s</p>" % esc(x) for x in s["body"]))
-        for s in p["sections"]
-    )
     facts = "\n        ".join(
         '<li><strong>%s</strong><span>%s</span></li>'
         % (esc(num.format(years=years)), esc(label)) for _, num, label in intro["facts"]
-    )
-    values = "\n      ".join(
-        '<li class="value"><span class="feature-ico">%s</span><strong>%s</strong><span>%s</span></li>'
-        % (icon(ic, 22), esc(t), esc(d)) for ic, t, d in p["values"]
     )
     slots = "\n        ".join(
         '<li class="gallery-slot">%s<span>%s</span><em>%s</em></li>'
@@ -772,14 +763,6 @@ def build_about(lang):
 </section>
 
 <section class="section section-ivory">
-  <div class="container about-page">
-    <div class="prose">
-        %s
-    </div>
-  </div>
-</section>
-
-<section class="section">
   <div class="container chair">
     <div class="chair-copy">
       <p class="section-eyebrow">%s</p>
@@ -794,7 +777,7 @@ def build_about(lang):
   </div>
 </section>
 
-<section class="section section-ivory">
+<section class="section">
   <div class="container">
     <p class="section-eyebrow">%s</p>
     <h2 class="section-title">%s</h2>
@@ -806,27 +789,6 @@ def build_about(lang):
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <h2 class="section-title">%s</h2>
-    <ul class="values-grid">
-      %s
-    </ul>
-  </div>
-</section>
-
-<section class="section section-ivory">
-  <div class="container presence">
-    <div>
-      <h2>%s</h2>
-      <p>%s</p>
-    </div>
-    <a class="btn btn-primary" href="branches.html">%s %s</a>
-  </div>
-</section>
-
-%s
-
 <section class="closing-band">
   <div class="container">
     <p class="closing-line">%s</p>
@@ -836,15 +798,10 @@ def build_about(lang):
         page_head(c, p["title"], p["lead"], c["ph_note"]),
         esc(intro["eyebrow"]), esc(intro["name"]), esc(intro["tagline"]),
         esc(intro["body"]), esc(intro["since"]), facts,
-        sections,
         esc(chair["eyebrow"]), esc(chair["name"]), esc(chair["role"]), esc(chair["msg_ph"]),
         icon("play", 26), esc(chair["video_ph"]), esc(chair["video_note"]),
         esc(gal["eyebrow"]), esc(gal["title"]), esc(gal["lead"].format(end=end_year)),
         slots, esc(gal["range"].format(end=end_year)),
-        esc(p["values_title"]), values,
-        esc(p["presence_title"]), esc(p["presence_body"]),
-        esc(p["presence_cta"]), icon("arrow", 17, "ico-arrow"),
-        cta_strip(lang),
         esc(p["closing"]["line"]), esc(p["closing"]["brand"]),
     )
     return shell(lang, "about", p["title"], p["lead"], body)
