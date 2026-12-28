@@ -109,7 +109,10 @@ tone appears only as type and as small solid buttons.
 alpha-trimmed; the pixels themselves are untouched. `logo-128.png` (header),
 `logo-320.png` (footer) and `logo-180.png` (social/touch icon, set on a
 platinum tile) are plain downscales of that master. The header and footer show
-the mark alone — no wordmark was typeset beside it.
+the full lockup exactly as supplied, scaled to 68px in the header (80px from
+900px up) so it reads large at the trailing edge the way the approved
+reference does; nothing is typeset beside it and the navigation and language
+switch are untouched.
 
 ### Geometry
 
@@ -117,10 +120,16 @@ The hero architecture is one vector composition drawn inline in the markup —
 no background images, no new dependencies — so it holds its proportions at any
 width and its hairlines stay exactly one pixel.
 
-- **Hero** — `.hero-geo` holds two `<svg>` compositions that share one set of
-  gradients and filters: `.geo-m` (viewBox 390×660) for phones and tablets and
-  `.geo-d` (viewBox 1440×680) for desktop, where the frame is wide enough for a
-  different cut. Each draws the same architecture: a large ivory wall with a
+- **Hero** — `.hero-art` holds the drawing and the mark; the copy column sits
+  outside it, so no stroke, plane edge, gradient boundary or shadow can reach a
+  word of the hero text at any width. Inside it, `.hero-geo` holds two `<svg>`
+  compositions, each with its own gradient and filter ids (the desktop set is
+  suffixed `d`, otherwise both would resolve to the mobile gradients):
+  `.geo-m` (viewBox 0 18 390 384) for phones and tablets, cropped tight to the
+  art so the composition fills its box, and `.geo-d` (viewBox 0 0 760 680) for
+  desktop, where only the left/centre half of the architecture is drawn and the
+  copy takes the other column. On screens under 900px the art band runs
+  full-bleed to the viewport edges. Each draws the same architecture: a large ivory wall with a
   chevron top standing behind and around the logo, raised wall strips traced by
   a bronze hairline on both flanks, translucent pale-cyan glass fins running off
   the left and right edges, warm darker corner planes, and a shallow shelf lip

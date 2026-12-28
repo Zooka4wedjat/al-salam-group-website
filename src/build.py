@@ -157,6 +157,8 @@ def header(lang, page):
 <div class="drawer-scrim" id="drawer-scrim" hidden></div>""".format(
         home=brand_href(lang),
         a=a,
+        wordmark=esc(c["brand"]),
+        since="Since 2001",
         brand=esc(c["brand"]),
         navlabel=esc(h["menu"]),
         nav=links(),
@@ -230,6 +232,8 @@ def footer(lang):
 </footer>""".format(
         home=brand_href(lang),
         a=a,
+        wordmark=esc(c["brand"]),
+        since="Since 2001",
         brand=esc(c["brand"]),
         about=esc(f["about"]),
         socials=socials,
@@ -363,13 +367,11 @@ GEO_DEFS = """<defs>
     </defs>"""
 
 # phone composition, drawn for RTL and mirrored for LTR
-GEO_M = """<svg class="geo-m" viewBox="0 0 390 660" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+GEO_M = """<svg class="geo-m" viewBox="0 18 390 384" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     """ + GEO_DEFS + """
     <g>
       <polygon points="-24,-24 150,-24 62,64 -24,150" fill="url(#gd)"/>
       <polygon points="250,-24 414,-24 414,150 300,104" fill="url(#gd)"/>
-      <polygon points="-24,392 84,360 84,684 -24,684" fill="url(#gd)"/>
-      <polygon points="300,362 414,392 414,684 300,684" fill="url(#gd)"/>
       <polygon points="52,64 152,34 300,58 322,70 322,352 52,352" fill="url(#gw)"/>
       <g filter="url(#soft2)">
         <polygon points="52,64 152,34 300,58 322,70 322,118 52,118" fill="#fffefa" opacity=".5"/>
@@ -377,10 +379,10 @@ GEO_M = """<svg class="geo-m" viewBox="0 0 390 660" preserveAspectRatio="none" a
         <polygon points="308,122 322,126 322,352 308,352" fill="#f7f2e7" opacity=".8"/>
       </g>
       <g filter="url(#soft2)">
-        <polygon points="-30,72 96,34 96,488 -30,542" fill="url(#gg)"/>
-        <polygon points="300,32 420,10 420,432 300,406" fill="url(#gg2)"/>
-        <polygon points="-30,158 46,124 46,520 -30,566" fill="url(#gg)" opacity=".55"/>
-        <polygon points="286,104 420,78 420,466 286,442" fill="url(#gg2)" opacity=".5"/>
+        <polygon points="-30,72 96,34 96,366 -30,394" fill="url(#gg)"/>
+        <polygon points="300,32 420,10 420,372 300,348" fill="url(#gg2)"/>
+        <polygon points="-30,158 46,124 46,374 -30,400" fill="url(#gg)" opacity=".55"/>
+        <polygon points="286,104 420,78 420,378 286,354" fill="url(#gg2)" opacity=".5"/>
       </g>
       <g opacity=".5">
         <polygon points="-30,72 96,34 96,74 -30,114" fill="#fff"/>
@@ -396,25 +398,20 @@ GEO_M = """<svg class="geo-m" viewBox="0 0 390 660" preserveAspectRatio="none" a
       <path d="M52 118 L322 118" stroke-opacity=".3"/>
       <path d="M-30 74 L96 34"/><path d="M300 32 L420 10"/>
       <path d="M-30 116 L96 76" stroke-opacity=".4"/><path d="M300 70 L420 48" stroke-opacity=".4"/>
-      <path d="M96 34 L96 488"/><path d="M300 32 L300 406"/>
-      <path d="M46 124 L46 520" stroke-opacity=".5"/><path d="M286 104 L286 442" stroke-opacity=".5"/>
+      <path d="M96 34 L96 368"/><path d="M300 32 L300 350"/>
+      <path d="M46 124 L46 376" stroke-opacity=".5"/><path d="M286 104 L286 356" stroke-opacity=".5"/>
       <path d="M52 352 L262 352"/>
-      <path d="M-30 544 L96 490" stroke-opacity=".4"/>
-      <path d="M300 408 L420 434" stroke-opacity=".4"/>
-      <path d="M-24 394 L84 362" stroke-opacity=".38"/>
-      <path d="M300 362 L416 394" stroke-opacity=".38"/>
-      <path d="M-24 540 L150 430" stroke-opacity=".24"/>
+      <path d="M-30 396 L96 368" stroke-opacity=".4"/>
+      <path d="M300 350 L420 374" stroke-opacity=".4"/>
     </g>
   </svg>"""
 
 # desktop composition, drawn for RTL and mirrored for LTR
-GEO_D = """<svg class="geo-d" viewBox="0 0 1440 680" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+GEO_D = """<svg class="geo-d" viewBox="0 0 760 680" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     """ + GEO_DEFS + """
     <g>
       <polygon points="-40,-40 420,-40 210,150 -40,260" fill="url(#gd)"/>
-      <polygon points="1010,-40 1480,-40 1480,210 1150,120" fill="url(#gd)"/>
       <polygon points="-40,600 150,556 150,720 -40,720" fill="url(#gd)"/>
-      <polygon points="1180,470 1480,530 1480,720 1180,720" fill="url(#gd)"/>
       <polygon points="76,96 300,8 590,48 694,76 694,584 76,584" fill="url(#gwd)"/>
       <g filter="url(#soft2)">
         <polygon points="76,96 300,8 590,48 694,76 694,176 76,176" fill="#fffefa" opacity=".26"/>
@@ -422,7 +419,6 @@ GEO_D = """<svg class="geo-d" viewBox="0 0 1440 680" preserveAspectRatio="none" 
       <g filter="url(#soft2)">
         <polygon points="-44,150 176,70 176,614 -44,692" fill="url(#gg)"/>
         <polygon points="604,32 862,100 862,646 604,568" fill="url(#gg2)"/>
-        <polygon points="1330,60 1484,20 1484,600 1330,650" fill="url(#gg2)" opacity=".7"/>
       </g>
       <g opacity=".45">
         <polygon points="-44,150 176,70 176,112 -44,196" fill="#fff"/>
@@ -431,21 +427,17 @@ GEO_D = """<svg class="geo-d" viewBox="0 0 1440 680" preserveAspectRatio="none" 
       <polygon points="76,584 650,584 650,602 76,594" fill="#e7e0d2" filter="url(#soft2)"/>
     </g>
     <g fill="none" stroke="#9c7245" stroke-opacity=".8" stroke-width="1" vector-effect="non-scaling-stroke">
-      <path d="M-40 240 L76 98 L300 8 L590 48 L694 76 L1010 176 L1484 70"/>
-      <path d="M-40 262 L76 122 L300 32 L590 72 L694 100 L1010 200 L1484 94" stroke-opacity=".26"/>
+      <path d="M-40 240 L76 98 L300 8 L590 48 L694 76"/>
+      <path d="M-40 262 L76 122 L300 32 L590 72 L694 100" stroke-opacity=".26"/>
       <path d="M76 96 L76 584"/><path d="M694 76 L694 584"/>
       <path d="M76 176 L694 176" stroke-opacity=".22"/>
       <path d="M-44 152 L176 72"/><path d="M604 34 L862 102"/>
       <path d="M176 72 L176 616"/><path d="M862 102 L862 648"/>
       <path d="M-44 196 L176 114" stroke-opacity=".45"/><path d="M604 76 L862 144" stroke-opacity=".45"/>
       <path d="M-44 694 L176 616" stroke-opacity=".4"/><path d="M604 570 L862 648" stroke-opacity=".4"/>
-      <path d="M1330 60 L1484 20"/><path d="M1330 60 L1330 652"/>
       <path d="M76 584 L650 584"/>
       <path d="M-44 682 L86 602" stroke-opacity=".4"/>
-      <path d="M1330 652 L1484 604" stroke-opacity=".4"/>
       <path d="M-40 602 L150 558" stroke-opacity=".35"/>
-      <path d="M1180 470 L1484 532" stroke-opacity=".35"/>
-      <path d="M760 240 L1180 180" stroke-opacity=".2"/>
     </g>
   </svg>"""
 
@@ -470,9 +462,6 @@ def hero(lang):
         l1, l2 = raw, ""
     return """
 <section class="hero">
-  <div class="hero-geo" aria-hidden="true">
-    {geo}
-  </div>
   <div class="container hero-in">
     <div class="hero-copy">
       <p class="hero-kicker">{kicker}</p>
@@ -484,6 +473,9 @@ def hero(lang):
       </div>
     </div>
     <div class="hero-art">
+      <div class="hero-geo" aria-hidden="true">
+        {geo}
+      </div>
       <div class="hero-mark">
         <img class="hero-logo" src="{a}assets/img/logo.png" width="752" height="801" alt="{brand}">
       </div>
@@ -498,6 +490,8 @@ def hero(lang):
         arrow=icon("arrow", 18, "ico-arrow"),
         cta2=esc(h["cta2"]),
         a=a,
+        wordmark=esc(c["brand"]),
+        since="Since 2001",
         brand=esc(c["brand"]),
         geo=GEO_M + GEO_D,
     )
@@ -579,6 +573,8 @@ def about_block(lang):
   </div>
 </section>""".format(
         a=a,
+        wordmark=esc(c["brand"]),
+        since="Since 2001",
         brand=esc(c["brand"]),
         facts=facts_card(c["pages"]["about"]["stats_title"], ab["facts"], ab["facts_note"]),
         eyebrow=esc(ab["eyebrow"]),
