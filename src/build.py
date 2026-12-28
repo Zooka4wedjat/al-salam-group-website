@@ -133,7 +133,7 @@ def header(lang, page):
 <header class="site-header" id="site-header">
   <div class="container header-in">
     <a class="brand" href="{home}" aria-label="{brand}">
-      <img class="brand-logo" src="{a}assets/img/logo.png" width="76" height="77" alt="{brand}">
+      <img class="brand-logo" src="{a}assets/img/logo.png" width="78" height="53" alt="{brand}">
       <span class="brand-text">
         <strong>{brand}</strong>
         <span>{sub}</span>
@@ -225,7 +225,7 @@ def footer(lang):
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand brand-foot" href="{home}">
-        <img src="{a}assets/img/logo.png" width="104" height="106" alt="{brand}">
+        <img src="{a}assets/img/logo.png" width="140" height="95" alt="{brand}">
         <span class="brand-text"><strong>{brand}</strong><span>{sub}</span></span>
       </a>
       <p>{about}</p>
@@ -367,6 +367,7 @@ def hero(lang):
 <section class="hero">
   <div class="container hero-in">
     <div class="hero-copy">
+      <img class="hero-logo" src="{a}assets/img/logo.png" width="640" height="433" alt="" aria-hidden="true">
       <p class="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
       <p class="hero-lead">{lead}</p>
