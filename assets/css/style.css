@@ -393,8 +393,13 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
     display: flex; align-items: center;
   }
   .hero-art {
-    position: absolute; top: 0; bottom: 0; left: 0;
-    width: 58%; height: auto;
+    position: absolute; inset: 0;
+    width: 100%; height: auto;
+  }
+  .hero-mark { right: auto; width: 58%; }
+  .hero-geo {
+    -webkit-mask-image: linear-gradient(to right, #000 48%, rgba(0,0,0,.5) 58%, transparent 70%);
+            mask-image: linear-gradient(to right, #000 48%, rgba(0,0,0,.5) 58%, transparent 70%);
   }
   .hero-geo .geo-m { display: none; }
   .hero-geo .geo-d { display: block; }
@@ -421,6 +426,13 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
 
 /* Phones: the composition sits directly under the header, the mark centred
    on it, and the copy follows below. */
+@media (max-width: 899px) {
+  .hero-geo {
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, rgba(0,0,0,.3) 95%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 82%, rgba(0,0,0,.3) 95%, transparent 100%);
+  }
+}
+
 @media (max-width: 559px) {
   .hero-art { height: clamp(300px, 86vw, 420px); }
   .hero-logo { width: min(236px, 61%); }

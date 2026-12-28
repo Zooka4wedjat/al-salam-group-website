@@ -142,27 +142,27 @@ class Scene:
             tid = "%st%d" % (prefix, i)
             sid = "%ss%d" % (prefix, i)
             if pl.kind == "glass":
-                stops = [("0%", "#bccdd0", 0.66), ("52%", "#cfdbdb", 0.62),
-                         ("100%", "#e4e9e4", 0.56)]
-                side = [("0%", "#d2e0e2", 0.78), ("100%", "#9cb1b6", 0.70)]
-                rim_col, rim_op = "#8fb0bd", 0.55
-                edge_col, edge_op, edge_w = "#b6d7e4", 0.95, 1.8
+                stops = [("0%", "#b7d6e2", 0.62), ("52%", "#d2eaf1", 0.66),
+                         ("100%", "#eef8fa", 0.70)]
+                side = [("0%", "#d6ebf1", 0.78), ("100%", "#8fb4c4", 0.70)]
+                rim_col, rim_op = "#9dc4d2", 0.5
+                edge_col, edge_op, edge_w = "#bde6f2", 0.95, 1.8
             elif pl.kind == "stone":
-                stops = [("0%", "#f3ecdd", 1.0), ("56%", "#fbf7ee", 1.0),
-                         ("100%", "#fffefb", 1.0)]
-                side = [("0%", "#e6d9bf", 1.0), ("100%", "#c6b18d", 1.0)]
-                rim_col, rim_op = "#a8793c", 0.9
+                stops = [("0%", "#eeebe4", 1.0), ("58%", "#f8f7f3", 1.0),
+                         ("100%", "#ffffff", 1.0)]
+                side = [("0%", "#e4dfd4", 1.0), ("100%", "#c6c0b2", 1.0)]
+                rim_col, rim_op = "#a8895f", 0.85
                 edge_col, edge_op, edge_w = "#ffffff", 1.0, 1.4
             elif pl.kind == "bronze":
-                stops = [("0%", "#d8d2c5", 0.9), ("100%", "#e6e1d6", 0.9)]
-                side = [("0%", "#cbbc9f", 0.95), ("100%", "#ab9877", 0.95)]
-                rim_col, rim_op = "#9c7a4a", 0.6
+                stops = [("0%", "#dedcd6", 0.92), ("100%", "#efeeea", 0.94)]
+                side = [("0%", "#cfccc3", 0.95), ("100%", "#b2aea4", 0.95)]
+                rim_col, rim_op = "#a8895f", 0.55
                 edge_col, edge_op, edge_w = "#ffffff", 0.5, 1.0
             else:
-                stops = [("0%", "#d3cec3", 1.0), ("58%", "#dedad1", 1.0),
-                         ("100%", "#eae6dd", 1.0)]
-                side = [("0%", "#d2c3ab", 1.0), ("100%", "#b0a082", 1.0)]
-                rim_col, rim_op = "#9c7a4a", pl.rim
+                stops = [("0%", "#d6d4cf", 1.0), ("58%", "#eae9e5", 1.0),
+                         ("100%", "#fbfaf7", 1.0)]
+                side = [("0%", "#cbc7be", 1.0), ("100%", "#a9a49a", 1.0)]
+                rim_col, rim_op = "#a8895f", pl.rim
                 edge_col, edge_op, edge_w = "#ffffff", 0.9, 1.2
 
             # top-face gradient: far edge -> near edge
@@ -186,11 +186,11 @@ class Scene:
 
             # contact shadow: the slab lifted and blurred beneath the drawing
             if pl.shadow:
-                dy = 14 + 26 * pl.shadow
-                dx = -7 - 11 * pl.shadow
+                dy = 12 + 20 * pl.shadow
+                dx = -6 - 9 * pl.shadow
                 sh = [(x + dx, y + dy) for x, y in pt]
-                body.append('<polygon points="%s" fill="#6f6a62" opacity="%s" filter="url(#%sblur)"/>'
-                            % (_pts(sh), _fmt(0.42 * pl.shadow), prefix))
+                body.append('<polygon points="%s" fill="#5f5c58" opacity="%s" filter="url(#%sblur)"/>'
+                            % (_pts(sh), _fmt(0.66 * pl.shadow), prefix))
 
             body.append('<g opacity="%s">' % _fmt(pl.alpha))
             # thickness: only the faces turned towards the camera are worth drawing
@@ -211,9 +211,10 @@ class Scene:
                                _fmt(edge_op), _fmt(edge_w)))
             body.append("</g>")
         defs.append('<filter id="%sblur" x="-45%%" y="-45%%" width="190%%" height="190%%">'
-                    '<feGaussianBlur stdDeviation="14"/></filter>' % prefix)
-        out = ['<svg class="geo-%s" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid slice" '
-               'aria-hidden="true" focusable="false">' % (prefix, self.w, self.h),
+                    '<feGaussianBlur stdDeviation="8"/></filter>' % prefix)
+        par = "none" if prefix == "d" else "xMidYMid slice"
+        out = ['<svg class="geo-%s" viewBox="0 0 %d %d" preserveAspectRatio="%s" '
+               'aria-hidden="true" focusable="false">' % (prefix, self.w, self.h, par),
                "<defs>", "".join(defs), "</defs>"]
         if background:
             out.append(background)
@@ -248,45 +249,48 @@ def _mid(a, b):
 
 
 def desktop():
-    """Left-hand architectural stack: the mark floats on the central platform."""
-    s = Scene(1180, 760, cam=9.0, focal=9.0, ppu=430, cx=590, cy=330, pitch=23)
+    """Full-bleed architecture: planes cross in perspective, the mark rides the platform."""
+    s = Scene(1600, 760, cam=9.2, focal=9.2, ppu=430, cx=800, cy=330, pitch=23)
 
     def add(sx, sy, z, size, plan, **kw):
         kw.setdefault("rot", (-90, 0, plan))
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
-    # --- deep walls, running off the top and left edges -------------------
-    add(250, 0, -2.40, (3.40, 1.90), 16, kind="glass", thick=0.014, shadow=0.55)
-    add(330, 120, -1.95, (3.00, 1.50), 16, kind="ivory", thick=0.030, shadow=0.8, rim=0.5)
-    add(300, 245, -1.55, (2.60, 1.30), 16, kind="ivory", thick=0.030, shadow=0.85, rim=0.55)
-    add(240, 370, -1.15, (2.20, 1.15), 16, kind="ivory", thick=0.028, shadow=0.8, rim=0.5)
-    add(200, 490, -0.85, (1.90, 1.00), 16, kind="glass", thick=0.014, shadow=0.7)
-    add(660, 40, -1.75, (1.40, 0.90), 16, kind="glass", thick=0.013, shadow=0.5)
-    add(760, 175, -1.30, (1.60, 1.00), 16, kind="ivory", thick=0.026, shadow=0.6, rim=0.38)
+    # --- deep planes, running off the top and left edges ------------------
+    add(150, 70, -2.90, (1.60, 0.90), 14, kind="glass", thick=0.013, shadow=0.55)
+    add(240, 40, -2.55, (1.45, 0.82), 33, kind="ivory", thick=0.028, shadow=0.9, rim=0.5)
+    add(120, 235, -2.15, (1.30, 0.74), 7, kind="ivory", thick=0.026, shadow=0.85, rim=0.45)
+    add(275, 205, -1.85, (1.22, 0.70), 44, kind="glass", thick=0.013, shadow=0.7)
+    add(150, 380, -1.50, (1.24, 0.70), 25, kind="ivory", thick=0.026, shadow=0.85, rim=0.45)
+    add(340, 335, -1.20, (1.14, 0.64), 3, kind="glass", thick=0.013, shadow=0.7)
+    add(490, 185, -1.70, (1.26, 0.72), 51, kind="ivory", thick=0.026, shadow=0.75, rim=0.42)
+    add(650, 320, -1.05, (1.10, 0.62), 19, kind="glass", thick=0.013, shadow=0.65)
+    add(330, 590, -0.70, (1.35, 0.76), 37, kind="glass", thick=0.013, shadow=0.85)
+    add(600, 640, -0.45, (1.20, 0.68), 11, kind="ivory", thick=0.024, shadow=0.8, rim=0.4)
+    add(760, 470, -0.30, (1.05, 0.60), 46, kind="glass", thick=0.013, shadow=0.6)
 
-    # --- glass sheets beneath and beside it -------------------------------
-    add(430, 660, -0.30, (2.00, 1.20), 16, kind="glass", thick=0.014, shadow=0.85)
-    add(800, 600, -0.15, (1.50, 0.95), 16, kind="glass", thick=0.014, shadow=0.75)
-    add(720, 400, -0.55, (1.30, 0.85), 16, kind="glass", thick=0.013, shadow=0.6)
-
-    # --- the platform the mark stands on ----------------------------------
-    add(585, 545, 0.45, (0.97, 0.97), 42, kind="stone", thick=0.062,
-        shadow=1.9, rim=0.9)
+    # --- the platform the mark rides --------------------------------------
+    add(463, 512, 0.30, (0.84, 0.84), 44, kind="stone", thick=0.056,
+        shadow=1.8, rim=0.85)
     return s.svg("d", None)
 
 
 def mobile():
-    """Vertical composition under the header: the mark centred on the lit wall."""
+    """A softly lit wall behind the mark, translucent panels fanning across it."""
     s = Scene(430, 330, cam=8.4, focal=8.4, ppu=430, cx=215, cy=150, pitch=21)
 
     def add(sx, sy, z, size, plan, **kw):
         kw.setdefault("rot", (-90, 0, plan))
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
-    add(215, 128, -1.30, (1.78, 1.48), 10, kind="stone", thick=0.030,
-        shadow=0.8, rim=0.6, chamfer=0.30)
-    add(-40, 210, -0.20, (1.20, 1.75), 56, kind="glass", thick=0.013, shadow=0.7)
-    add(465, 200, -0.15, (1.20, 1.75), -42, kind="glass", thick=0.013, shadow=0.7)
-    add(130, 300, 0.15, (1.55, 0.88), 12, kind="ivory", thick=0.024, shadow=0.85, rim=0.5)
-    add(330, 40, -0.70, (1.35, 0.80), 12, kind="glass", thick=0.013, shadow=0.6)
+    # softly lit vertical wall behind the mark
+    s.add(Plate(s.place(215, 150, -1.55), (2.30, 1.70), rot=(0, 21, 0),
+                thick=0.024, kind="ivory", shadow=0.5, rim=0.35))
+    # fan of translucent panels at different depths
+    add(20, 60, -1.15, (2.20, 1.30), 44, kind="glass", thick=0.013, shadow=0.55)
+    add(430, 95, -1.05, (2.00, 1.20), -36, kind="glass", thick=0.013, shadow=0.55)
+    add(-30, 215, -0.65, (2.10, 1.25), 60, kind="glass", thick=0.013, shadow=0.65)
+    add(470, 205, -0.55, (2.00, 1.20), -52, kind="glass", thick=0.013, shadow=0.65)
+    add(215, 330, -0.30, (2.60, 1.40), 16, kind="ivory", thick=0.026, shadow=0.8, rim=0.45)
+    add(120, 350, 0.05, (2.10, 1.20), 38, kind="glass", thick=0.013, shadow=0.7)
     return s.svg("m", None)
