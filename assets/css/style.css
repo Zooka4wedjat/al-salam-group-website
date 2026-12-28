@@ -779,7 +779,6 @@ html[lang="en"] .card-body strong { font-family: var(--latin); }
 .careers-intro {
   max-width: 56ch; margin: .65rem auto 0; color: var(--ink-soft);
 }
-.careers-hero-copy .page-note { margin-block-start: .9rem; }
 .careers-paths { padding-block-start: 2.2rem; }
 .careers-note {
   display: flex; align-items: center; justify-content: center; gap: .5rem;
@@ -790,14 +789,18 @@ html[lang="en"] .card-body strong { font-family: var(--latin); }
 
 .careers-split { display: grid; gap: 1.2rem; }
 .career-panel {
-  display: grid; gap: .6rem; align-content: start;
+  display: flex; flex-direction: column; gap: .6rem;
   background: var(--surface); border: 1px solid rgb(var(--silver-rgb) / .7);
   border-radius: var(--radius); padding: 1.5rem;
   box-shadow: var(--shadow-sm);
 }
 .career-panel h2 { margin: 0; font-size: 1.3rem; }
+/* Both path cards keep the same rhythm: the short description reserves two
+   lines, so the poster slot and the application-path line start and end at
+   the same height in the two cards, in both languages. */
+.career-panel > p:first-of-type { min-height: 3.4em; min-height: 2lh; }
 .career-panel p { margin: 0; color: var(--ink-soft); }
-.career-panel .poster { min-height: 190px; margin-block: .4rem; }
+.career-panel .poster { flex: 1 1 auto; min-height: 190px; margin-block: .4rem; }
 .career-panel .btn { justify-self: start; }
 .career-soon { font-size: .78rem; color: var(--ink-2); margin: .1rem 0 0; }
 @media (min-width: 860px) { .careers-split { grid-template-columns: 1fr 1fr; gap: 1.6rem; } }

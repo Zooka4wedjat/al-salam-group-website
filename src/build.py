@@ -195,11 +195,6 @@ def footer(lang):
     services = "\n          ".join(
         '<li><a href="%s">%s</a></li>' % (href, esc(label)) for label, href in f["services_items"]
     )
-    socials = "\n        ".join(
-        '<span class="social ph-social" title="%s" aria-label="%s">%s</span>'
-        % (esc(f["social_ph"]), esc(f["social_ph"]), icon("star", 18))
-        for _ in range(3)
-    )
     return """
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -208,9 +203,6 @@ def footer(lang):
         <img src="{a}assets/img/logo-320.png" width="320" height="341" alt="{brand}">
       </a>
       <p>{about}</p>
-      <div class="socials">
-        {socials}
-      </div>
     </div>
 
     <nav class="footer-col" aria-label="{quick}">
@@ -245,7 +237,6 @@ def footer(lang):
         since="Since 2001",
         brand=esc(c["brand"]),
         about=esc(f["about"]),
-        socials=socials,
         quick=esc(f["quick"]),
         quick_items=quick,
         services_l=esc(f["services"]),
@@ -904,14 +895,13 @@ def build_products(lang):
 def career_panel(panel, anchor):
     return """
     <article class="career-panel" id="%s">
-      <span class="tag">%s</span>
       <h2>%s</h2>
       <p>%s</p>
       <div class="poster ph-frame"><span>%s</span></div>
       <p class="career-path">%s</p>
       <p class="career-soon">%s</p>
     </article>""" % (
-        anchor, esc(panel["tag"]), esc(panel["title"]), esc(panel["body"]),
+        anchor, esc(panel["title"]), esc(panel["body"]),
         esc(panel["poster_ph"]), esc(panel["path"]), esc(panel["soon"]),
     )
 
@@ -940,7 +930,6 @@ def careers_hero(c, p, prefix):
       <h1>%s</h1>
       <p class="careers-slogan">%s</p>
       <p class="careers-intro">%s</p>
-      <p class="page-note">%s %s</p>
     </div>
   </div>
 </section>""" % (
@@ -948,7 +937,6 @@ def careers_hero(c, p, prefix):
         prefix, esc(p["hero_alt"]),
         esc(p["title"]), esc(p["slogan"]),
         esc(p["lead"]),
-        icon("info", 16), esc(c["ph_note"]),
     )
 
 
