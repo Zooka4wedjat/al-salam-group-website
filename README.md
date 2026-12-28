@@ -4,8 +4,9 @@ Static corporate website for **السلام جروب / El Salam Group**, a garme
 manufacturing and trade company in Alexandria, Egypt. Arabic (RTL) is the
 primary site; an English (LTR) version mirrors it page for page.
 
-The design follows the company's approved visual direction: deep navy, royal
-blue, metallic gold, white and warm ivory, with the official logo used as
+The design follows the company's approved visual direction: royal blue
+`#153B78`, deep navy `#10233F`, metallic gold `#C8A45D` and warm ivory
+`#F7F5EF`, with the official logo used as
 supplied (not redrawn).
 
 ---

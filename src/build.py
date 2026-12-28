@@ -300,7 +300,7 @@ def shell(lang, page, title, description, body, body_class=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0E2C4E">
+<meta name="theme-color" content="#10233F">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
