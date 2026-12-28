@@ -108,7 +108,9 @@ class Plate:
     """
 
     def __init__(self, c, size, rot=(0, 0, 0), thick=0.022, kind="ivory",
-                 shadow=1.0, alpha=1.0, rim=0.55, chamfer=0.0, shade=0.0):
+                 shadow=1.0, alpha=1.0, rim=0.55, chamfer=0.0, shade=0.0,
+                 far_shade=0.0, rim_near=False, edge_fade=0.0,
+                 edge_fade_w=30.0):
         self.c = c
         self.size = size
         self.rot = tuple(math.radians(a) for a in rot)
@@ -119,6 +121,16 @@ class Plate:
         self.rim = rim
         self.chamfer = chamfer
         self.shade = shade
+        # value ramp towards the far edge, so a plate whose back edge passes
+        # behind the mark dissolves into the surface behind it
+        self.far_shade = far_shade
+        # draw the bronze hairline only along the near edge, never across the
+        # back of the plate
+        self.rim_near = rim_near
+        # soft value fall-off inside the far edges, so the back of the plate
+        # meets the surface behind it without drawing a line
+        self.edge_fade = edge_fade
+        self.edge_fade_w = edge_fade_w
 
     def flat(self):
         """True when the slab lies flat: thickness runs up the world y axis."""
@@ -204,7 +216,7 @@ class Scene:
                 rim_col, rim_op = "#9a7a4e", 0.72
                 edge_col, edge_op, edge_w = "#8fd2e6", 1.0, 2.0
             elif pl.kind == "stone":
-                stops = [("0%", "#eeebe4", 1.0), ("58%", "#f8f7f3", 1.0),
+                stops = [("0%", "#e6e2d8", 1.0), ("58%", "#f6f4ee", 1.0),
                          ("100%", "#ffffff", 1.0)]
                 side_base = "#e8ddc6"
                 rim_col, rim_op = "#8f7048", 0.95
@@ -244,6 +256,14 @@ class Scene:
                          '<stop offset="100%" stop-color="#3a362e" stop-opacity="0.14"/>',
                          "</linearGradient>"]
             defs.extend(side_grad)
+            if pl.far_shade:
+                defs.append('<linearGradient id="%sf%d" x1="%s" y1="%s" x2="%s" y2="%s" '
+                            'gradientUnits="userSpaceOnUse">'
+                            '<stop offset="0%%" stop-color="#6f6a5e" stop-opacity="%s"/>'
+                            '<stop offset="62%%" stop-color="#6f6a5e" stop-opacity="0"/>'
+                            '</linearGradient>'
+                            % (prefix, i, _fmt(far[0]), _fmt(far[1]), _fmt(near[0]),
+                               _fmt(near[1]), _fmt(pl.far_shade)))
             defs.append('<clipPath id="%sc%d"><polygon points="%s"/></clipPath>'
                         % (prefix, i, _pts(pt)))
 
@@ -315,6 +335,38 @@ class Scene:
                             % (_pts(quad), prefix, i))
 
             body.append('<polygon points="%s" fill="url(#%st%d)"/>' % (_pts(pt), prefix, i))
+            if pl.far_shade:
+                body.append('<polygon points="%s" fill="url(#%sf%d)"/>' % (_pts(pt), prefix, i))
+            if pl.edge_fade:
+                cx0 = sum(p[0] for p in pt) / len(pt)
+                cy0 = sum(p[1] for p in pt) / len(pt)
+                fm = _mid(pt[4], pt[5]) if pl.chamfer else _mid(pt[2], pt[3])
+                fd = (fm[0] - cx0, fm[1] - cy0)
+                fl = math.hypot(*fd) or 1.0
+                fd = (fd[0] / fl, fd[1] / fl)
+                n = len(pt)
+                for k in range(n):
+                    a, b = pt[k], pt[(k + 1) % n]
+                    ex, ey = b[0] - a[0], b[1] - a[1]
+                    el = math.hypot(ex, ey) or 1.0
+                    nv = (ey / el, -ex / el)
+                    mx, my = (a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5
+                    if nv[0] * (mx - cx0) + nv[1] * (my - cy0) < 0:
+                        nv = (-nv[0], -nv[1])
+                    if nv[0] * fd[0] + nv[1] * fd[1] < 0.15:
+                        continue
+                    w = pl.edge_fade_w
+                    band = [a, b, (b[0] - nv[0] * w, b[1] - nv[1] * w),
+                            (a[0] - nv[0] * w, a[1] - nv[1] * w)]
+                    gid = "%se%d_%d" % (prefix, i, k)
+                    defs.append('<linearGradient id="%s" x1="%s" y1="%s" x2="%s" y2="%s" '
+                                'gradientUnits="userSpaceOnUse">'
+                                '<stop offset="0%%" stop-color="#7a7566" stop-opacity="%s"/>'
+                                '<stop offset="100%%" stop-color="#7a7566" stop-opacity="0"/>'
+                                '</linearGradient>'
+                                % (gid, _fmt(a[0]), _fmt(a[1]), _fmt(a[0] - nv[0] * w),
+                                   _fmt(a[1] - nv[1] * w), _fmt(pl.edge_fade)))
+                    body.append('<polygon points="%s" fill="url(#%s)"/>' % (_pts(band), gid))
             if pl.shade:
                 body.append('<polygon points="%s" fill="#4b4740" opacity="%s"/>'
                             % (_pts(pt), _fmt(pl.shade)))
@@ -327,10 +379,15 @@ class Scene:
                             'vector-effect="non-scaling-stroke"/>' % _pts(pnear))
 
             rim_col, rim_op = g["rim"]
-            body.append('<polygon points="%s" fill="none" stroke="%s" stroke-opacity="%s" '
-                        'stroke-width="1" vector-effect="non-scaling-stroke"/>'
-                        % (_pts(pt), rim_col, _fmt(rim_op)))
             near = _near_chain(pt)
+            if pl.rim_near and len(near) > 1:
+                body.append('<polyline points="%s" fill="none" stroke="%s" stroke-opacity="%s" '
+                            'stroke-width="1" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
+                            % (_pts(near), rim_col, _fmt(rim_op)))
+            else:
+                body.append('<polygon points="%s" fill="none" stroke="%s" stroke-opacity="%s" '
+                            'stroke-width="1" vector-effect="non-scaling-stroke"/>'
+                            % (_pts(pt), rim_col, _fmt(rim_op)))
             edge_col, edge_op, edge_w = g["edge"]
             if len(near) > 1:
                 body.append('<polyline points="%s" fill="none" stroke="%s" stroke-opacity="%s" '
@@ -379,11 +436,13 @@ def desktop():
     def add(sx, sy, z, size, plan, **kw):
         kw.setdefault("rot", (-90, 0, plan))
         kw.setdefault("chamfer", 0.055)
+        kw.setdefault("rim_near", True)
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     def stand(sx, sy, z, size, yaw, **kw):
         kw.setdefault("rot", (0, yaw, 0))
         kw.setdefault("chamfer", 0.06)
+        kw.setdefault("rim_near", True)
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     # --- the back wall the structure is built against ----------------------
@@ -404,10 +463,10 @@ def desktop():
 
     # --- middle planes, crossing under the wall ----------------------------
     add(150, 430, -1.60, (1.85, 1.02), 35, kind="glass", thick=0.032, shadow=0.7, shade=0.10)
-    add(400, 380, -1.25, (1.62, 0.92), 12, kind="ivory", thick=0.060,
+    add(400, 420, -1.25, (1.62, 0.92), 12, kind="ivory", thick=0.060,
         shadow=0.6, rim=0.45, shade=0.06)
-    add(645, 335, -0.85, (1.50, 0.86), 55, kind="glass", thick=0.032, shadow=0.55, shade=0.07)
-    stand(760, 430, -0.55, (1.15, 1.5), 34, kind="glass", thick=0.032, shadow=0.3, shade=0.05)
+    add(645, 392, -0.85, (1.50, 0.86), 55, kind="glass", thick=0.032, shadow=0.55, shade=0.07)
+    stand(842, 430, -0.55, (1.15, 1.5), 34, kind="glass", thick=0.032, shadow=0.3, shade=0.05)
 
     # --- lower planes, running off the bottom edge -------------------------
     add(285, 625, -0.20, (1.95, 1.08), 20, kind="glass", thick=0.034, shadow=0.72, shade=0.04)
@@ -417,7 +476,7 @@ def desktop():
 
     # --- the platform the mark rides --------------------------------------
     add(463, 512, 1.05, (0.84, 0.84), 44, kind="stone", thick=0.078,
-        shadow=1.6, rim=0.85)
+        shadow=1.6, rim=0.85, rim_near=True, edge_fade=0.62, edge_fade_w=46.0)
     return s.svg("d", None)
 
 
@@ -429,11 +488,13 @@ def mobile():
     def add(sx, sy, z, size, plan, **kw):
         kw.setdefault("rot", (-90, 0, plan))
         kw.setdefault("chamfer", 0.075)
+        kw.setdefault("rim_near", True)
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     def stand(sx, sy, z, size, yaw, **kw):
         kw.setdefault("rot", (0, yaw, 0))
         kw.setdefault("chamfer", 0.08)
+        kw.setdefault("rim_near", True)
         s.add(Plate(s.place(sx, sy, z), size, **kw))
 
     # the wall the composition is built against
@@ -449,8 +510,10 @@ def mobile():
     add(460, 195, -0.65, (2.05, 1.22), -52, kind="glass", thick=0.048, shadow=0.7, shade=0.04)
 
     # floor planes under the mark, resolving into the page
-    add(215, 320, -0.25, (2.60, 1.40), 16, kind="ivory", thick=0.062,
+    add(215, 185, -0.25, (2.60, 2.60), 16, kind="ivory", thick=0.062,
         shadow=0.7, rim=0.45)
-    add(120, 345, 0.15, (2.15, 1.22), 38, kind="glass", thick=0.046, shadow=0.65)
-    add(330, 360, 0.45, (1.90, 1.10), -14, kind="glass", thick=0.046, shadow=0.6)
+    add(120, 345, 0.15, (2.15, 1.22), 38, kind="glass", thick=0.046, shadow=0.65,
+        edge_fade=0.42, edge_fade_w=54.0)
+    add(330, 360, 0.45, (1.90, 1.10), -14, kind="glass", thick=0.046, shadow=0.6,
+        edge_fade=0.42, edge_fade_w=54.0)
     return s.svg("m", None)
