@@ -800,6 +800,15 @@ def build_about(lang):
   </div>
 </section>
 
+<section class="section section-ivory vision-band">
+  <div class="container">
+    <figure class="vision-figure">
+      <img src="%sassets/img/salam-tree.jpg" width="1280" height="1024"
+           alt="%s" loading="lazy">
+    </figure>
+  </div>
+</section>
+
 <section class="closing-band">
   <div class="container">
     <p class="closing-line">%s</p>
@@ -815,6 +824,7 @@ def build_about(lang):
         esc(gal["collage_open"]),
         assets(lang), esc(gal["collage_alt"]),
         slots, esc(gal["range"].format(end=end_year)),
+        assets(lang), esc(p["vision"]["alt"]),
         esc(p["closing"]["line"]), esc(p["closing"]["brand"]),
     )
     lightbox = """

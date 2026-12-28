@@ -974,6 +974,14 @@ a.contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); b
 .journey-collage { margin: 1.7rem 0 0; }
 .journey-collage img { display: block; width: 100%; max-width: 1066px; height: auto; margin-inline: auto; }
 
+/* The company's own tree artwork: its own band, shown whole at every width,
+   never cropped, never upscaled (native 1280px; the container caps it lower). */
+.vision-figure { margin: 0; }
+.vision-figure img {
+  display: block; width: 100%; height: auto;
+  box-shadow: var(--shadow);
+}
+
 /* The collage opens into a full-screen viewer. The in-page thumbnail keeps
    exactly the box it had; only the click behaviour is new. */
 .journey-collage .collage-open {
