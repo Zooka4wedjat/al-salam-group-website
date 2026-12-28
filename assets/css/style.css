@@ -384,6 +384,7 @@ html[lang="en"] .hero-line { font-size: clamp(1.85rem, 4vw, 2.8rem); }
    floats in the middle of the walls; the architecture keeps clear of the
    copy below. */
 .hero-geo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero-edge { display: none; }
 .hero-geo svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .hero-geo .geo-d { display: none; }
 /* The composition is drawn once, for Arabic, and mirrored for English so the
@@ -393,6 +394,19 @@ html[lang="en"] .hero-geo svg { transform: scaleX(-1); }
 @media (min-width: 900px) {
   .hero-geo .geo-m { display: none; }
   .hero-geo .geo-d { display: block; }
+  /* The drawing bleeds past the art column and is clipped only by the hero
+     itself, so it reads as architecture running off the page rather than a
+     framed picture. Nothing is drawn on the copy side. */
+  .hero-geo, .hero-geo svg, .hero-art { overflow: visible; }
+  /* The glass fins are anchored to the hero, not to the art column, so they
+     reach the edge of the page at every width. */
+  .hero-edge {
+    display: block; position: absolute; z-index: 0; pointer-events: none;
+    top: -70px; bottom: -70px; left: 0;
+    width: clamp(130px, 15vw, 240px);
+  }
+  .hero-edge svg { display: block; width: 100%; height: 100%; }
+  html[lang="en"] .hero-edge { left: auto; right: 0; transform: scaleX(-1); }
 }
 
 /* Tablet: the phone structure, opened up a little. */
@@ -407,7 +421,7 @@ html[lang="en"] .hero-geo svg { transform: scaleX(-1); }
   .hero-in { grid-template-columns: 1.02fr .98fr; align-items: center; gap: 3.4rem; }
   .hero-art { padding-block: 0; min-height: 640px; }
   .hero-lead { font-size: 1.04rem; }
-  .hero-logo { width: min(340px, 70%); }
+  .hero-logo { width: clamp(240px, 29vw, 340px); }
 }
 
 /* Mobile: the composition is rebuilt, not shrunk, so the planes stay around

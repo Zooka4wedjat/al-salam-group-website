@@ -80,6 +80,45 @@
 <main id="main">
 
 <section class="hero">
+  <div class="hero-edge" aria-hidden="true"><svg class="geo-edge" viewBox="0 0 200 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gge" x1="0" y1="0" x2=".35" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".92"/>
+        <stop offset=".42" stop-color="#86d5f7" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#c2cad2" stop-opacity=".66"/>
+      </linearGradient>
+      <linearGradient id="gge2" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".86"/>
+        <stop offset=".46" stop-color="#86d5f7" stop-opacity=".26"/>
+        <stop offset="1" stop-color="#b9c3cc" stop-opacity=".72"/>
+      </linearGradient>
+      <linearGradient id="gde" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#f4efe5"/><stop offset=".5" stop-color="#ebe5d6"/><stop offset="1" stop-color="#dcd4c2"/>
+      </linearGradient>
+      <filter id="softe" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="9" stdDeviation="11" flood-color="#123060" flood-opacity=".14"/>
+      </filter>
+    </defs>
+    <g>
+      <polygon points="-30,-60 150,-60 40,150 -30,300" fill="url(#gde)"/>
+      <polygon points="-30,560 120,500 120,860 -30,860" fill="url(#gde)"/>
+      <g filter="url(#softe)">
+        <polygon points="-30,-70 92,-130 92,880 -30,940" fill="url(#gge)"/>
+        <polygon points="-30,150 168,74 168,860 -30,930" fill="url(#gge2)" opacity=".9"/>
+      </g>
+      <g opacity=".55">
+        <polygon points="-30,-70 92,-130 92,-92 -30,-32" fill="#fff"/>
+        <polygon points="-30,150 168,74 168,110 -30,186" fill="#fff"/>
+      </g>
+    </g>
+    <g fill="none" stroke="#9c7245" stroke-opacity=".72" stroke-width="1" vector-effect="non-scaling-stroke">
+      <path d="M92 -130 L92 880"/>
+      <path d="M168 74 L168 860"/>
+      <path d="M-30 152 L168 76"/><path d="M-30 -68 L92 -128" stroke-opacity=".45"/>
+      <path d="M-30 188 L168 112" stroke-opacity=".28"/>
+      <path d="M120 502 L120 860" stroke-opacity=".35"/>
+    </g>
+  </svg></div>
   <div class="container hero-in">
     <div class="hero-copy">
       <p class="hero-kicker">السلام جروب</p>
@@ -183,35 +222,42 @@
         <feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#123060" flood-opacity=".16"/>
       </filter>
     </defs>
+    <defs>
+      <linearGradient id="wgd" x1="0" y1="0" x2=".72" y2=".62">
+        <stop offset="0" stop-color="#fbf7ee"/><stop offset=".45" stop-color="#f6f1e5"/>
+        <stop offset="1" stop-color="#efe9db"/>
+      </linearGradient>
+      <linearGradient id="wmfd" x1="0" y1="0" x2=".62" y2=".55">
+        <stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/>
+        <stop offset=".78" stop-color="#fff" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="wmaskd" maskUnits="userSpaceOnUse" x="-520" y="-260" width="1400" height="1300">
+        <rect x="-520" y="-260" width="1400" height="1300" fill="url(#wmfd)"/>
+      </mask>
+    </defs>
     <g>
-      <polygon points="-40,-40 420,-40 210,150 -40,260" fill="url(#gdd)"/>
-      <polygon points="-40,600 150,556 150,720 -40,720" fill="url(#gdd)"/>
-      <polygon points="76,96 300,8 590,48 694,76 694,584 76,584" fill="url(#gwdd)"/>
+      <polygon points="-460,-60 120,-60 -80,150 -460,340" fill="url(#gdd)"/>
+      <polygon points="-460,520 -150,470 -150,760 -460,760" fill="url(#gdd)"/>
+      <path d="M-460 900 L-460 210 L380 62 L620 -60 L900 -60 L900 900 Z" fill="url(#wgd)" mask="url(#wmaskd)"/>
       <g filter="url(#soft2d)">
-        <polygon points="76,96 300,8 590,48 694,76 694,176 76,176" fill="#fffefa" opacity=".26"/>
+        <polygon points="-480,120 -150,34 -150,700 -480,790" fill="url(#ggd)"/>
+        <polygon points="-480,246 -300,196 -300,724 -480,800" fill="url(#ggd)" opacity=".55"/>
       </g>
-      <g filter="url(#soft2d)">
-        <polygon points="-44,150 176,70 176,614 -44,692" fill="url(#ggd)"/>
-        <polygon points="604,32 862,100 862,646 604,568" fill="url(#gg2d)"/>
+      <g opacity=".5">
+        <polygon points="-480,120 -150,34 -150,74 -480,160" fill="#fff"/>
       </g>
-      <g opacity=".45">
-        <polygon points="-44,150 176,70 176,112 -44,196" fill="#fff"/>
-        <polygon points="604,32 862,100 862,140 604,74" fill="#fff"/>
-      </g>
-      <polygon points="76,584 650,584 650,602 76,594" fill="#e7e0d2" filter="url(#soft2d)"/>
+      <polygon points="-460,210 -380,196 -380,760 -460,760" fill="#f7f2e7" opacity=".7"/>
+      <polygon points="-460,600 250,562 250,590 -460,632" fill="#e7e0d2" filter="url(#soft2d)" mask="url(#wmaskd)"/>
     </g>
     <g fill="none" stroke="#9c7245" stroke-opacity=".8" stroke-width="1" vector-effect="non-scaling-stroke">
-      <path d="M-40 240 L76 98 L300 8 L590 48 L694 76"/>
-      <path d="M-40 262 L76 122 L300 32 L590 72 L694 100" stroke-opacity=".26"/>
-      <path d="M76 96 L76 584"/><path d="M694 76 L694 584"/>
-      <path d="M76 176 L694 176" stroke-opacity=".22"/>
-      <path d="M-44 152 L176 72"/><path d="M604 34 L862 102"/>
-      <path d="M176 72 L176 616"/><path d="M862 102 L862 648"/>
-      <path d="M-44 196 L176 114" stroke-opacity=".45"/><path d="M604 76 L862 144" stroke-opacity=".45"/>
-      <path d="M-44 694 L176 616" stroke-opacity=".4"/><path d="M604 570 L862 648" stroke-opacity=".4"/>
-      <path d="M76 584 L650 584"/>
-      <path d="M-44 682 L86 602" stroke-opacity=".4"/>
-      <path d="M-40 602 L150 558" stroke-opacity=".35"/>
+      <path d="M-460 218 L380 70 L620 -52"/>
+      <path d="M-460 242 L380 94 L620 -28" stroke-opacity=".28"/>
+      <path d="M-150 40 L-150 700"/><path d="M-380 200 L-380 760"/>
+      <path d="M-480 122 L-150 36"/><path d="M-480 248 L-300 198" stroke-opacity=".45"/>
+      <path d="M-480 792 L-150 702" stroke-opacity=".4"/><path d="M-480 802 L-300 726" stroke-opacity=".3"/>
+      <path d="M-460 300 L-80 214" stroke-opacity=".25"/>
+      <path d="M-460 604 L250 566"/><path d="M-460 622 L250 584" stroke-opacity=".35"/>
     </g>
   </svg>
       </div>

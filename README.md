@@ -127,9 +127,12 @@ width and its hairlines stay exactly one pixel.
   suffixed `d`, otherwise both would resolve to the mobile gradients):
   `.geo-m` (viewBox 0 18 390 384) for phones and tablets, cropped tight to the
   art so the composition fills its box, and `.geo-d` (viewBox 0 0 760 680) for
-  desktop, where only the left/centre half of the architecture is drawn and the
-  copy takes the other column. On screens under 900px the art band runs
-  full-bleed to the viewport edges. Each draws the same architecture: a large ivory wall with a
+  desktop, drawn against the art column: its raked roofline runs off the top of
+  the hero, its wall face fades out before the copy column and its shelf lip
+  runs off the bottom, so no edge of an art box is ever visible. On screens
+  under 900px the art band runs full-bleed to the viewport edges; from 900px up
+  a separate `.hero-edge` layer, anchored to the hero rather than to the
+  column, carries the glass fins off the side of the page at every width. Each draws the same architecture: a large ivory wall with a
   chevron top standing behind and around the logo, raised wall strips traced by
   a bronze hairline on both flanks, translucent pale-cyan glass fins running off
   the left and right edges, warm darker corner planes, and a shallow shelf lip
