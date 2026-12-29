@@ -9,14 +9,13 @@
 <meta property="og:title" content="المنتجات | السلام جروب">
 <meta property="og:description" content="منتجات مختارة من كتالوج السلام جروب، بصورها وبياناتها المتاحة.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/logo-180.png">
+<meta property="og:image" content="assets/img/og-image-1200x630.png">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap">
-<link rel="alternate" hreflang="ar" href="products.html">
-<link rel="alternate" hreflang="en" href="en/products.html">
+<script>(function(){try{var m=localStorage.getItem("sg-theme")||"auto";var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(m==="auto")?(d?"dark":"light"):m;var h=document.documentElement;h.setAttribute("data-theme",t);h.setAttribute("data-theme-mode",m);}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="">
@@ -25,7 +24,7 @@
 <header class="site-header" id="site-header">
   <div class="container header-in">
     <a class="brand" href="index.html" aria-label="السلام جروب">
-      <img class="brand-logo" src="assets/img/logo-128.png" width="128" height="136" alt="السلام جروب">
+      <img class="brand-logo logo-light" src="assets/img/logo-128.png" width="128" height="136" alt="السلام جروب"><img class="brand-logo logo-dark" src="assets/img/logo-night-lockup-192.png" width="192" height="204" alt="السلام جروب">
     </a>
 
     <nav class="main-nav" aria-label="القائمة">
@@ -40,7 +39,12 @@
     </nav>
 
     <div class="header-actions">
-      <a class="lang-switch" href="en/products.html" title="English version" hreflang="en">EN</a>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="المظهر: حسب إعداد الجهاز" title="المظهر: حسب إعداد الجهاز"
+              data-label-auto="المظهر: حسب إعداد الجهاز" data-label-light="المظهر: نهاري" data-label-dark="المظهر: ليلي">
+        <span class="ico-auto theme-ico"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8Z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="ico-sun theme-ico"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1"/><path d="m5.5 5.5 1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"/></svg></span>
+        <span class="ico-moon theme-ico"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 13.6A8.6 8.6 0 0 1 10.4 3.8a8.6 8.6 0 1 0 9.8 9.8Z"/></svg></span>
+      </button>
       <button class="icon-btn" type="button" data-search-toggle aria-label="ابحث" aria-expanded="false"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg></button>
       <button class="icon-btn menu-btn" type="button" data-drawer-open aria-label="القائمة" aria-expanded="false" aria-controls="drawer"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
     </div>
@@ -59,7 +63,7 @@
 
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-head">
-    <span class="drawer-title">السلام جروب</span>
+    <img class="drawer-logo logo-dark" src="assets/img/logo-night-lockup-192.png" width="192" height="204" alt=""><span class="drawer-title">السلام جروب</span>
     <button class="icon-btn drawer-close" type="button" data-drawer-close aria-label="القائمة"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg></button>
   </div>
   <nav class="drawer-nav" aria-label="القائمة">
@@ -72,9 +76,6 @@
         <li><a href="contact.html">اتصل بنا</a></li>
     </ul>
   </nav>
-  <div class="drawer-foot">
-    <a class="btn btn-secondary btn-sm" href="en/products.html">EN</a>
-  </div>
 </div>
 <div class="drawer-scrim" id="drawer-scrim" hidden></div>
 <main id="main">
@@ -101,7 +102,7 @@
           <img src="assets/img/products/1783/1.jpg" alt="اندر شيرت تشين – كود 397" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">اندر شيرت تشين – كود 397</strong><p class="product-price"><span class="price-now">250 ج</span> <s class="price-old">350 ج</s></p>
+          <strong class="product-name">اندر شيرت تشين – كود 397</strong><p class="product-price"><span class="price-now">250 ج</span> <s class="price-old">350 ج</s></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="اندر شيرت تشين – كود 397" data-code="397" data-images="assets/img/products/1783/1.jpg" data-alt="اندر شيرت تشين – كود 397">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="هودي شتوي طباعة صدر وظهر">
@@ -109,7 +110,7 @@
           <img src="assets/img/products/1782/1.jpg" alt="هودي شتوي طباعة صدر وظهر" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">هودي شتوي طباعة صدر وظهر</strong><p class="product-price"><span class="price-now">350 ج</span> <s class="price-old">500 ج</s></p>
+          <strong class="product-name">هودي شتوي طباعة صدر وظهر</strong><p class="product-price"><span class="price-now">350 ج</span> <s class="price-old">500 ج</s></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="هودي شتوي طباعة صدر وظهر" data-code="1782" data-images="assets/img/products/1782/1.jpg" data-alt="هودي شتوي طباعة صدر وظهر">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="men" data-name="كالسون رجالي شتوي أساسي لكل دولاب">
@@ -117,7 +118,7 @@
           <img src="assets/img/products/1776/1.jpg" alt="كالسون رجالي شتوي أساسي لكل دولاب" loading="lazy" decoding="async">
         </div><div class="product-thumbs"><button class="product-thumb" type="button" aria-label="كالسون رجالي شتوي أساسي لكل دولاب"><img src="assets/img/products/1776/2.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="كالسون رجالي شتوي أساسي لكل دولاب"><img src="assets/img/products/1776/3.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="كالسون رجالي شتوي أساسي لكل دولاب"><img src="assets/img/products/1776/4.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="كالسون رجالي شتوي أساسي لكل دولاب"><img src="assets/img/products/1776/5.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="كالسون رجالي شتوي أساسي لكل دولاب"><img src="assets/img/products/1776/6.jpg" alt="" loading="lazy" decoding="async"></button></div>
         <div class="product-body">
-          <span class="product-cat">رجالي</span><strong class="product-name">كالسون رجالي شتوي أساسي لكل دولاب</strong><p class="product-price"><span class="price-now">200 ج</span> <s class="price-old">300 ج</s></p>
+          <span class="product-cat">رجالي</span><strong class="product-name">كالسون رجالي شتوي أساسي لكل دولاب</strong><p class="product-price"><span class="price-now">200 ج</span> <s class="price-old">300 ج</s></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="كالسون رجالي شتوي أساسي لكل دولاب" data-code="1776" data-images="assets/img/products/1776/1.jpg|assets/img/products/1776/2.jpg|assets/img/products/1776/3.jpg|assets/img/products/1776/4.jpg|assets/img/products/1776/5.jpg|assets/img/products/1776/6.jpg" data-alt="كالسون رجالي شتوي أساسي لكل دولاب">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="men" data-name="أقوى دفاية رجالي شتوي">
@@ -125,7 +126,7 @@
           <img src="assets/img/products/1775/1.jpg" alt="أقوى دفاية رجالي شتوي" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <span class="product-cat">رجالي</span><strong class="product-name">أقوى دفاية رجالي شتوي</strong>
+          <span class="product-cat">رجالي</span><strong class="product-name">أقوى دفاية رجالي شتوي</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="أقوى دفاية رجالي شتوي" data-code="1775" data-images="assets/img/products/1775/1.jpg" data-alt="أقوى دفاية رجالي شتوي">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="أقوى بنطلون ليجن شتوي مبطن">
@@ -133,7 +134,7 @@
           <img src="assets/img/products/1774/1.jpg" alt="أقوى بنطلون ليجن شتوي مبطن" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">أقوى بنطلون ليجن شتوي مبطن</strong>
+          <strong class="product-name">أقوى بنطلون ليجن شتوي مبطن</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="أقوى بنطلون ليجن شتوي مبطن" data-code="1774" data-images="assets/img/products/1774/1.jpg" data-alt="أقوى بنطلون ليجن شتوي مبطن">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="بيجامة زراير شتوي شياكة وفخامة">
@@ -141,7 +142,7 @@
           <img src="assets/img/products/1773/1.jpg" alt="بيجامة زراير شتوي شياكة وفخامة" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">بيجامة زراير شتوي شياكة وفخامة</strong>
+          <strong class="product-name">بيجامة زراير شتوي شياكة وفخامة</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="بيجامة زراير شتوي شياكة وفخامة" data-code="1773" data-images="assets/img/products/1773/1.jpg" data-alt="بيجامة زراير شتوي شياكة وفخامة">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="أقوى دفاية محير شتوي شياكة وتدفئة">
@@ -149,7 +150,7 @@
           <img src="assets/img/products/1772/1.jpg" alt="أقوى دفاية محير شتوي شياكة وتدفئة" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">أقوى دفاية محير شتوي شياكة وتدفئة</strong>
+          <strong class="product-name">أقوى دفاية محير شتوي شياكة وتدفئة</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="أقوى دفاية محير شتوي شياكة وتدفئة" data-code="1772" data-images="assets/img/products/1772/1.jpg" data-alt="أقوى دفاية محير شتوي شياكة وتدفئة">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="women" data-name="أقوى دفاية حريمي شتوي (قطعتين توب وبنطلون)">
@@ -157,7 +158,7 @@
           <img src="assets/img/products/1768/1.jpg" alt="أقوى دفاية حريمي شتوي (قطعتين توب وبنطلون)" loading="lazy" decoding="async">
         </div><div class="product-thumbs"><button class="product-thumb" type="button" aria-label="أقوى دفاية حريمي شتوي (قطعتين توب وبنطلون)"><img src="assets/img/products/1768/2.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="أقوى دفاية حريمي شتوي (قطعتين توب وبنطلون)"><img src="assets/img/products/1768/3.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="أقوى دفاية حريمي شتوي (قطعتين توب وبنطلون)"><img src="assets/img/products/1768/4.jpg" alt="" loading="lazy" decoding="async"></button></div>
         <div class="product-body">
-          <span class="product-cat">حريمي</span><strong class="product-name">أقوى دفاية حريمي شتوي (قطعتين توب وبنطلون)</strong><p class="product-price"><span class="price-now">500 ج</span> <s class="price-old">700 ج</s></p>
+          <span class="product-cat">حريمي</span><strong class="product-name">أقوى دفاية حريمي شتوي (قطعتين توب وبنطلون)</strong><p class="product-price"><span class="price-now">500 ج</span> <s class="price-old">700 ج</s></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="أقوى دفاية حريمي شتوي (قطعتين توب وبنطلون)" data-code="1768" data-images="assets/img/products/1768/1.jpg|assets/img/products/1768/2.jpg|assets/img/products/1768/3.jpg|assets/img/products/1768/4.jpg" data-alt="أقوى دفاية حريمي شتوي (قطعتين توب وبنطلون)">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="men" data-name="أقوى هاف كول شتوي رجالي (أساسي لكل دولاب)">
@@ -165,7 +166,7 @@
           <img src="assets/img/products/1764/1.jpg" alt="أقوى هاف كول شتوي رجالي (أساسي لكل دولاب)" loading="lazy" decoding="async">
         </div><div class="product-thumbs"><button class="product-thumb" type="button" aria-label="أقوى هاف كول شتوي رجالي (أساسي لكل دولاب)"><img src="assets/img/products/1764/2.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="أقوى هاف كول شتوي رجالي (أساسي لكل دولاب)"><img src="assets/img/products/1764/3.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="أقوى هاف كول شتوي رجالي (أساسي لكل دولاب)"><img src="assets/img/products/1764/4.jpg" alt="" loading="lazy" decoding="async"></button></div>
         <div class="product-body">
-          <span class="product-cat">رجالي</span><strong class="product-name">أقوى هاف كول شتوي رجالي (أساسي لكل دولاب)</strong><p class="product-price"><span class="price-now">300 ج</span> <s class="price-old">400 ج</s></p>
+          <span class="product-cat">رجالي</span><strong class="product-name">أقوى هاف كول شتوي رجالي (أساسي لكل دولاب)</strong><p class="product-price"><span class="price-now">300 ج</span> <s class="price-old">400 ج</s></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="أقوى هاف كول شتوي رجالي (أساسي لكل دولاب)" data-code="1764" data-images="assets/img/products/1764/1.jpg|assets/img/products/1764/2.jpg|assets/img/products/1764/3.jpg|assets/img/products/1764/4.jpg" data-alt="أقوى هاف كول شتوي رجالي (أساسي لكل دولاب)">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)">
@@ -173,7 +174,7 @@
           <img src="assets/img/products/1756/1.jpg" alt="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)" loading="lazy" decoding="async">
         </div><div class="product-thumbs"><button class="product-thumb" type="button" aria-label="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)"><img src="assets/img/products/1756/2.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)"><img src="assets/img/products/1756/3.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)"><img src="assets/img/products/1756/4.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)"><img src="assets/img/products/1756/5.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)"><img src="assets/img/products/1756/6.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)"><img src="assets/img/products/1756/7.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)"><img src="assets/img/products/1756/8.jpg" alt="" loading="lazy" decoding="async"></button></div>
         <div class="product-body">
-          <strong class="product-name">شراب العيلة تريند الموسم (أعلى تقفيل وخامة)</strong>
+          <strong class="product-name">شراب العيلة تريند الموسم (أعلى تقفيل وخامة)</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)" data-code="1756" data-images="assets/img/products/1756/1.jpg|assets/img/products/1756/2.jpg|assets/img/products/1756/3.jpg|assets/img/products/1756/4.jpg|assets/img/products/1756/5.jpg|assets/img/products/1756/6.jpg|assets/img/products/1756/7.jpg|assets/img/products/1756/8.jpg" data-alt="شراب العيلة تريند الموسم (أعلى تقفيل وخامة)">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="men women" data-name="بنطلون كريسماس (رجالي وحريمي)">
@@ -181,7 +182,7 @@
           <img src="assets/img/products/1755/1.jpg" alt="بنطلون كريسماس (رجالي وحريمي)" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <span class="product-cat">رجالي · حريمي</span><strong class="product-name">بنطلون كريسماس (رجالي وحريمي)</strong><p class="product-price"><span class="price-now">150 ج</span> <s class="price-old">250 ج</s></p>
+          <span class="product-cat">رجالي · حريمي</span><strong class="product-name">بنطلون كريسماس (رجالي وحريمي)</strong><p class="product-price"><span class="price-now">150 ج</span> <s class="price-old">250 ج</s></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="بنطلون كريسماس (رجالي وحريمي)" data-code="1755" data-images="assets/img/products/1755/1.jpg" data-alt="بنطلون كريسماس (رجالي وحريمي)">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="women" data-name="سوت العروسة خروج قطعتين (هودي وبنطلون واسع) شياكة ودلع">
@@ -189,7 +190,7 @@
           <img src="assets/img/products/1754/1.jpg" alt="سوت العروسة خروج قطعتين (هودي وبنطلون واسع) شياكة ودلع" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <span class="product-cat">حريمي</span><strong class="product-name">سوت العروسة خروج قطعتين (هودي وبنطلون واسع) شياكة ودلع</strong><p class="product-price"><span class="price-now">350 ج</span> <s class="price-old">500 ج</s></p>
+          <span class="product-cat">حريمي</span><strong class="product-name">سوت العروسة خروج قطعتين (هودي وبنطلون واسع) شياكة ودلع</strong><p class="product-price"><span class="price-now">350 ج</span> <s class="price-old">500 ج</s></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="سوت العروسة خروج قطعتين (هودي وبنطلون واسع) شياكة ودلع" data-code="1754" data-images="assets/img/products/1754/1.jpg" data-alt="سوت العروسة خروج قطعتين (هودي وبنطلون واسع) شياكة ودلع">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="برامود ا عرض">
@@ -197,7 +198,7 @@
           <img src="assets/img/products/1751/1.jpg" alt="برامود ا عرض" loading="lazy" decoding="async">
         </div><div class="product-thumbs"><button class="product-thumb" type="button" aria-label="برامود ا عرض"><img src="assets/img/products/1751/2.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="برامود ا عرض"><img src="assets/img/products/1751/3.jpg" alt="" loading="lazy" decoding="async"></button></div>
         <div class="product-body">
-          <strong class="product-name">برامود ا عرض</strong>
+          <strong class="product-name">برامود ا عرض</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="برامود ا عرض" data-code="1751" data-images="assets/img/products/1751/1.jpg|assets/img/products/1751/2.jpg|assets/img/products/1751/3.jpg" data-alt="برامود ا عرض">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="بيجامة كشكشة شتوي قمة في الشياكة والدلع">
@@ -205,7 +206,7 @@
           <img src="assets/img/products/1731/1.jpg" alt="بيجامة كشكشة شتوي قمة في الشياكة والدلع" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">بيجامة كشكشة شتوي قمة في الشياكة والدلع</strong>
+          <strong class="product-name">بيجامة كشكشة شتوي قمة في الشياكة والدلع</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="بيجامة كشكشة شتوي قمة في الشياكة والدلع" data-code="1731" data-images="assets/img/products/1731/1.jpg" data-alt="بيجامة كشكشة شتوي قمة في الشياكة والدلع">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="أقوى بنطلون دفاية شتوي (مكستر)">
@@ -213,7 +214,7 @@
           <img src="assets/img/products/1727/1.jpg" alt="أقوى بنطلون دفاية شتوي (مكستر)" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">أقوى بنطلون دفاية شتوي (مكستر)</strong>
+          <strong class="product-name">أقوى بنطلون دفاية شتوي (مكستر)</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="أقوى بنطلون دفاية شتوي (مكستر)" data-code="1727" data-images="assets/img/products/1727/1.jpg" data-alt="أقوى بنطلون دفاية شتوي (مكستر)">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="المنتج: برمودا عرض مميز جداً">
@@ -221,7 +222,7 @@
           <img src="assets/img/products/1726/1.jpg" alt="المنتج: برمودا عرض مميز جداً" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">المنتج: برمودا عرض مميز جداً</strong><p class="product-price"><span class="price-now">200 ج</span></p>
+          <strong class="product-name">المنتج: برمودا عرض مميز جداً</strong><p class="product-price"><span class="price-now">200 ج</span></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="المنتج: برمودا عرض مميز جداً" data-code="1726" data-images="assets/img/products/1726/1.jpg" data-alt="المنتج: برمودا عرض مميز جداً">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="women" data-name="تألقي براحة وأناقة لا مثيل لها مع &quot;عباية الأمهات">
@@ -229,7 +230,7 @@
           <img src="assets/img/products/1723/1.jpg" alt="تألقي براحة وأناقة لا مثيل لها مع &quot;عباية الأمهات" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <span class="product-cat">حريمي</span><strong class="product-name">تألقي براحة وأناقة لا مثيل لها مع &quot;عباية الأمهات</strong>
+          <span class="product-cat">حريمي</span><strong class="product-name">تألقي براحة وأناقة لا مثيل لها مع &quot;عباية الأمهات</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="تألقي براحة وأناقة لا مثيل لها مع &quot;عباية الأمهات" data-code="1723" data-images="assets/img/products/1723/1.jpg" data-alt="تألقي براحة وأناقة لا مثيل لها مع &quot;عباية الأمهات">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="ترينج قطن مقاسات كبيرة">
@@ -237,7 +238,7 @@
           <img src="assets/img/products/1721/1.jpg" alt="ترينج قطن مقاسات كبيرة" loading="lazy" decoding="async">
         </div><div class="product-thumbs"><button class="product-thumb" type="button" aria-label="ترينج قطن مقاسات كبيرة"><img src="assets/img/products/1721/2.jpg" alt="" loading="lazy" decoding="async"></button></div>
         <div class="product-body">
-          <strong class="product-name">ترينج قطن مقاسات كبيرة</strong>
+          <strong class="product-name">ترينج قطن مقاسات كبيرة</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="ترينج قطن مقاسات كبيرة" data-code="1721" data-images="assets/img/products/1721/1.jpg|assets/img/products/1721/2.jpg" data-alt="ترينج قطن مقاسات كبيرة">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="women" data-name="قميص بيتي أوفر سايز بطبعة كرتونية">
@@ -245,7 +246,7 @@
           <img src="assets/img/products/1720/1.jpg" alt="قميص بيتي أوفر سايز بطبعة كرتونية" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <span class="product-cat">حريمي</span><strong class="product-name">قميص بيتي أوفر سايز بطبعة كرتونية</strong>
+          <span class="product-cat">حريمي</span><strong class="product-name">قميص بيتي أوفر سايز بطبعة كرتونية</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="قميص بيتي أوفر سايز بطبعة كرتونية" data-code="1720" data-images="assets/img/products/1720/1.jpg" data-alt="قميص بيتي أوفر سايز بطبعة كرتونية">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="جددي طاقتك في الصيف بأطقم بيتي مريحة، خفيفة، وألوانها تفتح النفس">
@@ -253,7 +254,7 @@
           <img src="assets/img/products/1719/1.jpg" alt="جددي طاقتك في الصيف بأطقم بيتي مريحة، خفيفة، وألوانها تفتح النفس" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">جددي طاقتك في الصيف بأطقم بيتي مريحة، خفيفة، وألوانها تفتح النفس</strong><p class="product-price"><span class="price-now">150 ج</span></p>
+          <strong class="product-name">جددي طاقتك في الصيف بأطقم بيتي مريحة، خفيفة، وألوانها تفتح النفس</strong><p class="product-price"><span class="price-now">150 ج</span></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="جددي طاقتك في الصيف بأطقم بيتي مريحة، خفيفة، وألوانها تفتح النفس" data-code="1719" data-images="assets/img/products/1719/1.jpg" data-alt="جددي طاقتك في الصيف بأطقم بيتي مريحة، خفيفة، وألوانها تفتح النفس">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="التصميم: كاش صيفي بستايل &quot;هالو كيتي&quot; المرح، يتكون من تيشيرت بنصف كم وجيبة قصيرة متناسقة">
@@ -261,7 +262,7 @@
           <img src="assets/img/products/1718/1.jpg" alt="التصميم: كاش صيفي بستايل &quot;هالو كيتي&quot; المرح، يتكون من تيشيرت بنصف كم وجيبة قصيرة متناسقة" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">التصميم: كاش صيفي بستايل &quot;هالو كيتي&quot; المرح، يتكون من تيشيرت بنصف كم وجيبة قصيرة متناسقة</strong><p class="product-price"><span class="price-now">250 ج</span></p>
+          <strong class="product-name">التصميم: كاش صيفي بستايل &quot;هالو كيتي&quot; المرح، يتكون من تيشيرت بنصف كم وجيبة قصيرة متناسقة</strong><p class="product-price"><span class="price-now">250 ج</span></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="التصميم: كاش صيفي بستايل &quot;هالو كيتي&quot; المرح، يتكون من تيشيرت بنصف كم وجيبة قصيرة متناسقة" data-code="1718" data-images="assets/img/products/1718/1.jpg" data-alt="التصميم: كاش صيفي بستايل &quot;هالو كيتي&quot; المرح، يتكون من تيشيرت بنصف كم وجيبة قصيرة متناسقة">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="women" data-name="تميزي بإطلالة منزلية تجمع بين الفن والراحة! ✨ عبايات بتصاميم عصرية ورسومات فنية مميزة تعكس">
@@ -269,7 +270,7 @@
           <img src="assets/img/products/1717/1.jpg" alt="تميزي بإطلالة منزلية تجمع بين الفن والراحة! ✨ عبايات بتصاميم عصرية ورسومات فنية مميزة تعكس" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <span class="product-cat">حريمي</span><strong class="product-name">تميزي بإطلالة منزلية تجمع بين الفن والراحة! ✨ عبايات بتصاميم عصرية ورسومات فنية مميزة تعكس</strong>
+          <span class="product-cat">حريمي</span><strong class="product-name">تميزي بإطلالة منزلية تجمع بين الفن والراحة! ✨ عبايات بتصاميم عصرية ورسومات فنية مميزة تعكس</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="تميزي بإطلالة منزلية تجمع بين الفن والراحة! ✨ عبايات بتصاميم عصرية ورسومات فنية مميزة تعكس" data-code="1717" data-images="assets/img/products/1717/1.jpg" data-alt="تميزي بإطلالة منزلية تجمع بين الفن والراحة! ✨ عبايات بتصاميم عصرية ورسومات فنية مميزة تعكس">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="كاشات صيفية بخامات مريحة وتصاميم مميزة، الاختيار الأمثل لراحتكِ في البيت">
@@ -277,7 +278,7 @@
           <img src="assets/img/products/1712/1.jpg" alt="كاشات صيفية بخامات مريحة وتصاميم مميزة، الاختيار الأمثل لراحتكِ في البيت" loading="lazy" decoding="async">
         </div><div class="product-thumbs"><button class="product-thumb" type="button" aria-label="كاشات صيفية بخامات مريحة وتصاميم مميزة، الاختيار الأمثل لراحتكِ في البيت"><img src="assets/img/products/1712/2.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="كاشات صيفية بخامات مريحة وتصاميم مميزة، الاختيار الأمثل لراحتكِ في البيت"><img src="assets/img/products/1712/3.jpg" alt="" loading="lazy" decoding="async"></button></div>
         <div class="product-body">
-          <strong class="product-name">كاشات صيفية بخامات مريحة وتصاميم مميزة، الاختيار الأمثل لراحتكِ في البيت</strong>
+          <strong class="product-name">كاشات صيفية بخامات مريحة وتصاميم مميزة، الاختيار الأمثل لراحتكِ في البيت</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="كاشات صيفية بخامات مريحة وتصاميم مميزة، الاختيار الأمثل لراحتكِ في البيت" data-code="1712" data-images="assets/img/products/1712/1.jpg|assets/img/products/1712/2.jpg|assets/img/products/1712/3.jpg" data-alt="كاشات صيفية بخامات مريحة وتصاميم مميزة، الاختيار الأمثل لراحتكِ في البيت">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="women" data-name="بيجامة حريمي صيفي">
@@ -285,7 +286,7 @@
           <img src="assets/img/products/1708/1.jpg" alt="بيجامة حريمي صيفي" loading="lazy" decoding="async">
         </div><div class="product-thumbs"><button class="product-thumb" type="button" aria-label="بيجامة حريمي صيفي"><img src="assets/img/products/1708/2.jpg" alt="" loading="lazy" decoding="async"></button><button class="product-thumb" type="button" aria-label="بيجامة حريمي صيفي"><img src="assets/img/products/1708/3.jpg" alt="" loading="lazy" decoding="async"></button></div>
         <div class="product-body">
-          <span class="product-cat">حريمي</span><strong class="product-name">بيجامة حريمي صيفي</strong>
+          <span class="product-cat">حريمي</span><strong class="product-name">بيجامة حريمي صيفي</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="بيجامة حريمي صيفي" data-code="1708" data-images="assets/img/products/1708/1.jpg|assets/img/products/1708/2.jpg|assets/img/products/1708/3.jpg" data-alt="بيجامة حريمي صيفي">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="طقم بيتي صيفي (بنطلون واسع وتيشيرت)">
@@ -293,7 +294,7 @@
           <img src="assets/img/products/1697/1.jpg" alt="طقم بيتي صيفي (بنطلون واسع وتيشيرت)" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <strong class="product-name">طقم بيتي صيفي (بنطلون واسع وتيشيرت)</strong><p class="product-price"><span class="price-now">350 ج</span></p>
+          <strong class="product-name">طقم بيتي صيفي (بنطلون واسع وتيشيرت)</strong><p class="product-price"><span class="price-now">350 ج</span></p><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="طقم بيتي صيفي (بنطلون واسع وتيشيرت)" data-code="1697" data-images="assets/img/products/1697/1.jpg" data-alt="طقم بيتي صيفي (بنطلون واسع وتيشيرت)">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="" data-name="طقم بيتي صيفي — كود 141-1502">
@@ -301,7 +302,7 @@
           <img src="assets/img/products/1694/1.jpg" alt="طقم بيتي صيفي — كود 141-1502" loading="lazy" decoding="async">
         </div><div class="product-thumbs"><button class="product-thumb" type="button" aria-label="طقم بيتي صيفي — كود 141-1502"><img src="assets/img/products/1694/2.jpg" alt="" loading="lazy" decoding="async"></button></div>
         <div class="product-body">
-          <strong class="product-name">طقم بيتي صيفي — كود <span dir="ltr">141-1502</span></strong>
+          <strong class="product-name">طقم بيتي صيفي — كود <span dir="ltr">141-1502</span></strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="طقم بيتي صيفي — كود 141-1502" data-code="141-1502" data-images="assets/img/products/1694/1.jpg|assets/img/products/1694/2.jpg" data-alt="طقم بيتي صيفي — كود 141-1502">اطلب الآن</button>
         </div>
       </li>
       <li class="product-card" data-cat="women" data-name="بيجامه حريمي  مريحه وعمليه">
@@ -309,7 +310,7 @@
           <img src="assets/img/products/1693/1.jpg" alt="بيجامه حريمي  مريحه وعمليه" loading="lazy" decoding="async">
         </div>
         <div class="product-body">
-          <span class="product-cat">حريمي</span><strong class="product-name">بيجامه حريمي  مريحه وعمليه</strong>
+          <span class="product-cat">حريمي</span><strong class="product-name">بيجامه حريمي  مريحه وعمليه</strong><button class="btn btn-primary btn-sm product-order" type="button" data-order data-product="بيجامه حريمي  مريحه وعمليه" data-code="1693" data-images="assets/img/products/1693/1.jpg" data-alt="بيجامه حريمي  مريحه وعمليه">اطلب الآن</button>
         </div>
       </li>
     </ul>
@@ -317,6 +318,122 @@
     <p class="note">المنتجات والصور مأخوذة من كتالوج الشركة. الأسعار المعروضة هي الأسعار المسجلة وقت تحديث الكتالوج، وقد تتغير. والمتجر الكامل يتم تطويره في مرحلة لاحقة.</p>
   </div>
 </section>
+
+<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title"
+        data-err-name="اكتب الاسم بالكامل (٣ حروف على الأقل)." data-err-phone="اكتب رقم موبايل مصري صحيح، مثل 01012345678."
+        data-err-address="اكتب العنوان بالكامل (١٠ حروف على الأقل)." data-err-qty="الكمية من ١ إلى ٩٩.">
+  <div class="order-panel">
+    <div class="order-head">
+      <h2 class="order-title" id="order-title">طلب منتج</h2>
+      <button type="button" class="order-close" data-order-close aria-label="إغلاق">
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg>
+      </button>
+    </div>
+
+    <form class="order-form" id="order-form" novalidate>
+      <div class="order-body">
+      <div class="order-gallery" data-order-gallery>
+        <div class="order-stage" data-order-stage>
+          <img class="order-image" data-order-image alt="" draggable="false" decoding="async">
+          <button type="button" class="order-nav is-prev" data-order-prev aria-label="الصورة السابقة">
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="order-nav is-next" data-order-next aria-label="الصورة التالية">
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+          </button>
+          <button type="button" class="order-zoom" data-order-zoom aria-label="تكبير الصورة">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/><path d="M11 8.4v5.2M8.4 11h5.2"/></svg>
+          </button>
+          <span class="order-count" data-order-count></span>
+        </div>
+        <div class="order-thumbs" data-order-thumbs role="group" aria-label="صور المنتج"></div>
+      </div>
+
+      <div class="order-product">
+        <span class="order-kicker">المنتج</span>
+        <strong class="order-product-name" data-order-name></strong>
+        <span class="order-product-code">رمز المنتج: <span dir="ltr" data-order-code></span></span>
+      </div>
+      <input type="hidden" name="product" data-order-product value="">
+      <input type="hidden" name="code" data-order-code-input value="">
+
+      <p class="order-preview">نسخة تجريبية: البيانات مش بتتحفظ لحد ما يتم الربط بجدول الطلبات.</p>
+
+      <div class="order-grid">
+        <label class="order-field">
+          <span class="order-label">الاسم بالكامل *</span>
+          <input type="text" name="name" autocomplete="name" data-field="name" placeholder="مثال: محمد أحمد">
+          <span class="order-error" data-error="name" hidden></span>
+        </label>
+
+        <label class="order-field">
+          <span class="order-label">رقم الموبايل *</span>
+          <input type="tel" name="phone" inputmode="tel" autocomplete="tel" dir="ltr" data-field="phone" placeholder="01xxxxxxxxx">
+          <span class="order-error" data-error="phone" hidden></span>
+        </label>
+
+        <label class="order-field">
+          <span class="order-label">رقم واتساب *</span>
+          <input type="tel" name="whatsapp" inputmode="tel" dir="ltr" data-field="whatsapp" placeholder="01xxxxxxxxx">
+          <span class="order-error" data-error="whatsapp" hidden></span>
+        </label>
+
+        <label class="order-field">
+          <span class="order-label">رقم إضافي للاتصال (اختياري)</span>
+          <input type="tel" name="phone2" inputmode="tel" dir="ltr" data-field="phone2" placeholder="01xxxxxxxxx">
+          <span class="order-error" data-error="phone2" hidden></span>
+        </label>
+
+        <label class="order-field order-field-wide">
+          <span class="order-label">العنوان بالكامل *</span>
+          <textarea name="address" rows="2" autocomplete="street-address" data-field="address" placeholder="المحافظة، المدينة، الشارع، رقم العمارة، الدور"></textarea>
+          <span class="order-error" data-error="address" hidden></span>
+        </label>
+
+        <label class="order-field order-field-qty">
+          <span class="order-label">الكمية *</span>
+          <input type="number" name="qty" inputmode="numeric" min="1" max="99" step="1" value="1" data-field="qty">
+          <span class="order-error" data-error="qty" hidden></span>
+        </label>
+
+        <label class="order-field order-field-wide">
+          <span class="order-label">ملاحظات (اختياري)</span>
+          <textarea name="notes" rows="2" data-field="notes" placeholder="أي تفاصيل إضافية عن الطلب"></textarea>
+        </label>
+      </div>
+
+      <p class="order-hint">الحقول المعلّمة بـ * مطلوبة.</p>
+      </div>
+      <div class="order-actions">
+        <button type="submit" class="btn btn-primary order-submit">تأكيد الطلب</button>
+      </div>
+    </form>
+
+    <div class="order-done" id="order-done" hidden>
+      <span class="order-done-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+      </span>
+      <h3 class="order-done-title">تم استلام طلبك</h3>
+      <p class="order-done-body">هنراجع الطلب ونتواصل معاك على رقم الموبايل اللي كتبته.</p>
+      <p class="order-ref">رقم الطلب: <strong dir="ltr" data-order-ref></strong></p>
+      <button type="button" class="btn btn-secondary" data-order-again>طلب منتج تاني</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="order-lightbox" id="order-lightbox" aria-label="صور المنتج">
+  <img data-lightbox-image alt="" draggable="false">
+  <button type="button" class="order-lightbox-close" data-lightbox-close aria-label="إغلاق الصورة المكبرة">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg>
+  </button>
+  <button type="button" class="order-lightbox-nav is-prev" data-lightbox-prev aria-label="الصورة السابقة">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="order-lightbox-nav is-next" data-lightbox-next aria-label="الصورة التالية">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+  </button>
+  <span class="order-lightbox-count" data-lightbox-count></span>
+</dialog>
 
 <section class="cta-strip">
   <div class="container cta-in">
@@ -336,7 +453,7 @@
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand brand-foot" href="index.html">
-        <img src="assets/img/logo-320.png" width="320" height="341" alt="السلام جروب">
+        <img class="logo-light" src="assets/img/logo-320.png" width="320" height="341" alt="السلام جروب"><img class="logo-dark" src="assets/img/logo-night-lockup-320.png" width="320" height="341" alt="السلام جروب">
       </a>
       <p>السلام جروب — متخصصون في تسويق وتجارة الملابس الجاهزة منذ عام 2001.</p>
     </div>

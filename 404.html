@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفحة غير موجودة | السلام جروب</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="/al-salam-group-night/assets/img/favicon.png" type="image/png">
+<script>(function(){try{var m=localStorage.getItem("sg-theme")||"auto";var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(m==="auto")?(d?"dark":"light"):m;var h=document.documentElement;h.setAttribute("data-theme",t);h.setAttribute("data-theme-mode",m);}catch(e){}})();</script>
+<link rel="stylesheet" href="/al-salam-group-night/assets/css/style.css">
+<script>
+/* Old English links (/en/...) go to the matching Arabic page. */
+(function () {
+  var path = location.pathname;
+  var i = path.toLowerCase().indexOf('/en');
+  if (i === -1) return;
+  var rest = path.slice(i + 3).replace(/^\/+/, '').replace(/\.html$/i, '').toLowerCase();
+  var map = { '': 'index.html', 'index': 'index.html', 'about': 'about.html',
+              'branches': 'branches.html', 'careers': 'careers.html',
+              'contact': 'contact.html', 'products': 'products.html' };
+  if (Object.prototype.hasOwnProperty.call(map, rest)) {
+    location.replace(path.slice(0, i + 1) + map[rest] + location.search + location.hash);
+  }
+})();
+</script>
+</head>
+<body class="page-404">
+<main id="main" class="container" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1rem;padding-block:4rem">
+  <h1 style="margin:0">الصفحة مش موجودة</h1>
+  <p style="margin:0;max-width:46ch">الرابط اللي فتحتيه مش موجود على الموقع. تقدرى ترجعى للصفحة الرئيسية أو تتصفحى المنتجات.</p>
+  <p style="margin:0;display:flex;gap:.75rem;flex-wrap:wrap">
+    <a class="btn btn-primary" href="/al-salam-group-night/index.html">الصفحة الرئيسية</a>
+    <a class="btn btn-secondary" href="/al-salam-group-night/products.html">المنتجات</a>
+  </p>
+</main>
+</body>
+</html>
