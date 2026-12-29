@@ -1,8 +1,9 @@
 # السلام جروب — El Salam Group website
 
 Static corporate website for **السلام جروب / El Salam Group**, a garment
-manufacturing and trade company in Alexandria, Egypt. Arabic (RTL) is the
-primary site; an English (LTR) version mirrors it page for page.
+manufacturing and trade company in Alexandria, Egypt. The site is **Arabic-only
+(RTL)**; the earlier English (LTR) pages were permanently removed in the
+approved night build (commit `ee37288`).
 
 The design follows the approved visual direction — **Geometric Platinum &
 Bronze**: warm platinum surfaces, translucent glass panels with thin silver
@@ -18,54 +19,64 @@ Plain **HTML, CSS and JavaScript** — no framework, no bundler, no runtime
 dependencies. The files in the repository root are the site; GitHub Pages (or
 any static host) serves them as they are, with no build step.
 
-- `assets/css/style.css` — one stylesheet for both languages. Layout uses
-  logical properties (`margin-inline`, `inset-inline-start`, …), so the Arabic
-  RTL and English LTR pages share the same rules and `<html dir>` does the
-  flipping.
-- `assets/js/main.js` — mobile drawer, header search panel, product filter and
-  the current year. Everything degrades: with JavaScript off the site still
-  navigates, reads and links out.
-- `src/` — the small generator that keeps the shared furniture in one place.
+- `assets/css/style.css` — stylesheet for the Arabic (RTL) site, including light
+  and dark theme tokens (`html[data-theme="dark"]`). Layout uses logical
+  properties (`margin-inline`, `inset-inline-start`, …).
+- `assets/js/main.js` — mobile drawer, header search panel, product filter,
+  order form/gallery lightbox, theme switcher (`sg-theme`), and current year.
+  Core reading and navigation degrade gracefully with JavaScript off.
+- `assets/js/collage.js` — full-screen zoomable viewer for the journey collage
+  on `about.html`.
+- `src/` — **outdated historical generator** (`build.py` is disabled with an
+  execution guard; do **not** run it).
 
 ## Structure
 
 ```
 .
-├── index.html            الصفحة الرئيسية        (Arabic, RTL)
+├── index.html            الصفحة الرئيسية        (Arabic, RTL — source of truth)
 ├── about.html            عن الشركة
 ├── careers.html          الوظائف
 ├── products.html         المنتجات
 ├── branches.html         الفروع
 ├── contact.html          اتصل بنا
-├── en/                   the same six pages in English (LTR)
+├── 404.html              صفحة غير موجودة
 ├── assets/
 │   ├── css/style.css
-│   ├── js/main.js
-│   └── img/              logo + photography
-├── src/
-│   ├── build.py          renders every page from the shared components
-│   └── content.py        all copy and data, Arabic and English
+│   ├── js/
+│   │   ├── main.js
+│   │   └── collage.js
+│   └── img/              logos (light & night), icons, products, photography
+├── src/                  (historical / outdated — do not run to generate pages)
+│   ├── build.py          disabled with safety guard
+│   ├── content.py        outdated copy (pre-night-build)
+│   ├── hero_scene.py     historical hero SVG generator
+│   └── products.json     imported product records
 ├── robots.txt
 └── README.md
 ```
 
 ## Editing
 
-All wording lives in **`src/content.py`**. Every page is rendered from it, so
-Arabic and English stay in step.
+> **Warning — do not run `src/build.py`.** The generator in `src/` is outdated
+> and disabled with a safety guard because the live site (commit `ee37288`) is
+> the Arabic-only night build (dark theme, night logos, `og-image` / `app-icon`
+> tags, and product order modal/lightbox). Running the old generator would
+> overwrite production HTML and recreate the cancelled `en/` pages. Until `src/`
+> is synchronized with the live site, edit the root HTML, CSS, and JavaScript
+> files directly on a separate branch.
 
-```bash
-# edit src/content.py (or src/build.py for markup)
-python3 src/build.py      # rewrites the 12 HTML files
-```
+The root HTML files (`index.html`, `about.html`, `careers.html`,
+`products.html`, `branches.html`, `contact.html`, `404.html`),
+`assets/css/style.css`, and `assets/js/*.js` are the current source of truth.
 
-`src/build.py` uses the Python standard library only — no `pip install`
-needed. After a change, commit both the source and the regenerated HTML: the
-committed HTML is what gets deployed.
+Historically, copy lived in **`src/content.py`** and pages were rendered by
+`src/build.py` (Python standard library only, now disabled). Do not commit
+regenerated output unless `src/` has been updated and verified against `main`.
 
-Markup, layout components (header, footer, cards, sections) and the icon set
-live in `src/build.py`. Icons are inline SVG, so there is no icon-font
-dependency.
+Historically, markup, layout components (header, footer, cards, sections) and
+the icon set were defined in `src/build.py`. Icons remain inline SVG, so there
+is no icon-font dependency.
 
 ### Local preview
 
@@ -80,7 +91,8 @@ search filter reads its query from the URL.
 ## Design system
 
 One set of colour tokens at the top of `assets/css/style.css` drives the whole
-site, Arabic and English alike. Seven colours, nothing else is introduced:
+site (with a second set of dark-mode overrides scoped to `html[data-theme="dark"]`).
+Seven base colours, nothing else is introduced:
 
 | token | value | role |
 | --- | --- | --- |
@@ -111,8 +123,8 @@ alpha-trimmed; the pixels themselves are untouched. `logo-128.png` (header),
 platinum tile) are plain downscales of that master. The header and footer show
 the full lockup exactly as supplied, scaled to 68px in the header (80px from
 900px up) so it reads large at the trailing edge the way the approved
-reference does; nothing is typeset beside it and the navigation and language
-switch are untouched.
+reference does; nothing is typeset beside it and the navigation is untouched.
+Dark-mode pages swap in the corresponding `logo-night-lockup-*.png` assets.
 
 ### Geometry
 
@@ -142,9 +154,8 @@ width and its hairlines stay exactly one pixel.
   floats in the middle of the wall with nothing behind it but its own soft
   silhouette shadow — no plate, card, tile or backing of any kind — and the
   architecture stays visible around and behind the mark on both sides. The
-  composition is drawn once for Arabic and mirrored with a single
-  `scaleX(-1)` for English, so the wall frames the same side of the frame in
-  both directions.
+  composition is drawn for Arabic (RTL); historically it was mirrored with
+  `scaleX(-1)` for the removed English (LTR) pages.
 - **Section seams** — a shallow tilted ledge with a bronze hairline marks the
   top of the ivory bands, and the page head of the inner pages carries the
   same ledge along its lower seam, on the side away from the heading.
@@ -203,11 +214,14 @@ Nothing on the site presents placeholder data as real, and no contact detail
 is published anywhere: not in the top bar, not in the footer, not in the
 structured data or the meta tags. There is no `tel:` link, no `wa.me` link, no
 map embed and no postal address in the markup. When the company supplies the
-official details, they go into `src/content.py` and the placeholders are
-replaced.
+official details, update the corresponding root HTML files directly on a
+separate branch (do **not** use the outdated `src/content.py` / `src/build.py`
+workflow) and replace the placeholders.
 
-The photographs in `assets/img/` are temporary stand-ins and must be replaced
-with the company's own photography before the site is treated as final.
+Image assets in `assets/img/` include the supplied logo/lockup files, imported
+catalogue product photos under `assets/img/products/`, and general site
+photography. Verify licensing and ownership before replacing or redistributing
+any image asset.
 
 ## Deployment — GitHub Pages
 
@@ -217,9 +231,10 @@ The site is designed for GitHub Pages:
 2. Source: **Deploy from a branch**, branch `main`, folder `/ (root)`
 3. Save; the site is published at `https://<user>.github.io/<repo>/`
 
-Every path in the site is relative (`assets/…`, `en/…`), so it works from a
-repository subpath as well as from a custom domain. No configuration, base URL
-or build step is involved.
+Every path in the main pages is relative (`assets/…`), so they work from a
+repository subpath as well as from a custom domain. `404.html` uses
+`/al-salam-group-website/…` so its styles and links resolve from any missing
+URL depth on GitHub Pages. No configuration or build step is involved.
 
 ## Browser support
 

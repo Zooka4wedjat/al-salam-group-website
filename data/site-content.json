@@ -1,0 +1,592 @@
+{
+  "$schema_version": "1.0.0",
+  "status": "local_phase1_preparation",
+  "language": "ar",
+  "direction": "rtl",
+  "site_settings": {
+    "brand_name": "السلام جروب",
+    "founded_year": 2001,
+    "headquarters": "الإسكندرية",
+    "footer_about": "السلام جروب — متخصصون في تسويق وتجارة الملابس الجاهزة منذ عام 2001.",
+    "footer_contact_title": "بيانات التواصل",
+    "footer_contact_body": "بيانات التواصل الرسمية بتتضاف بعد المراجعة، والموقع مش بينشر أي رقم أو عنوان غير مؤكد.",
+    "footer_contact_link_label": "صفحة التواصل",
+    "footer_contact_link_href": "contact.html",
+    "footer_rights_suffix": "كل الحقوق محفوظة.",
+    "search_placeholder": "دوّر على منتج أو صفحة",
+    "announcement_enabled": false
+  },
+  "announcements": [],
+  "sections": [
+    {
+      "page": "home",
+      "section_id": "hero",
+      "visible": true,
+      "sort_order": 1,
+      "eyebrow": "السلام جروب",
+      "title": "تاريخ طويل... ومستقبل واعد",
+      "subtitle": "مجموعة مصرية في تصنيع وتجارة الملابس الجاهزة، من الإسكندرية. بنكبر سنة عن سنة، وبنشتغل على أساس واحد: منتج يليق بالاسم اللي عليه.",
+      "cta_label": "اعرف عن الشركة",
+      "cta_href": "about.html",
+      "secondary_cta_label": "شوف الفروع",
+      "secondary_cta_href": "branches.html",
+      "status": "published"
+    },
+    {
+      "page": "home",
+      "section_id": "branches_strip",
+      "visible": true,
+      "sort_order": 2,
+      "eyebrow": "الفروع",
+      "title": "الفروع حسب المحافظة",
+      "subtitle": "الفروع بتتعرض حسب المحافظة، والقايمة الرسمية بتتضاف بعد المراجعة.",
+      "cta_label": "صفحة الفروع",
+      "cta_href": "branches.html",
+      "status": "provisional"
+    },
+    {
+      "page": "home",
+      "section_id": "careers_teaser",
+      "visible": true,
+      "sort_order": 3,
+      "eyebrow": "الوظائف",
+      "title": "فرص أونلاين وفرص أوفلاين",
+      "subtitle": "الوظائف عندنا نوعين: فرص أونلاين بتتنفذ من أي مكان، وفرص أوفلاين في الفروع. كل نوع له مسار تقديم لوحده، والاستمارة بتتضاف في المرحلة الجاية.",
+      "cta_label": "صفحة الوظائف",
+      "cta_href": "careers.html",
+      "status": "published"
+    },
+    {
+      "page": "home",
+      "section_id": "products_strip",
+      "visible": true,
+      "sort_order": 4,
+      "eyebrow": "المنتجات",
+      "title": "تشكيلات الملابس الجاهزة",
+      "subtitle": "المتجر جوه موقع السلام جروب نفسه، والتشكيلات والأسعار بتتضاف من كتالوج الشركة بعد المراجعة.",
+      "cta_label": "صفحة المنتجات",
+      "cta_href": "products.html",
+      "status": "published"
+    },
+    {
+      "page": "home",
+      "section_id": "site_cards",
+      "visible": true,
+      "sort_order": 5,
+      "eyebrow": null,
+      "title": "أقسام الموقع",
+      "subtitle": null,
+      "cta_label": "كل الصفحات",
+      "cta_href": "about.html",
+      "status": "published"
+    },
+    {
+      "page": "about",
+      "section_id": "about_intro",
+      "visible": true,
+      "sort_order": 1,
+      "eyebrow": "عن الشركة",
+      "title": "السلام جروب",
+      "subtitle": "متخصصون في تسويق وتجارة الملابس الجاهزة",
+      "status": "published"
+    },
+    {
+      "page": "about",
+      "section_id": "chairman_message",
+      "visible": true,
+      "sort_order": 2,
+      "eyebrow": "كلمة رئيس مجلس الإدارة",
+      "title": "الدكتور محمود سالم",
+      "subtitle": "رئيس مجلس الإدارة",
+      "status": "provisional"
+    },
+    {
+      "page": "about",
+      "section_id": "journey_gallery",
+      "visible": true,
+      "sort_order": 3,
+      "eyebrow": "معرض الصور",
+      "title": "رحلة السلام جروب",
+      "subtitle": "صور قديمة وحديثة من رحلة الشركة، من 2001 لـ 2026. الصور بتتضاف بعد استلامها من الشركة.",
+      "status": "provisional"
+    },
+    {
+      "page": "about",
+      "section_id": "closing_band",
+      "visible": true,
+      "sort_order": 4,
+      "eyebrow": null,
+      "title": "تاريخ طويل... ومستقبل واعد",
+      "subtitle": "السلام جروب – منذ 2001",
+      "status": "published"
+    },
+    {
+      "page": "products",
+      "section_id": "catalog",
+      "visible": true,
+      "sort_order": 1,
+      "eyebrow": null,
+      "title": "المنتجات",
+      "subtitle": "منتجات مختارة من كتالوج السلام جروب، بصورها وبياناتها المتاحة.",
+      "status": "published"
+    },
+    {
+      "page": "careers",
+      "section_id": "careers_hero",
+      "visible": true,
+      "sort_order": 1,
+      "eyebrow": null,
+      "title": "الوظائف",
+      "subtitle": "كن جزءًا من رحلتنا... وشاركنا صناعة المستقبل",
+      "status": "published"
+    },
+    {
+      "page": "careers",
+      "section_id": "careers_tracks",
+      "visible": true,
+      "sort_order": 2,
+      "eyebrow": null,
+      "title": "مسارات التقديم",
+      "subtitle": "اختر المسار المناسب لك، وتعرّف على فرص العمل المتاحة أونلاين أو داخل فروعنا ومخازننا.",
+      "status": "provisional"
+    },
+    {
+      "page": "branches",
+      "section_id": "gov_grid",
+      "visible": true,
+      "sort_order": 1,
+      "eyebrow": null,
+      "title": "الفروع حسب المحافظة",
+      "subtitle": "الفروع بتتعرض حسب المحافظة. البيانات الرسمية بتتضاف بعد المراجعة.",
+      "status": "provisional"
+    },
+    {
+      "page": "contact",
+      "section_id": "contact_channels",
+      "visible": true,
+      "sort_order": 1,
+      "eyebrow": null,
+      "title": "اتصل بنا",
+      "subtitle": "بيانات التواصل الرسمية بتتضاف بعد المراجعة.",
+      "status": "provisional"
+    }
+  ],
+  "copy_blocks": [
+    {
+      "page": "home",
+      "key": "hero_title_line_1",
+      "value": "تاريخ طويل...",
+      "is_placeholder": false
+    },
+    {
+      "page": "home",
+      "key": "hero_title_line_2",
+      "value": "ومستقبل واعد",
+      "is_placeholder": false
+    },
+    {
+      "page": "home",
+      "key": "products_strip_tags",
+      "value": ["رجالي", "حريمي", "أطفال"],
+      "is_placeholder": false
+    },
+    {
+      "page": "about",
+      "key": "provisional_notice",
+      "value": "الحقول المعلَّمة بالخط المتقطع بيانات مبدئية، بانتظار المحتوى الرسمي من الشركة.",
+      "is_placeholder": false
+    },
+    {
+      "page": "about",
+      "key": "intro_body",
+      "value": "منذ عام 2001، ونحن نعمل في السوق المصري، ونواصل رحلتنا نحو النجاح والتطور والانتشار.",
+      "is_placeholder": false
+    },
+    {
+      "page": "about",
+      "key": "intro_since",
+      "value": "السلام جروب – منذ 2001",
+      "is_placeholder": false
+    },
+    {
+      "page": "about",
+      "key": "fact_branches_value",
+      "value": "أكثر من 30",
+      "is_placeholder": false
+    },
+    {
+      "page": "about",
+      "key": "fact_branches_label",
+      "value": "فرعًا في جميع أنحاء الجمهورية",
+      "is_placeholder": false
+    },
+    {
+      "page": "about",
+      "key": "fact_years_value",
+      "value": "26",
+      "is_placeholder": false
+    },
+    {
+      "page": "about",
+      "key": "fact_years_label",
+      "value": "عامًا من النجاح والتميز",
+      "is_placeholder": false
+    },
+    {
+      "page": "about",
+      "key": "chairman_message_body",
+      "value": "نص كلمة رئيس مجلس الإدارة بيتضاف هنا بعد استلامه من الشركة.",
+      "is_placeholder": true
+    },
+    {
+      "page": "about",
+      "key": "chairman_video_caption",
+      "value": "مكان مخصص للفيديو أو الرسالة المصورة",
+      "is_placeholder": true
+    },
+    {
+      "page": "about",
+      "key": "chairman_video_note",
+      "value": "بيتضاف بعد استلام الملف من الشركة.",
+      "is_placeholder": true
+    },
+    {
+      "page": "about",
+      "key": "gallery_year_range",
+      "value": "2001 — 2026",
+      "is_placeholder": false
+    },
+    {
+      "page": "products",
+      "key": "catalog_note",
+      "value": "المنتجات والصور مأخوذة من كتالوج الشركة. الأسعار المعروضة هي الأسعار المسجلة وقت تحديث الكتالوج، وقد تتغير. والمتجر الكامل يتم تطويره في مرحلة لاحقة.",
+      "is_placeholder": false
+    },
+    {
+      "page": "careers",
+      "key": "official_jobs_note",
+      "value": "مفيش وظائف معلنة على الموقع لحد ما توصل القايمة الرسمية من الشركة.",
+      "is_placeholder": true
+    },
+    {
+      "page": "branches",
+      "key": "branches_disclaimer",
+      "value": "من غير خرائط ولا أرقام فروع ولا عناوين تفصيلية لحد ما البيانات الرسمية تتأكد.",
+      "is_placeholder": true
+    },
+    {
+      "page": "contact",
+      "key": "contact_disclaimer",
+      "value": "الموقع مش بينشر أي بيانات تواصل غير مؤكدة، والصفحة دي جاهزة لاستقبال البيانات الرسمية.",
+      "is_placeholder": true
+    }
+  ],
+  "branches": [
+    {
+      "gov_id": "alexandria",
+      "gov_name": "الإسكندرية",
+      "is_placeholder": false,
+      "visible": true,
+      "sort_order": 1,
+      "branches": [
+        {
+          "branch_id": "alex-slot-1",
+          "branch_name": "اسم الفرع",
+          "address": null,
+          "phone": null,
+          "hours": null,
+          "is_placeholder": true,
+          "visible": true,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "gov_id": "gov-placeholder-2",
+      "gov_name": "اسم المحافظة",
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 2,
+      "branches": [
+        {
+          "branch_id": "gov2-slot-1",
+          "branch_name": "اسم الفرع",
+          "address": null,
+          "phone": null,
+          "hours": null,
+          "is_placeholder": true,
+          "visible": true,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "gov_id": "gov-placeholder-3",
+      "gov_name": "اسم المحافظة",
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 3,
+      "branches": [
+        {
+          "branch_id": "gov3-slot-1",
+          "branch_name": "اسم الفرع",
+          "address": null,
+          "phone": null,
+          "hours": null,
+          "is_placeholder": true,
+          "visible": true,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "gov_id": "gov-placeholder-4",
+      "gov_name": "اسم المحافظة",
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 4,
+      "branches": [
+        {
+          "branch_id": "gov4-slot-1",
+          "branch_name": "اسم الفرع",
+          "address": null,
+          "phone": null,
+          "hours": null,
+          "is_placeholder": true,
+          "visible": true,
+          "sort_order": 1
+        }
+      ]
+    }
+  ],
+  "products_source": {
+    "canonical_file": "src/products.json",
+    "note": "Product records are not duplicated here; src/products.json holds the 27 imported product records (IDs, codes, Arabic names, prices, categories, availability, and image paths).",
+    "currency_label": "ج",
+    "sold_out_label": "نفدت الكمية",
+    "order_button_label": "اطلب الآن",
+    "empty_state_label": "مفيش منتجات مطابقة للبحث.",
+    "filters": [
+      { "key": "all", "label": "كل الأقسام", "visible": true, "sort_order": 1 },
+      { "key": "men", "label": "رجالي", "visible": true, "sort_order": 2 },
+      { "key": "women", "label": "حريمي", "visible": true, "sort_order": 3 },
+      { "key": "kids", "label": "أطفال", "visible": false, "sort_order": 4 }
+    ]
+  },
+  "jobs": [
+    {
+      "id": "track-online",
+      "track": "online",
+      "title": "فرص أونلاين",
+      "summary": "العمل عن بُعد من أي مكان، وفق طبيعة المهام المتاحة.",
+      "path_label": "مسار التقديم — أونلاين",
+      "status_note": "الاستمارة بتتضاف في المرحلة الجاية",
+      "apply_url": null,
+      "poster": {
+        "local_path": null,
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "بوستر الفرص الأونلاين بيتضاف هنا",
+        "is_placeholder": true
+      },
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 1
+    },
+    {
+      "id": "track-offline",
+      "track": "offline",
+      "title": "فرص أوفلاين",
+      "summary": "فرص العمل داخل فروع ومخازن السلام جروب.",
+      "path_label": "مسار التقديم — أوفلاين",
+      "status_note": "الاستمارة بتتضاف في المرحلة الجاية",
+      "apply_url": null,
+      "poster": {
+        "local_path": null,
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "بوستر الفرص الأوفلاين بيتضاف هنا",
+        "is_placeholder": true
+      },
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 2
+    }
+  ],
+  "contact_channels": [
+    {
+      "id": "contact-phone",
+      "type": "phone",
+      "label": "تليفون",
+      "value": "الرقم بيتضاف بعد المراجعة",
+      "href": null,
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 1
+    },
+    {
+      "id": "contact-whatsapp",
+      "type": "whatsapp",
+      "label": "واتساب",
+      "value": "الرقم بيتضاف بعد المراجعة",
+      "href": null,
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 2
+    },
+    {
+      "id": "contact-address",
+      "type": "address",
+      "label": "العنوان",
+      "value": "العنوان بيتضاف بعد المراجعة",
+      "href": null,
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 3
+    },
+    {
+      "id": "social-1",
+      "type": "social",
+      "label": "حسابات التواصل",
+      "value": "لينك الحساب بيتضاف",
+      "href": null,
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 4
+    },
+    {
+      "id": "social-2",
+      "type": "social",
+      "label": "حسابات التواصل",
+      "value": "لينك الحساب بيتضاف",
+      "href": null,
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 5
+    },
+    {
+      "id": "social-3",
+      "type": "social",
+      "label": "حسابات التواصل",
+      "value": "لينك الحساب بيتضاف",
+      "href": null,
+      "is_placeholder": true,
+      "visible": true,
+      "sort_order": 6
+    }
+  ],
+  "media_gallery": [
+    {
+      "page": "about",
+      "slot_id": "journey-collage",
+      "caption": "كولاج صور يوثّق محطات رحلة السلام جروب",
+      "media": {
+        "local_path": "assets/img/journey-collage.jpg",
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "كولاج صور يوثّق محطات رحلة السلام جروب",
+        "is_placeholder": false
+      },
+      "visible": true,
+      "sort_order": 1
+    },
+    {
+      "page": "about",
+      "slot_id": "gallery-old-1",
+      "caption": "صورة قديمة",
+      "media": {
+        "local_path": null,
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "صورة قديمة",
+        "is_placeholder": true
+      },
+      "visible": true,
+      "sort_order": 2
+    },
+    {
+      "page": "about",
+      "slot_id": "gallery-old-2",
+      "caption": "صورة قديمة",
+      "media": {
+        "local_path": null,
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "صورة قديمة",
+        "is_placeholder": true
+      },
+      "visible": true,
+      "sort_order": 3
+    },
+    {
+      "page": "about",
+      "slot_id": "gallery-new-1",
+      "caption": "صورة حديثة",
+      "media": {
+        "local_path": null,
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "صورة حديثة",
+        "is_placeholder": true
+      },
+      "visible": true,
+      "sort_order": 4
+    },
+    {
+      "page": "about",
+      "slot_id": "gallery-new-2",
+      "caption": "صورة حديثة",
+      "media": {
+        "local_path": null,
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "صورة حديثة",
+        "is_placeholder": true
+      },
+      "visible": true,
+      "sort_order": 5
+    },
+    {
+      "page": "about",
+      "slot_id": "gallery-new-3",
+      "caption": "صورة حديثة",
+      "media": {
+        "local_path": null,
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "صورة حديثة",
+        "is_placeholder": true
+      },
+      "visible": true,
+      "sort_order": 6
+    },
+    {
+      "page": "about",
+      "slot_id": "gallery-new-4",
+      "caption": "صورة حديثة",
+      "media": {
+        "local_path": null,
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "صورة حديثة",
+        "is_placeholder": true
+      },
+      "visible": true,
+      "sort_order": 7
+    },
+    {
+      "page": "careers",
+      "slot_id": "careers-tree-hero",
+      "caption": "شجرة السلام جروب",
+      "media": {
+        "local_path": "assets/img/salam-tree.jpg",
+        "drive_file_id": null,
+        "published_url": null,
+        "alt": "تصميم شجرة السلام جروب: شعار الشركة في وسط الشجرة، وفروعها بتحمل صور من فرق العمل، وجذورها أيادي متشابكة",
+        "is_placeholder": false
+      },
+      "visible": true,
+      "sort_order": 1
+    }
+  ]
+}

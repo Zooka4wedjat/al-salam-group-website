@@ -1153,6 +1153,16 @@ def write(path, html):
 
 
 def main():
+    sys.stderr.write(
+        "ERROR: src/build.py is outdated and disabled for safety.\n"
+        "The live site (commit ee37288) uses the Arabic-only night build with\n"
+        "dark theme, night logos, og/app icons, and the product order gallery.\n"
+        "Running this script would overwrite production HTML and recreate the\n"
+        "cancelled en/ pages. Edit the root HTML/CSS/JS files directly until\n"
+        "src/build.py is synchronized with the live site.\n"
+    )
+    sys.exit(1)
+
     for file, fn in BUILDERS.items():
         write(file, fn("ar"))
         write("en/" + file, fn("en"))
