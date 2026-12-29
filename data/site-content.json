@@ -1,5 +1,5 @@
 {
-  "$schema_version": "1.0.0",
+  "$schema_version": "1.1.0",
   "status": "local_phase1_preparation",
   "language": "ar",
   "direction": "rtl",
@@ -7,15 +7,94 @@
     "brand_name": "السلام جروب",
     "founded_year": 2001,
     "headquarters": "الإسكندرية",
+    "search_label": "ابحث",
+    "search_placeholder": "دوّر على منتج أو صفحة",
+    "theme_labels": {
+      "auto": "المظهر: حسب إعداد الجهاز",
+      "light": "المظهر: نهاري",
+      "dark": "المظهر: ليلي"
+    },
     "footer_about": "السلام جروب — متخصصون في تسويق وتجارة الملابس الجاهزة منذ عام 2001.",
+    "footer_quick_title": "روابط سريعة",
+    "footer_sections_title": "أقسام الموقع",
     "footer_contact_title": "بيانات التواصل",
     "footer_contact_body": "بيانات التواصل الرسمية بتتضاف بعد المراجعة، والموقع مش بينشر أي رقم أو عنوان غير مؤكد.",
     "footer_contact_link_label": "صفحة التواصل",
     "footer_contact_link_href": "contact.html",
+    "footer_bottom_contact_label": "اتصل بنا",
     "footer_rights_suffix": "كل الحقوق محفوظة.",
-    "search_placeholder": "دوّر على منتج أو صفحة",
-    "announcement_enabled": false
+    "announcement_enabled": false,
+    "nav": [
+      { "key": "home", "label": "الرئيسية", "href": "index.html", "visible": true, "sort_order": 1 },
+      { "key": "about", "label": "عن الشركة", "href": "about.html", "visible": true, "sort_order": 2 },
+      { "key": "careers", "label": "الوظائف", "href": "careers.html", "visible": true, "sort_order": 3 },
+      { "key": "products", "label": "المنتجات", "href": "products.html", "visible": true, "sort_order": 4 },
+      { "key": "branches", "label": "الفروع", "href": "branches.html", "visible": true, "sort_order": 5 },
+      { "key": "contact", "label": "اتصل بنا", "href": "contact.html", "visible": true, "sort_order": 6 }
+    ],
+    "footer_quick_links": [
+      { "label": "الرئيسية", "href": "index.html", "sort_order": 1 },
+      { "label": "عن الشركة", "href": "about.html", "sort_order": 2 },
+      { "label": "الوظائف", "href": "careers.html", "sort_order": 3 }
+    ],
+    "footer_section_links": [
+      { "label": "المنتجات", "href": "products.html", "sort_order": 1 },
+      { "label": "الفروع", "href": "branches.html", "sort_order": 2 },
+      { "label": "اتصل بنا", "href": "contact.html", "sort_order": 3 }
+    ],
+    "shared_cta_strip": {
+      "title": "عايز تعرف أكتر عن السلام جروب؟",
+      "body": "ابدأ من حكاية الشركة، أو شوف الفروع حسب المحافظة.",
+      "primary_label": "حكاية الشركة",
+      "primary_href": "about.html",
+      "secondary_label": "الفروع",
+      "secondary_href": "branches.html"
+    }
   },
+  "pages": [
+    {
+      "page_id": "home",
+      "file": "index.html",
+      "title": "الرئيسية | السلام جروب",
+      "meta_description": "مجموعة مصرية في تصنيع وتجارة الملابس الجاهزة، من الإسكندرية. بنكبر سنة عن سنة، وبنشتغل على أساس واحد: منتج يليق بالاسم اللي عليه.",
+      "breadcrumb_label": "الرئيسية"
+    },
+    {
+      "page_id": "about",
+      "file": "about.html",
+      "title": "عن السلام جروب | السلام جروب",
+      "meta_description": "متخصصون في تسويق وتجارة الملابس الجاهزة",
+      "breadcrumb_label": "عن السلام جروب"
+    },
+    {
+      "page_id": "branches",
+      "file": "branches.html",
+      "title": "الفروع | السلام جروب",
+      "meta_description": "الفروع بتتعرض حسب المحافظة. البيانات الرسمية بتتضاف بعد المراجعة.",
+      "breadcrumb_label": "الفروع"
+    },
+    {
+      "page_id": "careers",
+      "file": "careers.html",
+      "title": "الوظائف | السلام جروب",
+      "meta_description": "اختر المسار المناسب لك، وتعرّف على فرص العمل المتاحة أونلاين أو داخل فروعنا ومخازننا.",
+      "breadcrumb_label": "الوظائف"
+    },
+    {
+      "page_id": "contact",
+      "file": "contact.html",
+      "title": "اتصل بنا | السلام جروب",
+      "meta_description": "بيانات التواصل الرسمية بتتضاف بعد المراجعة.",
+      "breadcrumb_label": "اتصل بنا"
+    },
+    {
+      "page_id": "products",
+      "file": "products.html",
+      "title": "المنتجات | السلام جروب",
+      "meta_description": "منتجات مختارة من كتالوج السلام جروب، بصورها وبياناتها المتاحة.",
+      "breadcrumb_label": "المنتجات"
+    }
+  ],
   "announcements": [],
   "sections": [
     {
@@ -172,115 +251,73 @@
     }
   ],
   "copy_blocks": [
+    { "page": "home", "key": "hero_title_line_1", "value": "تاريخ طويل...", "is_placeholder": false },
+    { "page": "home", "key": "hero_title_line_2", "value": "ومستقبل واعد", "is_placeholder": false },
+    { "page": "home", "key": "careers_online_title", "value": "أونلاين", "is_placeholder": false },
+    { "page": "home", "key": "careers_online_subtitle", "value": "شغل بيتنفذ أونلاين", "is_placeholder": false },
+    { "page": "home", "key": "careers_offline_title", "value": "أوفلاين", "is_placeholder": false },
+    { "page": "home", "key": "careers_offline_subtitle", "value": "شغل في الفروع", "is_placeholder": false },
+    { "page": "home", "key": "products_strip_tags", "value": ["رجالي", "حريمي", "أطفال"], "is_placeholder": false },
+    { "page": "home", "key": "site_cards_more_label", "value": "اعرف أكثر", "is_placeholder": false },
     {
       "page": "home",
-      "key": "hero_title_line_1",
-      "value": "تاريخ طويل...",
+      "key": "site_cards_items",
+      "value": [
+        { "title": "عن الشركة", "subtitle": "الحكاية ورحلة صعود", "href": "about.html" },
+        { "title": "الوظائف", "subtitle": "فرص أونلاين وأوفلاين", "href": "careers.html" },
+        { "title": "المنتجات", "subtitle": "تشكيلات الملابس", "href": "products.html" },
+        { "title": "الفروع", "subtitle": "الانتشار في المحافظات", "href": "branches.html" }
+      ],
       "is_placeholder": false
     },
-    {
-      "page": "home",
-      "key": "hero_title_line_2",
-      "value": "ومستقبل واعد",
-      "is_placeholder": false
-    },
-    {
-      "page": "home",
-      "key": "products_strip_tags",
-      "value": ["رجالي", "حريمي", "أطفال"],
-      "is_placeholder": false
-    },
-    {
-      "page": "about",
-      "key": "provisional_notice",
-      "value": "الحقول المعلَّمة بالخط المتقطع بيانات مبدئية، بانتظار المحتوى الرسمي من الشركة.",
-      "is_placeholder": false
-    },
-    {
-      "page": "about",
-      "key": "intro_body",
-      "value": "منذ عام 2001، ونحن نعمل في السوق المصري، ونواصل رحلتنا نحو النجاح والتطور والانتشار.",
-      "is_placeholder": false
-    },
-    {
-      "page": "about",
-      "key": "intro_since",
-      "value": "السلام جروب – منذ 2001",
-      "is_placeholder": false
-    },
-    {
-      "page": "about",
-      "key": "fact_branches_value",
-      "value": "أكثر من 30",
-      "is_placeholder": false
-    },
-    {
-      "page": "about",
-      "key": "fact_branches_label",
-      "value": "فرعًا في جميع أنحاء الجمهورية",
-      "is_placeholder": false
-    },
-    {
-      "page": "about",
-      "key": "fact_years_value",
-      "value": "26",
-      "is_placeholder": false
-    },
-    {
-      "page": "about",
-      "key": "fact_years_label",
-      "value": "عامًا من النجاح والتميز",
-      "is_placeholder": false
-    },
-    {
-      "page": "about",
-      "key": "chairman_message_body",
-      "value": "نص كلمة رئيس مجلس الإدارة بيتضاف هنا بعد استلامه من الشركة.",
-      "is_placeholder": true
-    },
-    {
-      "page": "about",
-      "key": "chairman_video_caption",
-      "value": "مكان مخصص للفيديو أو الرسالة المصورة",
-      "is_placeholder": true
-    },
-    {
-      "page": "about",
-      "key": "chairman_video_note",
-      "value": "بيتضاف بعد استلام الملف من الشركة.",
-      "is_placeholder": true
-    },
-    {
-      "page": "about",
-      "key": "gallery_year_range",
-      "value": "2001 — 2026",
-      "is_placeholder": false
-    },
-    {
-      "page": "products",
-      "key": "catalog_note",
-      "value": "المنتجات والصور مأخوذة من كتالوج الشركة. الأسعار المعروضة هي الأسعار المسجلة وقت تحديث الكتالوج، وقد تتغير. والمتجر الكامل يتم تطويره في مرحلة لاحقة.",
-      "is_placeholder": false
-    },
-    {
-      "page": "careers",
-      "key": "official_jobs_note",
-      "value": "مفيش وظائف معلنة على الموقع لحد ما توصل القايمة الرسمية من الشركة.",
-      "is_placeholder": true
-    },
-    {
-      "page": "branches",
-      "key": "branches_disclaimer",
-      "value": "من غير خرائط ولا أرقام فروع ولا عناوين تفصيلية لحد ما البيانات الرسمية تتأكد.",
-      "is_placeholder": true
-    },
-    {
-      "page": "contact",
-      "key": "contact_disclaimer",
-      "value": "الموقع مش بينشر أي بيانات تواصل غير مؤكدة، والصفحة دي جاهزة لاستقبال البيانات الرسمية.",
-      "is_placeholder": true
-    }
+    { "page": "shared", "key": "provisional_notice", "value": "الحقول المعلَّمة بالخط المتقطع بيانات مبدئية، بانتظار المحتوى الرسمي من الشركة.", "is_placeholder": false },
+    { "page": "about", "key": "intro_body", "value": "منذ عام 2001، ونحن نعمل في السوق المصري، ونواصل رحلتنا نحو النجاح والتطور والانتشار.", "is_placeholder": false },
+    { "page": "about", "key": "intro_since", "value": "السلام جروب – منذ 2001", "is_placeholder": false },
+    { "page": "about", "key": "fact_branches_value", "value": "أكثر من 30", "is_placeholder": false },
+    { "page": "about", "key": "fact_branches_label", "value": "فرعًا في جميع أنحاء الجمهورية", "is_placeholder": false },
+    { "page": "about", "key": "fact_years_value", "value": "26", "is_placeholder": false },
+    { "page": "about", "key": "fact_years_label", "value": "عامًا من النجاح والتميز", "is_placeholder": false },
+    { "page": "about", "key": "chairman_message_body", "value": "نص كلمة رئيس مجلس الإدارة بيتضاف هنا بعد استلامه من الشركة.", "is_placeholder": true },
+    { "page": "about", "key": "chairman_video_caption", "value": "مكان مخصص للفيديو أو الرسالة المصورة", "is_placeholder": true },
+    { "page": "about", "key": "chairman_video_note", "value": "بيتضاف بعد استلام الملف من الشركة.", "is_placeholder": true },
+    { "page": "about", "key": "gallery_slot_note", "value": "الصورة بتتضاف", "is_placeholder": true },
+    { "page": "about", "key": "gallery_year_range", "value": "2001 — 2026", "is_placeholder": false },
+    { "page": "products", "key": "catalog_note", "value": "المنتجات والصور مأخوذة من كتالوج الشركة. الأسعار المعروضة هي الأسعار المسجلة وقت تحديث الكتالوج، وقد تتغير. والمتجر الكامل يتم تطويره في مرحلة لاحقة.", "is_placeholder": false },
+    { "page": "careers", "key": "official_jobs_note", "value": "مفيش وظائف معلنة على الموقع لحد ما توصل القايمة الرسمية من الشركة.", "is_placeholder": true },
+    { "page": "branches", "key": "branches_disclaimer", "value": "من غير خرائط ولا أرقام فروع ولا عناوين تفصيلية لحد ما البيانات الرسمية تتأكد.", "is_placeholder": true },
+    { "page": "contact", "key": "social_section_title", "value": "حسابات التواصل", "is_placeholder": false },
+    { "page": "contact", "key": "contact_disclaimer", "value": "الموقع مش بينشر أي بيانات تواصل غير مؤكدة، والصفحة دي جاهزة لاستقبال البيانات الرسمية.", "is_placeholder": true }
   ],
+  "order_form": {
+    "dialog_title": "طلب منتج",
+    "product_kicker": "المنتج",
+    "product_code_prefix": "رمز المنتج:",
+    "preview_notice": "نسخة تجريبية: البيانات مش بتتحفظ لحد ما يتم الربط بجدول الطلبات.",
+    "preview_notice_is_placeholder": true,
+    "required_hint": "الحقول المعلّمة بـ * مطلوبة.",
+    "submit_label": "تأكيد الطلب",
+    "fields": [
+      { "name": "name", "label": "الاسم بالكامل *", "placeholder": "مثال: محمد أحمد", "required": true },
+      { "name": "phone", "label": "رقم الموبايل *", "placeholder": "01xxxxxxxxx", "required": true },
+      { "name": "whatsapp", "label": "رقم واتساب *", "placeholder": "01xxxxxxxxx", "required": true },
+      { "name": "phone2", "label": "رقم إضافي للاتصال (اختياري)", "placeholder": "01xxxxxxxxx", "required": false },
+      { "name": "address", "label": "العنوان بالكامل *", "placeholder": "المحافظة، المدينة، الشارع، رقم العمارة، الدور", "required": true },
+      { "name": "qty", "label": "الكمية *", "placeholder": null, "required": true },
+      { "name": "notes", "label": "ملاحظات (اختياري)", "placeholder": "أي تفاصيل إضافية عن الطلب", "required": false }
+    ],
+    "validation_errors": {
+      "name": "اكتب الاسم بالكامل (٣ حروف على الأقل).",
+      "phone": "اكتب رقم موبايل مصري صحيح، مثل 01012345678.",
+      "address": "اكتب العنوان بالكامل (١٠ حروف على الأقل).",
+      "qty": "الكمية من ١ إلى ٩٩."
+    },
+    "confirmation": {
+      "title": "تم استلام طلبك",
+      "body": "هنراجع الطلب ونتواصل معاك على رقم الموبايل اللي كتبته.",
+      "ref_prefix": "رقم الطلب:",
+      "again_label": "طلب منتج تاني"
+    }
+  },
   "branches": [
     {
       "gov_id": "alexandria",
@@ -361,7 +398,7 @@
   ],
   "products_source": {
     "canonical_file": "src/products.json",
-    "note": "Product records are not duplicated here; src/products.json holds the 27 imported product records (IDs, codes, Arabic names, prices, categories, availability, and image paths).",
+    "note": "Product records are not duplicated here; src/products.json holds the 27 imported product records.",
     "currency_label": "ج",
     "sold_out_label": "نفدت الكمية",
     "order_button_label": "اطلب الآن",
