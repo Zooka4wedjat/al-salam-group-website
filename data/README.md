@@ -22,7 +22,7 @@ Google Sheets + Apps Script + Google Drive CMS.
 - `site_settings` — Brand metadata, search/theme labels, navigation (`nav`), footer copy/links, `shared_cta_strip`, and `announcement_enabled` toggle.
 - `pages` — Page-level `<title>`, `<meta name="description">`, and `breadcrumb_label` for all 6 pages.
 - `announcements` — Optional announcement banners (currently `[]`).
-- `sections` — Page sections (`page`, `section_id`, `visible`, `sort_order`, `eyebrow`, `title`, `subtitle`, `cta_label`, `cta_href`, `status`).
+- `sections` — Page sections (`page`, `section_id`, `visible`, `sort_order`, `eyebrow`, `title`, `subtitle`, `intro`, `cta_label`, `cta_href`, `status`).
 - `copy_blocks` — Granular editable text blocks keyed by `(page, key)` with `is_placeholder`.
 - `order_form` — Order dialog title, preview notice, field labels/placeholders, validation error messages, and confirmation copy.
 - `branches` — Governorates and nested branch slots (`gov_id`, `gov_name`, `is_placeholder`, `visible`, `sort_order`, `branches[]`). Note: Alexandria (`alexandria`) is confirmed as a governorate (`is_placeholder: false`), while its unconfirmed `"اسم الفرع"` slot remains `is_placeholder: true`.
@@ -76,6 +76,8 @@ Every editable image slot in `data/site-content.json` uses a consistent media re
 - `local_path`: Existing relative path inside `assets/img/` (preserved unchanged in Phase 1).
 - `drive_file_id`: Reserved for the Google Drive file ID once uploaded in Phase 2+.
 - `published_url`: Reserved for the published image URL resolved at runtime.
+- `alt`: Image accessibility alt text (`null` when no `<img>` is rendered yet).
+- `placeholder_text` *(optional)*: Visible placeholder text shown in empty media/poster slots when `local_path` is `null` and no `<img>` is rendered yet (`jobs[].poster`, `media_gallery[]` placeholder slots).
 - **Future Upload Workflow (Phase 2+):** An authenticated admin uploads/replaces an image in the admin dashboard → Apps Script saves it to Google Drive, sets view-only link sharing, records `drive_file_id` + `published_url` in the Sheet, and keeps `local_path` as fallback.
 
 ---
@@ -110,7 +112,7 @@ Authentication is **not** implemented in Phase 1. In Phase 2+, Apps Script will 
 | `site_settings` | `site_settings` | `key`, `value`, `note` |
 | `pages[]` | `pages` | `page_id`, `file`, `title`, `meta_description`, `breadcrumb_label` |
 | `announcements[]` | `announcements` | `id`, `text`, `link_label`, `link_href`, `visible`, `sort_order`, `starts_at`, `ends_at` |
-| `sections[]` | `sections` | `page`, `section_id`, `visible`, `sort_order`, `eyebrow`, `title`, `subtitle`, `cta_label`, `cta_href`, `secondary_cta_label`, `secondary_cta_href`, `status` |
+| `sections[]` | `sections` | `page`, `section_id`, `visible`, `sort_order`, `eyebrow`, `title`, `subtitle`, `intro`, `cta_label`, `cta_href`, `secondary_cta_label`, `secondary_cta_href`, `status` |
 | `copy_blocks[]` | `copy_blocks` | `page`, `key`, `value`, `is_placeholder` |
 | `order_form` | `order_form` | `group`, `key`, `label`, `placeholder`, `required`, `value` |
 | `branches[]` | `branches` | `gov_id`, `gov_name`, `gov_is_placeholder`, `branch_id`, `branch_name`, `address`, `phone`, `hours`, `is_placeholder`, `visible`, `sort_order` |
@@ -118,7 +120,7 @@ Authentication is **not** implemented in Phase 1. In Phase 2+, Apps Script will 
 | `src/products.json` (`products[]`) | `products` | **Existing:** `id`, `channel`, `message_id`, `folded_message_ids`, `post_date`, `post_date_eet`, `url`, `name`, `description`, `description_visible`, `images`, `price`, `price_old`, `price_note`, `price_source` *(optional, 3/27)*, `categories`, `availability`, `currency`, `name_original`, `name_ar`, `name_en` · **Future CMS:** `drive_file_ids`, `published_urls`, `visible`, `sort_order` |
 | `jobs[]` | `jobs` | `id`, `track`, `title`, `summary`, `path_label`, `status_note`, `apply_url`, `poster_local_path`, `poster_drive_file_id`, `poster_published_url`, `poster_alt`, `poster_placeholder_text`, `is_placeholder`, `visible`, `sort_order` |
 | `contact_channels[]` | `contact_channels` | `id`, `type`, `label`, `value`, `href`, `is_placeholder`, `visible`, `sort_order` |
-| `media_gallery[]` | `media_gallery` | `page`, `slot_id`, `caption`, `local_path`, `drive_file_id`, `published_url`, `alt`, `is_placeholder`, `visible`, `sort_order` |
+| `media_gallery[]` | `media_gallery` | `page`, `slot_id`, `caption`, `internal_label`, `local_path`, `drive_file_id`, `published_url`, `alt`, `placeholder_text`, `is_placeholder`, `visible`, `sort_order` |
 
 ---
 

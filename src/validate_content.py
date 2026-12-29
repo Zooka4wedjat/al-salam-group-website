@@ -5,17 +5,20 @@
 Checks:
 1. data/site-content.json and src/products.json parse as valid UTF-8 JSON.
 2. Duplicate (page, section_id) and (page, key) detection (reported independently).
-3. Placeholder flags & statuses vs. placeholder markers (including بيتضاف / بتتضاف),
-   with explicit handling for explanatory meta-notices (shared.provisional_notice).
+3. Recursive placeholder integrity across all user-facing CMS fields (with narrow
+   allowlisting for explanatory meta-notices such as shared.provisional_notice)
+   and accurate placeholder-only string classification.
 4. Existence of all referenced local media files.
-5. Section-scoped consistency between data/README.md (Sections 3 & 7) and src/products.json,
-   verifying root keys, item keys (required vs. optional), and absence of future CMS fields.
-6. Page-scoped exact HTML coverage across the 6 live HTML pages (excluding #products-grid),
-   including user-facing attributes and balanced parser state verification.
+5. Subsection-scoped consistency between data/README.md (Sections 3 & 7) and
+   src/products.json: Root keys, Existing item keys (with per-field optionality),
+   and Future CMS fields validated independently.
+6. Tag-aware HTML parser state and page-scoped exact HTML coverage across the
+   6 live HTML pages (excluding #products-grid), including user-facing attributes.
 """
 
 import json
 import os
+import re
 import sys
 from html.parser import HTMLParser
 
@@ -76,7 +79,8 @@ STATIC_STRUCTURAL = frozenset({
 METADATA_KEYS = frozenset({
     "$schema_version", "status", "language", "direction",
     "href", "primary_href", "secondary_href", "cta_href", "secondary_cta_href",
-    "apply_url", "id", "page_id", "section_id", "branch_id", "gov_id", "slot_id",
+    "footer_contact_link_href", "apply_url",
+    "id", "page_id", "section_id", "branch_id", "gov_id", "slot_id",
     "key", "file", "page", "track", "type", "local_path", "drive_file_id",
     "published_url", "canonical_file", "note", "internal_label",
 })
@@ -88,29 +92,51 @@ def norm(s):
     return " ".join(s.split()).strip()
 
 
+def is_metadata_key(key, path=""):
+    if key in METADATA_KEYS or key.endswith(("_href", "_url")):
+        return True
+    if key == "name" and ".fields[" in path:
+        return True
+    if key == "future_ui_labels":
+        return True
+    return False
+
+
 class PageTextExtractor(HTMLParser):
-    """Extract visible text and user-facing attributes, skipping scripts/styles/SVGs and #products-grid."""
+    """Extract visible text and user-facing attributes using a tag-aware stack."""
 
     def __init__(self):
         super().__init__()
-        self.skip_depth = 0
-        self.grid_depth = 0
+        self.stack = []  # list of (tag, is_grid_root, is_skip_tag)
+        self.parser_errors = []
         self.items = []  # list of (source, value)
+
+    @property
+    def grid_depth(self):
+        return sum(1 for _, is_grid, _ in self.stack if is_grid)
+
+    @property
+    def skip_depth(self):
+        return sum(1 for _, _, is_skip in self.stack if is_skip)
+
+    @property
+    def in_grid(self):
+        return any(is_grid for _, is_grid, _ in self.stack)
+
+    @property
+    def in_skip(self):
+        return any(is_skip for _, _, is_skip in self.stack)
 
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
         is_void = tag in VOID_ELEMENTS
+        is_grid_root = d.get("id") == "products-grid"
+        is_skip_tag = tag in ("script", "style", "svg")
 
-        if tag in ("script", "style", "svg"):
-            if not is_void:
-                self.skip_depth += 1
-        elif d.get("id") == "products-grid":
-            if not is_void:
-                self.grid_depth += 1
-        elif self.grid_depth > 0 and not is_void:
-            self.grid_depth += 1
+        if not is_void:
+            self.stack.append((tag, is_grid_root, is_skip_tag))
 
-        if self.skip_depth == 0 and self.grid_depth == 0:
+        if not self.in_skip and not self.in_grid:
             for attr in (
                 "aria-label",
                 "title",
@@ -142,16 +168,27 @@ class PageTextExtractor(HTMLParser):
     def handle_endtag(self, tag):
         if tag in VOID_ELEMENTS:
             return
-        if tag in ("script", "style", "svg") and self.skip_depth > 0:
-            self.skip_depth -= 1
-        elif self.grid_depth > 0:
-            self.grid_depth -= 1
+        if not self.stack:
+            self.parser_errors.append(f"Unmatched closing tag </{tag}> with empty element stack")
+            return
+        if self.stack[-1][0] != tag:
+            self.parser_errors.append(
+                f"Mismatched closing tag </{tag}>; expected </{self.stack[-1][0]}>"
+            )
+            return
+        self.stack.pop()
 
     def handle_data(self, data):
-        if self.skip_depth == 0 and self.grid_depth == 0:
+        if not self.in_skip and not self.in_grid:
             text = norm(data)
             if text:
                 self.items.append(("text", text))
+
+    def close(self):
+        super().close()
+        if self.stack:
+            unclosed = [t for t, _, _ in self.stack]
+            self.parser_errors.append(f"Unclosed element(s) at EOF: {unclosed}")
 
 
 def collect_user_strings(obj, out, path=""):
@@ -165,41 +202,80 @@ def collect_user_strings(obj, out, path=""):
             collect_user_strings(item, out, f"{path}[{i}]")
     elif isinstance(obj, dict):
         for k, val in obj.items():
-            if k in METADATA_KEYS:
-                continue
-            if k == "name" and ".fields[" in path:
-                continue
-            if k == "future_ui_labels":
+            if is_metadata_key(k, path):
                 continue
             collect_user_strings(val, out, f"{path}.{k}" if path else k)
 
 
+def find_marker_matches(obj, path=""):
+    """Recursively find all user-facing strings containing any placeholder marker."""
+    hits = []
+    if isinstance(obj, str):
+        matched = [m for m in PLACEHOLDER_MARKERS if m in obj]
+        if matched:
+            hits.append((path, obj, matched))
+    elif isinstance(obj, list):
+        for i, item in enumerate(obj):
+            hits.extend(find_marker_matches(item, f"{path}[{i}]"))
+    elif isinstance(obj, dict):
+        for k, val in obj.items():
+            if is_metadata_key(k, path):
+                continue
+            hits.extend(find_marker_matches(val, f"{path}.{k}" if path else k))
+    return hits
+
+
 def collect_placeholder_strings(sc):
+    """Collect ONLY genuine placeholder values and explicitly provisional/pending strings."""
     ph = set()
+
     for sec in sc.get("sections", []):
         if sec.get("status") == "provisional":
-            collect_user_strings(sec, ph, "sections")
+            for _, text, _ in find_marker_matches(sec, "sections"):
+                ph.add(norm(text))
+
     for blk in sc.get("copy_blocks", []):
+        if (blk.get("page"), blk.get("key")) in EXPLANATORY_NOTICE_KEYS:
+            continue
         if blk.get("is_placeholder"):
             collect_user_strings(blk.get("value"), ph, "copy_blocks")
+
     for gov in sc.get("branches", []):
-        if gov.get("is_placeholder"):
-            ph.add(norm(gov.get("gov_name", "")))
+        if gov.get("is_placeholder") and gov.get("gov_name"):
+            ph.add(norm(gov["gov_name"]))
         for br in gov.get("branches", []):
             if br.get("is_placeholder"):
-                ph.add(norm(br.get("branch_name", "")))
+                for f in ("branch_name", "address", "phone", "hours"):
+                    if br.get(f):
+                        ph.add(norm(br[f]))
+
     for job in sc.get("jobs", []):
         if job.get("is_placeholder"):
-            collect_user_strings(job, ph, "jobs")
+            for _, text, _ in find_marker_matches(job, "jobs"):
+                ph.add(norm(text))
+        poster = job.get("poster") or {}
+        if poster.get("is_placeholder"):
+            for f in ("placeholder_text", "alt"):
+                if poster.get(f):
+                    ph.add(norm(poster[f]))
+
     for ch in sc.get("contact_channels", []):
-        if ch.get("is_placeholder"):
-            collect_user_strings(ch, ph, "contact_channels")
+        if ch.get("is_placeholder") and ch.get("value"):
+            ph.add(norm(ch["value"]))
+
     for mg in sc.get("media_gallery", []):
         m = mg.get("media") or {}
         if m.get("is_placeholder"):
-            collect_user_strings(mg, ph, "media_gallery")
-    if sc.get("order_form", {}).get("preview_notice_is_placeholder"):
-        ph.add(norm(sc["order_form"]["preview_notice"]))
+            for f in ("placeholder_text", "alt"):
+                if m.get(f):
+                    ph.add(norm(m[f]))
+            if mg.get("caption"):
+                ph.add(norm(mg["caption"]))
+
+    of = sc.get("order_form", {})
+    if of.get("preview_notice_is_placeholder") and of.get("preview_notice"):
+        ph.add(norm(of["preview_notice"]))
+
     return {s for s in ph if s}
 
 
@@ -209,6 +285,9 @@ def build_page_cms_strings(sc, page_file):
     scoped = set()
 
     collect_user_strings(sc.get("site_settings", {}), scoped, "site_settings")
+    for ann in sc.get("announcements", []):
+        if ann.get("visible", True):
+            collect_user_strings(ann, scoped, "announcements")
     for blk in sc.get("copy_blocks", []):
         if blk.get("page") in ("shared", page_id):
             collect_user_strings(blk.get("value"), scoped, f"copy_blocks[{blk.get('key')}]")
@@ -248,7 +327,7 @@ def build_page_cms_strings(sc, page_file):
 
 
 def extract_readme_product_sections(readme):
-    """Return Section 3 text and the products row from Section 7."""
+    """Split README Section 3 & Section 7 into Root, Existing, and Future subsections."""
     s3_marker = "## 3. Canonical Product Catalog"
     s4_marker = "## 4. Media Reference"
     s7_marker = "## 7. Google Sheets Field Mapping"
@@ -258,23 +337,249 @@ def extract_readme_product_sections(readme):
     if s3_marker in readme and s4_marker in readme:
         sec3 = readme[readme.index(s3_marker):readme.index(s4_marker)]
 
-    sec7_products_row = ""
+    root_marker = "- **Root keys:**"
+    existing_marker = "- **Existing product record fields"
+    future_marker = "- **Future CMS fields"
+
+    sec3_root = ""
+    sec3_existing = ""
+    sec3_future = ""
+    if root_marker in sec3 and existing_marker in sec3:
+        sec3_root = sec3[sec3.index(root_marker):sec3.index(existing_marker)]
+    if existing_marker in sec3 and future_marker in sec3:
+        sec3_existing = sec3[sec3.index(existing_marker):sec3.index(future_marker)]
+    if future_marker in sec3:
+        sec3_future = sec3[sec3.index(future_marker):]
+
+    sec7_section = ""
+    sec7_products_existing = ""
+    sec7_products_future = ""
     if s7_marker in readme:
         s7_end = readme.index(s8_marker) if s8_marker in readme else len(readme)
-        for line in readme[readme.index(s7_marker):s7_end].splitlines():
+        sec7_section = readme[readme.index(s7_marker):s7_end]
+        for line in sec7_section.splitlines():
             if "`src/products.json`" in line:
-                sec7_products_row = line
+                if "**Existing:**" in line and "**Future CMS:**" in line:
+                    ex_part = line[line.index("**Existing:**"):line.index("**Future CMS:**")]
+                    fu_part = line[line.index("**Future CMS:**"):]
+                    sec7_products_existing = ex_part
+                    sec7_products_future = fu_part
                 break
 
-    return sec3, sec7_products_row
+    return {
+        "sec3_root": sec3_root,
+        "sec3_existing": sec3_existing,
+        "sec3_future": sec3_future,
+        "sec7_section": sec7_section,
+        "sec7_products_existing": sec7_products_existing,
+        "sec7_products_future": sec7_products_future,
+    }
+
+
+def validate_placeholder_integrity(sc):
+    """Scan all user-facing CMS fields recursively for placeholder markers and flag consistency."""
+    errors = []
+    warnings = []
+    ph_records = []
+    explanatory_notices = []
+
+    for sec in sc.get("sections", []):
+        sec_path = f"sections[{sec.get('page')}.{sec.get('section_id')}]"
+        hits = find_marker_matches(sec, sec_path)
+        if hits and sec.get("status") != "provisional":
+            markers = sorted({m for _, _, ms in hits for m in ms})
+            errors.append(f"{sec_path} contains placeholder/pending wording ({markers}) but status={sec.get('status')!r}")
+        if sec.get("status") == "provisional":
+            ph_records.append(("provisional_section", sec_path))
+
+    for blk in sc.get("copy_blocks", []):
+        bkey = (blk.get("page"), blk.get("key"))
+        bpath = f"copy_blocks[{blk.get('page')}.{blk.get('key')}]"
+        hits = find_marker_matches(blk.get("value"), bpath)
+        if bkey in EXPLANATORY_NOTICE_KEYS:
+            if blk.get("is_placeholder"):
+                errors.append(f"{bpath} is an explanatory notice and should have is_placeholder=false")
+            else:
+                explanatory_notices.append(bpath)
+        elif hits and not blk.get("is_placeholder"):
+            markers = sorted({m for _, _, ms in hits for m in ms})
+            errors.append(f"{bpath} contains placeholder marker(s) {markers} but is_placeholder=false")
+        if blk.get("is_placeholder"):
+            ph_records.append(("copy_block", bpath))
+
+    for gov in sc.get("branches", []):
+        gpath = f"branches[{gov.get('gov_id')}]"
+        gov_hits = find_marker_matches(gov.get("gov_name") or "", f"{gpath}.gov_name")
+        if gov_hits and not gov.get("is_placeholder"):
+            markers = sorted({m for _, _, ms in gov_hits for m in ms})
+            errors.append(f"{gpath} contains placeholder marker(s) {markers} but is_placeholder=false")
+        if gov.get("is_placeholder"):
+            ph_records.append(("branch_gov", gpath))
+        for br in gov.get("branches", []):
+            bpath = f"{gpath}.{br.get('branch_id')}"
+            br_hits = find_marker_matches(br, bpath)
+            if br_hits and not br.get("is_placeholder"):
+                markers = sorted({m for _, _, ms in br_hits for m in ms})
+                fields = sorted({p for p, _, _ in br_hits})
+                errors.append(f"{bpath} ({fields}) contains placeholder marker(s) {markers} but is_placeholder=false")
+            if br.get("is_placeholder"):
+                ph_records.append(("branch_slot", bpath))
+
+    for job in sc.get("jobs", []):
+        jpath = f"jobs[{job.get('id')}]"
+        job_copy = {k: v for k, v in job.items() if k != "poster"}
+        job_hits = find_marker_matches(job_copy, jpath)
+        if job_hits and not job.get("is_placeholder"):
+            markers = sorted({m for _, _, ms in job_hits for m in ms})
+            errors.append(f"{jpath} contains placeholder marker(s) {markers} but is_placeholder=false")
+        if job.get("is_placeholder"):
+            ph_records.append(("job", jpath))
+        poster = job.get("poster") or {}
+        poster_hits = find_marker_matches(poster, f"{jpath}.poster")
+        if poster_hits and not poster.get("is_placeholder"):
+            markers = sorted({m for _, _, ms in poster_hits for m in ms})
+            errors.append(f"{jpath}.poster contains placeholder marker(s) {markers} but is_placeholder=false")
+        if poster.get("is_placeholder"):
+            ph_records.append(("job_poster", f"{jpath}.poster"))
+
+    for ch in sc.get("contact_channels", []):
+        cpath = f"contact_channels[{ch.get('id')}]"
+        ch_hits = find_marker_matches(ch, cpath)
+        if ch_hits and not ch.get("is_placeholder"):
+            markers = sorted({m for _, _, ms in ch_hits for m in ms})
+            errors.append(f"{cpath} contains placeholder marker(s) {markers} but is_placeholder=false")
+        if ch.get("is_placeholder"):
+            ph_records.append(("contact_channel", cpath))
+
+    for mg in sc.get("media_gallery", []):
+        mpath = f"media_gallery[{mg.get('slot_id')}]"
+        m = mg.get("media") or {}
+        mg_hits = find_marker_matches(mg, mpath)
+        if mg_hits and not m.get("is_placeholder"):
+            markers = sorted({m_k for _, _, ms in mg_hits for m_k in ms})
+            errors.append(f"{mpath} contains placeholder marker(s) {markers} but media.is_placeholder=false")
+        if m.get("is_placeholder"):
+            ph_records.append(("media_slot", mpath))
+
+    of = sc.get("order_form", {})
+    pn_hits = find_marker_matches(of.get("preview_notice") or "", "order_form.preview_notice")
+    if pn_hits and not of.get("preview_notice_is_placeholder"):
+        markers = sorted({m for _, _, ms in pn_hits for m in ms})
+        errors.append(f"order_form.preview_notice contains placeholder marker(s) {markers} but preview_notice_is_placeholder=false")
+    if of.get("preview_notice_is_placeholder"):
+        ph_records.append(("order_preview_notice", "order_form.preview_notice"))
+    other_of = {k: v for k, v in of.items() if k != "preview_notice"}
+    for p, _, ms in find_marker_matches(other_of, "order_form"):
+        errors.append(f"{p} contains unflagged placeholder marker(s) {ms}")
+
+    ps = sc.get("products_source", {})
+    for p, _, ms in find_marker_matches(ps, "products_source"):
+        errors.append(f"{p} contains unflagged placeholder marker(s) {ms}")
+
+    for idx, ann in enumerate(sc.get("announcements", [])):
+        apath = f"announcements[{idx}]"
+        ann_hits = find_marker_matches(ann, apath)
+        if ann_hits and not ann.get("is_placeholder"):
+            markers = sorted({m for _, _, ms in ann_hits for m in ms})
+            errors.append(f"{apath} contains placeholder marker(s) {markers} but is_placeholder=false")
+        if ann.get("is_placeholder"):
+            ph_records.append(("announcement", apath))
+
+    for p, _, ms in find_marker_matches(sc.get("site_settings", {}), "site_settings"):
+        warnings.append(f"{p} contains pending-review wording (matched marker(s): {ms})")
+    for pg in sc.get("pages", []):
+        ppath = f"pages[{pg.get('page_id')}]"
+        for p, _, ms in find_marker_matches(pg, ppath):
+            warnings.append(f"{p} contains pending-review wording (matched marker(s): {ms})")
+
+    return errors, warnings, ph_records, explanatory_notices
+
+
+def validate_product_documentation(pr, readme):
+    """Independently validate README Root, Existing Item, Optionality, and Future CMS sections."""
+    errors = []
+    if "products" not in pr or not isinstance(pr.get("products"), list):
+        errors.append("src/products.json root must contain a 'products' list")
+
+    sec = extract_readme_product_sections(readme)
+    if not sec["sec3_root"] or not sec["sec3_existing"] or not sec["sec3_future"]:
+        errors.append("data/README.md Section 3 must contain distinct Root, Existing, and Future CMS subsections")
+    if not sec["sec7_products_existing"] or not sec["sec7_products_future"]:
+        errors.append("data/README.md Section 7 'products' row must separate Existing and Future CMS fields")
+
+    actual_root_keys = sorted(pr.keys())
+    missing_root_doc = [k for k in actual_root_keys if f"`{k}`" not in sec["sec3_root"]]
+    if missing_root_doc:
+        errors.append(f"Product root keys missing from README Section 3 Root keys: {missing_root_doc}")
+
+    total_products = len(pr.get("products", []))
+    item_key_counts = {}
+    for p in pr.get("products", []):
+        for k in p.keys():
+            item_key_counts[k] = item_key_counts.get(k, 0) + 1
+
+    actual_item_keys = sorted(item_key_counts.keys())
+    optional_item_keys = sorted(k for k, c in item_key_counts.items() if c < total_products)
+
+    missing_sec3_fields = [k for k in actual_item_keys if f"`{k}`" not in sec["sec3_existing"]]
+    missing_sec7_fields = [k for k in actual_item_keys if f"`{k}`" not in sec["sec7_products_existing"]]
+    if missing_sec3_fields:
+        errors.append(f"Product item fields missing from README Section 3 Existing fields: {missing_sec3_fields}")
+    if missing_sec7_fields:
+        errors.append(f"Product item fields missing from README Section 7 Existing fields: {missing_sec7_fields}")
+
+    # Per-field optionality check: each optional field must have 'optional' on its own line in Sec 3
+    # and in its own field segment in Sec 7.
+    sec3_lines = sec["sec3_existing"].splitlines()
+    for opt_k in optional_item_keys:
+        matching_lines = [ln for ln in sec3_lines if f"`{opt_k}`" in ln]
+        if not matching_lines or not any("optional" in ln.lower() for ln in matching_lines):
+            errors.append(f"Optional product field '{opt_k}' must be explicitly marked optional on its own line in README Section 3")
+        if not re.search(rf"`{re.escape(opt_k)}`\s*\*\(optional", sec["sec7_products_existing"], re.IGNORECASE):
+            errors.append(f"Optional product field '{opt_k}' must be explicitly marked optional in README Section 7")
+
+    # Future CMS fields must be absent from src/products.json AND documented under Future CMS in both Sec 3 & Sec 7
+    present_future_fields = [f for f in FUTURE_PRODUCT_FIELDS if f in item_key_counts]
+    if present_future_fields:
+        errors.append(f"Future CMS fields unexpectedly present in src/products.json: {present_future_fields}")
+
+    missing_future_sec3 = [f for f in FUTURE_PRODUCT_FIELDS if f"`{f}`" not in sec["sec3_future"]]
+    missing_future_sec7 = [f for f in FUTURE_PRODUCT_FIELDS if f"`{f}`" not in sec["sec7_products_future"]]
+    if missing_future_sec3:
+        errors.append(f"Future CMS fields missing from README Section 3 Future CMS list: {missing_future_sec3}")
+    if missing_future_sec7:
+        errors.append(f"Future CMS fields missing from README Section 7 Future CMS list: {missing_future_sec7}")
+
+    # Verify sections[].intro and media_gallery[].internal_label / placeholder_text are documented in Section 7
+    sec7 = sec["sec7_section"]
+    sec_row = next((l for l in sec7.splitlines() if l.startswith("| `sections[]`")), "")
+    mg_row = next((l for l in sec7.splitlines() if l.startswith("| `media_gallery[]`")), "")
+    if "`intro`" not in sec_row:
+        errors.append("sections[].intro is not documented in README Section 7")
+    if "`internal_label`" not in mg_row or "`placeholder_text`" not in mg_row:
+        errors.append("media_gallery[].internal_label / placeholder_text not documented in README Section 7")
+
+    documented_item_count = len(actual_item_keys) - len(set(missing_sec3_fields) | set(missing_sec7_fields))
+    documented_root_count = len(actual_root_keys) - len(missing_root_doc)
+    documented_future_count = len(FUTURE_PRODUCT_FIELDS) - len(set(missing_future_sec3) | set(missing_future_sec7))
+
+    return {
+        "errors": errors,
+        "total_products": total_products,
+        "actual_root_count": len(actual_root_keys),
+        "documented_root_count": documented_root_count,
+        "actual_item_count": len(actual_item_keys),
+        "documented_item_count": documented_item_count,
+        "future_count": len(FUTURE_PRODUCT_FIELDS),
+        "documented_future_count": documented_future_count,
+        "optional_summary": ", ".join(f"{k} [{item_key_counts[k]}/{total_products}]" for k in optional_item_keys) or "none",
+    }
 
 
 def main():
     dup_errors = []
     errors = []
-    warnings = []
 
-    # 1. Parse JSON files
     with open(SITE_CONTENT_PATH, encoding="utf-8") as fh:
         sc = json.load(fh)
     with open(PRODUCTS_PATH, encoding="utf-8") as fh:
@@ -297,89 +602,9 @@ def main():
             dup_errors.append(f"Duplicate copy_block key: {key}")
         seen_blocks.add(key)
 
-    # 3. Placeholder flag & status integrity across all CMS sections
-    ph_records = []
-    explanatory_notices = []
-
-    for sec in sc.get("sections", []):
-        sec_path = f"sections[{sec.get('page')}.{sec.get('section_id')}]"
-        texts = [sec.get(f) or "" for f in ("eyebrow", "title", "subtitle", "intro", "cta_label", "secondary_cta_label")]
-        has_marker = any(m in t for t in texts for m in PLACEHOLDER_MARKERS)
-        if has_marker and sec.get("status") != "provisional":
-            errors.append(f"{sec_path} contains placeholder/pending wording but status={sec.get('status')!r}")
-        if sec.get("status") == "provisional":
-            ph_records.append(("provisional_section", sec_path))
-
-    for blk in sc.get("copy_blocks", []):
-        bkey = (blk.get("page"), blk.get("key"))
-        bpath = f"copy_blocks[{blk.get('page')}.{blk.get('key')}]"
-        val = blk.get("value")
-        val_strs = val if isinstance(val, list) else ([val] if isinstance(val, str) else [])
-        has_marker = any(m in str(s) for s in val_strs for m in PLACEHOLDER_MARKERS)
-        if bkey in EXPLANATORY_NOTICE_KEYS:
-            if blk.get("is_placeholder"):
-                errors.append(f"{bpath} is an explanatory notice and should have is_placeholder=false")
-            else:
-                explanatory_notices.append(bpath)
-        elif has_marker and not blk.get("is_placeholder"):
-            errors.append(f"{bpath} contains placeholder marker but is_placeholder=false")
-        if blk.get("is_placeholder"):
-            ph_records.append(("copy_block", bpath))
-
-    for gov in sc.get("branches", []):
-        gpath = f"branches[{gov.get('gov_id')}]"
-        if any(m in (gov.get("gov_name") or "") for m in PLACEHOLDER_MARKERS) and not gov.get("is_placeholder"):
-            errors.append(f"{gpath} ('{gov.get('gov_name')}') contains placeholder text but is_placeholder=false")
-        if gov.get("is_placeholder"):
-            ph_records.append(("branch_gov", gpath))
-        for br in gov.get("branches", []):
-            bpath = f"{gpath}.{br.get('branch_id')}"
-            if any(m in (br.get("branch_name") or "") for m in PLACEHOLDER_MARKERS) and not br.get("is_placeholder"):
-                errors.append(f"{bpath} ('{br.get('branch_name')}') contains placeholder text but is_placeholder=false")
-            if br.get("is_placeholder"):
-                ph_records.append(("branch_slot", bpath))
-
-    for job in sc.get("jobs", []):
-        jpath = f"jobs[{job.get('id')}]"
-        j_texts = [job.get("title") or "", job.get("summary") or "", job.get("status_note") or ""]
-        if any(m in t for t in j_texts for m in PLACEHOLDER_MARKERS) and not job.get("is_placeholder"):
-            errors.append(f"{jpath} contains placeholder wording but is_placeholder=false")
-        if job.get("is_placeholder"):
-            ph_records.append(("job", jpath))
-        poster = job.get("poster") or {}
-        p_texts = [poster.get("alt") or "", poster.get("placeholder_text") or ""]
-        if any(m in t for t in p_texts for m in PLACEHOLDER_MARKERS) and not poster.get("is_placeholder"):
-            errors.append(f"{jpath}.poster contains placeholder wording but is_placeholder=false")
-        if poster.get("is_placeholder"):
-            ph_records.append(("job_poster", f"{jpath}.poster"))
-
-    for ch in sc.get("contact_channels", []):
-        cpath = f"contact_channels[{ch.get('id')}]"
-        if any(m in (ch.get("value") or "") for m in PLACEHOLDER_MARKERS) and not ch.get("is_placeholder"):
-            errors.append(f"{cpath} contains placeholder wording but is_placeholder=false")
-        if ch.get("is_placeholder"):
-            ph_records.append(("contact_channel", cpath))
-
-    for mg in sc.get("media_gallery", []):
-        mpath = f"media_gallery[{mg.get('slot_id')}]"
-        m = mg.get("media") or {}
-        if any(m_txt in (m.get("alt") or "") for m_txt in PLACEHOLDER_MARKERS) and not m.get("is_placeholder"):
-            errors.append(f"{mpath}.media contains placeholder wording but is_placeholder=false")
-        if m.get("is_placeholder"):
-            ph_records.append(("media_slot", mpath))
-
-    of = sc.get("order_form", {})
-    if any(m in (of.get("preview_notice") or "") for m in PLACEHOLDER_MARKERS) and not of.get("preview_notice_is_placeholder"):
-        errors.append("order_form.preview_notice contains placeholder wording but preview_notice_is_placeholder=false")
-    if of.get("preview_notice_is_placeholder"):
-        ph_records.append(("order_preview_notice", "order_form.preview_notice"))
-
-    # Surface provisional wording in site_settings / pages as explicit warnings
-    if any(m in (sc.get("site_settings", {}).get("footer_contact_body") or "") for m in PLACEHOLDER_MARKERS):
-        warnings.append("site_settings.footer_contact_body contains pending-review wording ('بتتضاف')")
-    for pg in sc.get("pages", []):
-        if any(m in (pg.get("meta_description") or "") for m in PLACEHOLDER_MARKERS):
-            warnings.append(f"pages[{pg.get('page_id')}].meta_description contains pending-review wording ('بتتضاف')")
+    # 3. Recursive placeholder integrity
+    ph_errors, warnings, ph_records, explanatory_notices = validate_placeholder_integrity(sc)
+    errors.extend(ph_errors)
 
     # 4. Local media file existence
     media_refs = []
@@ -399,49 +624,11 @@ def main():
     if missing_media:
         errors.append(f"Missing local media files: {missing_media}")
 
-    # 5. Section-scoped product schema consistency vs data/README.md
-    if "products" not in pr or not isinstance(pr.get("products"), list):
-        errors.append("src/products.json root must contain a 'products' list")
+    # 5. Subsection-scoped product & schema documentation consistency
+    doc_res = validate_product_documentation(pr, readme)
+    errors.extend(doc_res["errors"])
 
-    sec3_text, sec7_products_row = extract_readme_product_sections(readme)
-    if not sec3_text:
-        errors.append("data/README.md missing Section 3 (Canonical Product Catalog)")
-    if not sec7_products_row:
-        errors.append("data/README.md missing 'products' row in Section 7")
-
-    actual_root_keys = sorted(pr.keys())
-    missing_root_doc = [k for k in actual_root_keys if f"`{k}`" not in sec3_text]
-    if missing_root_doc:
-        errors.append(f"Product root keys missing from README Section 3: {missing_root_doc}")
-
-    total_products = len(pr.get("products", []))
-    item_key_counts = {}
-    for p in pr.get("products", []):
-        for k in p.keys():
-            item_key_counts[k] = item_key_counts.get(k, 0) + 1
-
-    actual_item_keys = sorted(item_key_counts.keys())
-    optional_item_keys = sorted(k for k, c in item_key_counts.items() if c < total_products)
-
-    missing_sec3_fields = [k for k in actual_item_keys if f"`{k}`" not in sec3_text]
-    missing_sec7_fields = [k for k in actual_item_keys if f"`{k}`" not in sec7_products_row]
-    if missing_sec3_fields:
-        errors.append(f"Product item fields missing from README Section 3: {missing_sec3_fields}")
-    if missing_sec7_fields:
-        errors.append(f"Product item fields missing from README Section 7 products row: {missing_sec7_fields}")
-
-    for opt_k in optional_item_keys:
-        if f"`{opt_k}`" in sec3_text and "optional" not in sec3_text.lower():
-            errors.append(f"Optional product field '{opt_k}' not marked optional in README Section 3")
-
-    present_future_fields = [f for f in FUTURE_PRODUCT_FIELDS if f in item_key_counts]
-    if present_future_fields:
-        errors.append(f"Future CMS fields unexpectedly present in src/products.json: {present_future_fields}")
-
-    documented_item_count = len(actual_item_keys) - len(set(missing_sec3_fields) | set(missing_sec7_fields))
-    documented_root_count = len(actual_root_keys) - len(missing_root_doc)
-
-    # 6. Page-scoped exact HTML visible text & attribute coverage
+    # 6. Tag-aware HTML parsing & page-scoped exact coverage
     ph_strings = collect_placeholder_strings(sc)
     expected_copyright = norm(
         f"{sc['site_settings']['brand_name']}. {sc['site_settings']['footer_rights_suffix']}"
@@ -451,17 +638,14 @@ def main():
     confirmed_count = 0
     placeholder_hits = 0
     static_hits = 0
-    parser_states = {}
 
     for page in PAGES:
         ext = PageTextExtractor()
         with open(os.path.join(ROOT, page), encoding="utf-8") as fh:
             ext.feed(fh.read())
-        parser_states[page] = (ext.grid_depth, ext.skip_depth, len(ext.items))
-        if ext.grid_depth != 0 or ext.skip_depth != 0:
-            errors.append(
-                f"Unbalanced parser state on {page}: grid_depth={ext.grid_depth}, skip_depth={ext.skip_depth}"
-            )
+        ext.close()
+        if ext.parser_errors:
+            errors.append(f"HTML parser integrity error(s) on {page}: {ext.parser_errors}")
 
         page_cms = build_page_cms_strings(sc, page)
         unmatched = []
@@ -482,15 +666,16 @@ def main():
     total_unmatched = sum(len(v) for v in unmatched_by_page.values())
 
     print("=== CMS Phase 1 Content Validator ===")
-    print(f"JSON valid: OK (site-content.json + src/products.json [{total_products} products])")
+    print(f"JSON valid: OK (site-content.json + src/products.json [{doc_res['total_products']} products])")
     print(f"Duplicate IDs/keys: {'NONE' if not dup_errors else f'{len(dup_errors)} FOUND'}")
     print(f"Media files checked: {len(media_refs)} (missing: {len(missing_media)})")
-    print(f"Product root keys documented (README Sec 3): {documented_root_count}/{len(actual_root_keys)}")
+    print(f"Product root keys documented (README Sec 3): {doc_res['documented_root_count']}/{doc_res['actual_root_count']}")
     print(
         f"Product item fields documented (README Sec 3 & 7): "
-        f"{documented_item_count}/{len(actual_item_keys)} "
-        f"(optional: {', '.join(f'{k} [{item_key_counts[k]}/{total_products}]' for k in optional_item_keys) or 'none'})"
+        f"{doc_res['documented_item_count']}/{doc_res['actual_item_count']} "
+        f"(optional: {doc_res['optional_summary']})"
     )
+    print(f"Future CMS product fields documented (README Sec 3 & 7): {doc_res['documented_future_count']}/{doc_res['future_count']}")
     print(
         f"Placeholder/provisional records: {len(ph_records)} "
         f"(explanatory notices allowlisted: {len(explanatory_notices)})"
