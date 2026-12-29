@@ -36,7 +36,7 @@ Google Sheets + Apps Script + Google Drive CMS.
 ## 2. Intentionally Static / Structural Content (Excluded from CMS)
 
 The following UI strings are structural accessibility/chrome elements and are intentionally excluded from CMS editing:
-- Skip link (`"تخطَّ إلى المحتوى"`), menu/drawer/modal close labels (`"القائمة"`, `"إغلاق"`), breadcrumb separator (`"/"`), copyright symbol/year (`"©"`, `"2026"`).
+- Skip link (`"تخطَّ إلى المحتوى"`), menu/drawer/modal close labels (`"القائمة"`, `"إغلاق"`), breadcrumb landmark (`"breadcrumb"`) and separator (`"/"`), copyright symbol/year (`"©"`, `"2026"`).
 - Lightbox zoom/navigation controls (`"تصغير"`, `"الحجم الأصلي"`, `"تكبير"`, `"إغلاق الصورة المكبرة"`, `"الصورة السابقة"`, `"الصورة التالية"`, `"تكبير الصورة"`, `"صور المنتج"`, `"صورة رحلة السلام جروب بالحجم الكامل"`, `"تكبير صورة رحلة السلام جروب"`).
 - Brand logo image `alt` text (`"السلام جروب"`), inline SVG geometry, and `404.html` static error copy.
 
@@ -50,7 +50,8 @@ The following UI strings are structural accessibility/chrome elements and are in
 - **Existing product record fields (`products[]`):**
   - `id`, `channel`, `message_id`, `folded_message_ids`, `post_date`, `post_date_eet`, `url`
   - `name`, `description`, `description_visible`, `images`
-  - `price`, `price_old`, `price_note`, `price_source`, `currency`
+  - `price`, `price_old`, `price_note`, `currency`
+  - `price_source` *(optional — currently present on 3 of 27 product records)*
   - `categories`, `availability`
   - `name_original`, `name_ar`, `name_en`
 - **Future CMS fields (not yet in `src/products.json`; to be added in Phase 2+):**
@@ -113,8 +114,9 @@ Authentication is **not** implemented in Phase 1. In Phase 2+, Apps Script will 
 | `copy_blocks[]` | `copy_blocks` | `page`, `key`, `value`, `is_placeholder` |
 | `order_form` | `order_form` | `group`, `key`, `label`, `placeholder`, `required`, `value` |
 | `branches[]` | `branches` | `gov_id`, `gov_name`, `gov_is_placeholder`, `branch_id`, `branch_name`, `address`, `phone`, `hours`, `is_placeholder`, `visible`, `sort_order` |
-| `src/products.json` (`products[]`) | `products` | **Existing:** `id`, `channel`, `message_id`, `folded_message_ids`, `post_date`, `post_date_eet`, `url`, `name`, `description`, `description_visible`, `images`, `price`, `price_old`, `price_note`, `price_source`, `categories`, `availability`, `currency`, `name_original`, `name_ar`, `name_en` · **Future CMS:** `drive_file_ids`, `published_urls`, `visible`, `sort_order` |
-| `jobs[]` | `jobs` | `id`, `track`, `title`, `summary`, `path_label`, `status_note`, `apply_url`, `poster_local_path`, `poster_drive_file_id`, `poster_published_url`, `poster_alt`, `is_placeholder`, `visible`, `sort_order` |
+| `products_source` | `products_source` | `canonical_file`, `currency_label`, `order_button_label`, `empty_state_label`, `future_ui_labels` (`sold_out_label`), `filters[]` (`key`, `label`, `visible`, `sort_order`) |
+| `src/products.json` (`products[]`) | `products` | **Existing:** `id`, `channel`, `message_id`, `folded_message_ids`, `post_date`, `post_date_eet`, `url`, `name`, `description`, `description_visible`, `images`, `price`, `price_old`, `price_note`, `price_source` *(optional, 3/27)*, `categories`, `availability`, `currency`, `name_original`, `name_ar`, `name_en` · **Future CMS:** `drive_file_ids`, `published_urls`, `visible`, `sort_order` |
+| `jobs[]` | `jobs` | `id`, `track`, `title`, `summary`, `path_label`, `status_note`, `apply_url`, `poster_local_path`, `poster_drive_file_id`, `poster_published_url`, `poster_alt`, `poster_placeholder_text`, `is_placeholder`, `visible`, `sort_order` |
 | `contact_channels[]` | `contact_channels` | `id`, `type`, `label`, `value`, `href`, `is_placeholder`, `visible`, `sort_order` |
 | `media_gallery[]` | `media_gallery` | `page`, `slot_id`, `caption`, `local_path`, `drive_file_id`, `published_url`, `alt`, `is_placeholder`, `visible`, `sort_order` |
 
@@ -127,5 +129,12 @@ Run the local content validator from the repository root:
 ```bash
 python3 src/validate_content.py
 ```
+
+The validator performs:
+- **JSON & Duplicate Checks:** UTF-8 JSON parsing plus duplicate `(page, section_id)` and `(page, key)` detection.
+- **Placeholder Integrity:** Scans CMS content fields for placeholder markers (including `بيتضاف` / `بتتضاف`) while allowlisting explanatory meta-notices (`shared.provisional_notice`).
+- **Local Media Verification:** Confirms all `local_path` and `src/products.json` `images[]` paths exist on disk.
+- **Product Schema & README Consistency:** Verifies root keys, item keys (required vs. optional `price_source`), and absence of future CMS fields in `src/products.json`, scoped specifically to **Section 3** and the `products` row in **Section 7**.
+- **Page-Scoped Exact HTML Coverage:** Extracts visible text and user-facing attributes (`aria-label`, `title`, `img[alt]`, `placeholder`, `meta[name="description"]`, `og:title`, `og:description`, `data-err-*`, `data-label-*`) across all 6 HTML pages, verifies balanced parser state (`grid_depth == 0`, `skip_depth == 0`), and performs exact page-scoped matching (plus shared `site_settings` / `shared` copy blocks / `home` governorates / exact copyright template). Dynamic product cards inside `#products-grid` on `products.html` are intentionally excluded from HTML text coverage and validated against `src/products.json` instead.
 
 In **Phase 2**, Google Sheets (`El-Salam-CMS` + separate `El-Salam-Orders`), Apps Script (`doGet` / `doPost`), and progressive frontend hydration (`assets/js/cms.js`) will connect to this exact schema while keeping the static HTML as instant fallback.

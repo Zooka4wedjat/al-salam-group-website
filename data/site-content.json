@@ -133,7 +133,7 @@
       "subtitle": "الوظائف عندنا نوعين: فرص أونلاين بتتنفذ من أي مكان، وفرص أوفلاين في الفروع. كل نوع له مسار تقديم لوحده، والاستمارة بتتضاف في المرحلة الجاية.",
       "cta_label": "صفحة الوظائف",
       "cta_href": "careers.html",
-      "status": "published"
+      "status": "provisional"
     },
     {
       "page": "home",
@@ -145,7 +145,7 @@
       "subtitle": "المتجر جوه موقع السلام جروب نفسه، والتشكيلات والأسعار بتتضاف من كتالوج الشركة بعد المراجعة.",
       "cta_label": "صفحة المنتجات",
       "cta_href": "products.html",
-      "status": "published"
+      "status": "provisional"
     },
     {
       "page": "home",
@@ -217,6 +217,7 @@
       "eyebrow": null,
       "title": "الوظائف",
       "subtitle": "كن جزءًا من رحلتنا... وشاركنا صناعة المستقبل",
+      "intro": "اختر المسار المناسب لك، وتعرّف على فرص العمل المتاحة أونلاين أو داخل فروعنا ومخازننا.",
       "status": "published"
     },
     {
@@ -225,8 +226,8 @@
       "visible": true,
       "sort_order": 2,
       "eyebrow": null,
-      "title": "مسارات التقديم",
-      "subtitle": "اختر المسار المناسب لك، وتعرّف على فرص العمل المتاحة أونلاين أو داخل فروعنا ومخازننا.",
+      "title": null,
+      "subtitle": null,
       "status": "provisional"
     },
     {
@@ -400,9 +401,12 @@
     "canonical_file": "src/products.json",
     "note": "Product records are not duplicated here; src/products.json holds the 27 imported product records.",
     "currency_label": "ج",
-    "sold_out_label": "نفدت الكمية",
     "order_button_label": "اطلب الآن",
     "empty_state_label": "مفيش منتجات مطابقة للبحث.",
+    "future_ui_labels": {
+      "sold_out_label": "نفدت الكمية",
+      "note": "Reserved for future out-of-stock state; not currently rendered in products.html."
+    },
     "filters": [
       { "key": "all", "label": "كل الأقسام", "visible": true, "sort_order": 1 },
       { "key": "men", "label": "رجالي", "visible": true, "sort_order": 2 },
@@ -423,7 +427,8 @@
         "local_path": null,
         "drive_file_id": null,
         "published_url": null,
-        "alt": "بوستر الفرص الأونلاين بيتضاف هنا",
+        "alt": null,
+        "placeholder_text": "بوستر الفرص الأونلاين بيتضاف هنا",
         "is_placeholder": true
       },
       "is_placeholder": true,
@@ -442,7 +447,8 @@
         "local_path": null,
         "drive_file_id": null,
         "published_url": null,
-        "alt": "بوستر الفرص الأوفلاين بيتضاف هنا",
+        "alt": null,
+        "placeholder_text": "بوستر الفرص الأوفلاين بيتضاف هنا",
         "is_placeholder": true
       },
       "is_placeholder": true,
@@ -614,7 +620,8 @@
     {
       "page": "careers",
       "slot_id": "careers-tree-hero",
-      "caption": "شجرة السلام جروب",
+      "caption": null,
+      "internal_label": "شجرة السلام جروب",
       "media": {
         "local_path": "assets/img/salam-tree.jpg",
         "drive_file_id": null,
